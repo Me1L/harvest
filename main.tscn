@@ -1,3 +1,30 @@
-[gd_scene format=3 uid="uid://c4jlht0rdwpv"]
+[gd_scene load_steps=5 format=3 uid="uid://c4jlht0rdwpv"]
+
+[ext_resource type="PackedScene" uid="uid://ca6etuoglnbvn" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b0sn822wqopmo" path="res://npc.tscn" id="2_0xm2m"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0xm2m"]
+friction = 0.0
+bounce = 0.9
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 
 [node name="Node2D" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(-1, 2)
+
+[node name="npc" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(133, 64)
+
+[node name="WallTest" type="StaticBody2D" parent="."]
+position = Vector2(512, -17)
+scale = Vector2(-0.558546, -1.531)
+physics_material_override = SubResource("PhysicsMaterial_0xm2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTest"]
+scale = Vector2(72.0396, -3.50887)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="npc2" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(246, 68)
