@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+class_name PLAYER
 
 const max_speed = 300.0
 const acceleration = 30
@@ -14,14 +14,16 @@ var holding
 var holding_m1 = false
 var force = 0
 
+var dir = "down"
+
+
 func _ready():
 	grab_area = $GrabArea
 
 func hover_new(target):
 	if hover: # change last hovers color back if it existss
 		hover.modulate = Color(1,1,1,1)
-							
-						
+			
 	hover = target
 	print(hover)
 						
@@ -40,6 +42,8 @@ func stop_holding():
 		holding.angular_velocity = 0.0
 		holding.remove_collision_exception_with(self)
 		holding.physics_material_override.bounce = 0.8
+		holding.physics_material_override.friction = 0
+		
 		
 		var direction = (get_global_mouse_position() - global_position).normalized()
 		var half_force = max_force/2 # doin this cuz the holding force goes to a max multiplier of 2
@@ -49,7 +53,7 @@ func stop_holding():
 			
 			
 		holding.apply_central_impulse(direction*used_force)
-		
+		holding.THROWN = true
 		holding = null
 		force = 0
 		$ForceProgress.value = force
@@ -142,6 +146,17 @@ func _physics_process(delta: float):
 		$ForceProgress.value = force
 		
 		
+	if input:
+		if abs(input.x) > abs(input.y):
+			dir = "right" if input.x > 0 else "left"
+			
+		else:
+			dir = "down" if input.y > 0 else "up"
+
+		$AnimatedSprite2D.play("walk_" + dir)
+	else:
+		$AnimatedSprite2D.play("idle_" + dir)
+			
 	
 	
 		
