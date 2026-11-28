@@ -1,8 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://c4jlht0rdwpv"]
+[gd_scene load_steps=5 format=3 uid="uid://c4jlht0rdwpv"]
 
 [ext_resource type="PackedScene" uid="uid://ca6etuoglnbvn" path="res://scenes/player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://b0sn822wqopmo" path="res://scenes/npc.tscn" id="2_0xm2m"]
-[ext_resource type="Script" uid="uid://devglgjm0hy3s" path="res://game.gd" id="3_h2yge"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0xm2m"]
 friction = 0.0
@@ -15,6 +14,10 @@ bounce = 0.9
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
 position = Vector2(424, 258)
 
+[node name="Camera2D" type="Camera2D" parent="Player"]
+scale = Vector2(1.12849, 0.598141)
+position_smoothing_enabled = true
+
 [node name="npc" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(362, 109)
 
@@ -24,6 +27,7 @@ scale = Vector2(-0.558546, -1.531)
 physics_material_override = SubResource("PhysicsMaterial_0xm2m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallTest"]
+position = Vector2(7.16145, -20.9014)
 scale = Vector2(72.0396, -3.50887)
 shape = SubResource("RectangleShape2D_0xm2m")
 
@@ -38,13 +42,13 @@ scale = Vector2(77.1119, -3.25471)
 shape = SubResource("RectangleShape2D_0xm2m")
 
 [node name="WallTest3" type="StaticBody2D" parent="."]
-position = Vector2(1431, 232)
+position = Vector2(1338, -13)
 rotation = 1.5708
 scale = Vector2(-0.457961, -3.66624)
 physics_material_override = SubResource("PhysicsMaterial_0xm2m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallTest3"]
-position = Vector2(-10.7422, -372.306)
+position = Vector2(-613.6, -370.134)
 scale = Vector2(77.1119, -3.25471)
 shape = SubResource("RectangleShape2D_0xm2m")
 
@@ -53,12 +57,8 @@ position = Vector2(2417, 266)
 rotation = 1.5708
 scale = Vector2(-0.457961, -3.66624)
 physics_material_override = SubResource("PhysicsMaterial_0xm2m")
-script = ExtResource("3_h2yge")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallTest4"]
 position = Vector2(-10.7422, -372.306)
 scale = Vector2(77.1119, -3.25471)
 shape = SubResource("RectangleShape2D_0xm2m")
-
-[node name="npc2" parent="." instance=ExtResource("2_0xm2m")]
-position = Vector2(475, 113)

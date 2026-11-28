@@ -1,6 +1,9 @@
 extends CharacterBody2D
 class_name PLAYER
 
+signal holding_changed
+
+
 const max_speed = 300.0
 const acceleration = 30
 const friction = 50
@@ -10,7 +13,10 @@ const force_increase_speed = 1 # ts means 1x per second, meaning it takes 2 seco
 
 var grab_area 
 var hover
-var holding
+var holding:
+	set(value):
+		holding = value
+		holding_changed.emit(value)
 var holding_m1 = false
 var force = 0
 
@@ -25,7 +31,6 @@ func hover_new(target):
 		hover.modulate = Color(1,1,1,1)
 			
 	hover = target
-	print(hover)
 						
 	hover.modulate = select_color
 
@@ -53,8 +58,11 @@ func stop_holding():
 			
 			
 		holding.apply_central_impulse(direction*used_force)
+		holding.LAST_THROWN_FORCE = used_force
 		holding.THROWN = true
+		holding.HELD = false
 		holding = null
+		
 		force = 0
 		$ForceProgress.value = force
 		$ForceProgress.visible = false
@@ -64,10 +72,9 @@ func start_holding():
 	if hover:
 		holding = hover
 		dehover()
-		
+		holding.HELD = true
 		holding.freeze = true
 		holding.add_collision_exception_with(self)
-		
 		
 		
 		
@@ -109,7 +116,6 @@ func _physics_process(delta: float):
 		holding_m1 = false
 		
 		if holding:
-			print("stopping holding")
 			stop_holding()
 		else:
 			

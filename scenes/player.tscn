@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3 uid="uid://ca6etuoglnbvn"]
+[gd_scene load_steps=57 format=3 uid="uid://ca6etuoglnbvn"]
 
 [ext_resource type="Script" uid="uid://coyeetokli6x4" path="res://scripts/player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://bifvy2phvxdc3" path="res://animations/bouncer_up_idle.png" id="2_g2els"]
@@ -344,7 +344,28 @@ animations = [{
 "speed": 7.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_ur7pv"]
+offsets = PackedFloat32Array(0.922078, 1)
+colors = PackedColorArray(0.458824, 0.0980392, 0.388235, 0.203922, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_y4r1p"]
+gradient = SubResource("Gradient_ur7pv")
+fill = 1
+fill_from = Vector2(0.509174, 0.5)
+fill_to = Vector2(0.697248, 0.311927)
+
+[sub_resource type="Gradient" id="Gradient_y4r1p"]
+offsets = PackedFloat32Array(0.012987, 0.980519)
+colors = PackedColorArray(0.95158, 0.95158, 0.95158, 1, 0.309804, 0.309804, 0.309804, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d2wvv"]
+gradient = SubResource("Gradient_y4r1p")
+fill = 1
+fill_from = Vector2(0.513761, 0.504587)
+fill_to = Vector2(0.0688073, 0.188073)
+
 [node name="Player" type="CharacterBody2D"]
+light_mask = 3
 motion_mode = 1
 script = ExtResource("1_4flbx")
 
@@ -371,3 +392,16 @@ scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_qhqgy")
 animation = &"walk_up"
 frame_progress = 0.876711
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.76716, 0.328129, 0.404636, 1)
+self_modulate = Color(0.694296, 0.462623, 0.691839, 1)
+z_index = -1
+position = Vector2(0, 34)
+texture = SubResource("GradientTexture2D_y4r1p")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+light_mask = 2
+position = Vector2(-3.55271e-15, -12)
+scale = Vector2(1, 1.71875)
+texture = SubResource("GradientTexture2D_d2wvv")

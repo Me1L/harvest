@@ -2,8 +2,6 @@ extends StaticBody2D
 class_name game
 
 
-var vibe = 100
-var reputation = 100
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
