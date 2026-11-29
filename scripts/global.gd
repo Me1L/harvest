@@ -1,7 +1,18 @@
 extends Node
 
-const first_names = ["Dan","Walter","Hank","Skyler","Jane","John"]
-const last_names = ["Doe","White","Schraider"]
+const first_names = [
+	"Dan", "Walter", "Hank", "Skyler", "Jane", "John",
+	"Alice", "Bob", "Charlie", "Emma", "Liam", "Olivia", 
+	"Noah", "Ava", "Ethan", "Sophia", "Mason", "Mia", 
+	"Lucas", "Isabella", "Sam", "Chloe", "Ben", "Grace"
+]
+
+const last_names = [
+	"Doe", "White", "Schraider",
+	"Smith", "Johnson", "Brown", "Taylor", "Anderson", 
+	"Thomas", "Jackson", "Harris", "Martin", "Thompson", 
+	"Garcia", "Martinez", "Robinson", "Clark", "Lewis"
+]
 
 
 

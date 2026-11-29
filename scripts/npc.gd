@@ -25,8 +25,11 @@ var anger = 0:
 			Color(1.0, 0.2, 0.2),
 			anger_percent)
 			
-		say("😡")
-		
+		if value>0:
+			say("😡")
+		else:
+			say('😊')
+			
 var state = Enums.states.IDLE
 var action_id
 			
@@ -52,10 +55,10 @@ var actions_to_func = {
 
 
 var moves = {
-	"WANDER": 0.2,
+	"WANDER": 0,
 	"SOCIALIZE" : 0.3,
-	"FIGHT": 0.01,
-	"DRINK": 0.3
+	"FIGHT": 0,
+	"DRINK": 0
 }
 
 
@@ -74,7 +77,7 @@ var THROWN = false:
 			
 			
 			self.add_anger(0.2*maxf(get_multiplier(LAST_THROWN_FORCE,1000),1)) # the 1000 is the max force, chang when needed
-			self.add_log("Got THROWN by the bouncer" , -snappedf(get_anger_calc(0.2*maxf(get_multiplier(LAST_THROWN_FORCE,1000),1)),0.01))
+			self.add_log("Got THROWN by the bouncer" , (get_anger_calc(0.2*maxf(get_multiplier(LAST_THROWN_FORCE,1000),1))))
 		else:
 			self.mass = 15
 			self.physics_material_override.friction = 1
@@ -87,7 +90,11 @@ var HELD = false:
 		if HELD == true:
 			cancel_action()
 			self.add_anger(0.1)
-			self.add_log("Got picked up by the bouncer",-snappedf(get_anger_calc(0.1),0.01))
+			self.add_log("Got picked up by the bouncer",(get_anger_calc(0.1)))
+			
+			
+			
+			
 
 var LAST_THROWN_FORCE = 0 
 		
@@ -102,6 +109,12 @@ func disable_chat_bubble():
 	chat_bubble.hide()
 	
 	
+func show_name():
+	$Holder/Name.show()
+
+func hide_name():
+	$Holder/Name.hide()
+	
 func add_log(message: String, anger: float):
 		logs.append({
 		"message": message,
@@ -109,11 +122,16 @@ func add_log(message: String, anger: float):
 		})
 	
 func say(text):
-	if can_show_bubble or text == "😡":
+	if can_show_bubble:
 		chat_bubble.show_text(text)
 		chat_bubble.show()
 		$BubbleTimer.start(2.5)
 
+func force_say(text,npc1,npc2): # says the text if one of the npc can say it, so if ur in ranger of one while both are talkn u cna see btoh
+	if npc1.can_show_bubble or npc2.can_show_bubble:
+		chat_bubble.show_text(text)
+		chat_bubble.show()
+		$BubbleTimer.start(2.5)
 
 func get_multiplier(value, max_value): # the hiogher = highher and lower equals lower but never 0 one
 	var percentage = float(value) / max_value
@@ -124,11 +142,11 @@ func _body_entered(hit):
 	if not hit is NPC:
 		return
 	if hit.linear_velocity.length()>3:
+		add_log("Bouncer hit me with a random dude",-0.1)
 		self.add_anger(0.1)
 		cancel_action()
 
 func _ready():
-	print(npc_name)
 	
 	chat_bubble = $ChatBubble
 	sleeping_state_changed.connect(_on_sleeping_changed)
@@ -140,8 +158,7 @@ func _ready():
 	
 	
 	print("temper: ",self.mood["temper"])
-	
-	choose_next_move()
+	$Holder/Name.text = npc_name
 
 func _chat_bubble_exited(body):
 	if body is PLAYER:
@@ -183,9 +200,10 @@ func choose_next_move():
 	
 	var chosen_i = rng.rand_weighted(weights)
 	var chosen_move = moves.keys()[chosen_i]
+
+	
 	
 	actions_to_func[chosen_move].call()
-	
 	
 		
 
@@ -207,7 +225,6 @@ var wander_time = max_wander_time
 var wander_speed = 70
 	
 
-	
 func start_WANDER():
 	var random_direction = Vector2.RIGHT.rotated(randf_range(0, TAU))
 	var distance = randf_range(50, 200)
@@ -217,32 +234,35 @@ func start_WANDER():
 	self.state = Enums.states.WANDERING
 	
 func start_SOCIALIZE():
-	var npcs = get_tree().get_nodes_in_group("NPC")
+	
+	var npcs = get_tree().get_nodes_in_group("npc")
 	var closest = null
 	var closest_npc = null
 	for npc in npcs:
-		if npc == self or npc.HELD or npc.THROWN or npc.state not in [Enums.states.IDLE,Enums.states.WANDERING] and npc.interaction != null:
+		if npc == self or npc.HELD or npc.THROWN or npc.state not in [Enums.states.IDLE,Enums.states.WANDERING, Enums.states.SOCIALIZE] and npc.interaction != null:
 			continue
 			
 			
-			
 		var distance = global_position.distance_to(npc.global_position)
-		if distance<closest:
+		if closest == null or distance<closest:
 			closest = distance
 			closest_npc = npc
 			
-	if not closest or closest>30:
+	if not closest or closest>200:
+
 		cancel_action()
 		return
 	
 	
-	closest_npc.state = Enums.states.IDLE
+	closest_npc.cancel_action()
 	InteractionHandler.add_interaction(self,closest_npc)
 		
 	
 	
 	
-	
+func move_to(location):
+	pass	
+
 	
 func start_DRINK():
 	pass
@@ -301,8 +321,8 @@ func _physics_process(delta: float) -> void:
 				return
 		
 			decision_time = 3
-	
-	
+			
+			
 			choose_next_move()
 			
 		Enums.states.WANDERING:

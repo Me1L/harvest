@@ -18,9 +18,6 @@ position = Vector2(424, 258)
 scale = Vector2(1.12849, 0.598141)
 position_smoothing_enabled = true
 
-[node name="npc" parent="." instance=ExtResource("2_0xm2m")]
-position = Vector2(362, 109)
-
 [node name="npc2" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(509, 120)
 
@@ -65,3 +62,6 @@ physics_material_override = SubResource("PhysicsMaterial_0xm2m")
 position = Vector2(-10.7422, -372.306)
 scale = Vector2(77.1119, -3.25471)
 shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="npc" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(362, 109)

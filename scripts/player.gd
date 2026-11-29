@@ -31,12 +31,14 @@ func hover_new(target):
 		hover.modulate = Color(1,1,1,1)
 			
 	hover = target
-						
+	hover.show_name()
 	hover.modulate = select_color
 
 func dehover():
 	if hover:
 		hover.modulate = Color(1,1,1,1)
+		hover.hide_name()
+		
 		hover = null
 
 func stop_holding():
