@@ -41,13 +41,7 @@ func dehover():
 
 func stop_holding():
 	if holding:
-		
-		holding.freeze = false
-		holding.linear_velocity = Vector2.ZERO
-		holding.angular_velocity = 0.0
-		holding.remove_collision_exception_with(self)
-		holding.physics_material_override.bounce = 0.8
-		holding.physics_material_override.friction = 0
+
 		
 		
 		var direction = (get_global_mouse_position() - global_position).normalized()
@@ -56,12 +50,18 @@ func stop_holding():
 		if force<0.2:
 			used_force = 0
 			
-			
-		holding.apply_central_impulse(direction*used_force)
-		holding.LAST_THROWN_FORCE = used_force
-		holding.THROWN = true
+		
 		holding.HELD = false
+		if force>0.2:
+			holding.THROWN = true
+		holding.sleeping = false
+	
+	
+		holding.linear_velocity = direction * used_force
+	
 		holding = null
+		
+		
 		
 		force = 0
 		$ForceProgress.value = force
@@ -73,7 +73,6 @@ func start_holding():
 		holding = hover
 		dehover()
 		holding.HELD = true
-		holding.freeze = true
 		holding.add_collision_exception_with(self)
 		
 		
@@ -109,7 +108,12 @@ func _physics_process(delta: float):
 			holding_m1 = false
 			force = 0
 			stop_holding()
+			return
 			
+		if hover:
+			for i in hover.logs:
+				print(i["message"] +" : "+ str(i["anger"]))
+					
 			
 		
 	if Input.is_action_just_released("grab"):

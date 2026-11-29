@@ -9,7 +9,7 @@ bounce = 0.9
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 
-[node name="Node2D" type="Node2D"]
+[node name="Main" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
 position = Vector2(424, 258)
@@ -20,6 +20,9 @@ position_smoothing_enabled = true
 
 [node name="npc" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(362, 109)
+
+[node name="npc2" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(509, 120)
 
 [node name="WallTest" type="StaticBody2D" parent="."]
 position = Vector2(512, -17)

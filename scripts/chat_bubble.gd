@@ -1,4 +1,4 @@
-extends PanelContainer
+extends Control
 class_name Chat_Bubble
 
 
@@ -10,7 +10,7 @@ func show_bubble():
 	show()
 	
 func show_text(text):
-	$RichTextLabel.text = text
+	$Text.text = text
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

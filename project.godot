@@ -13,11 +13,12 @@ config_version=5
 config/name="harvest"
 run/main_scene="uid://c4jlht0rdwpv"
 config/features=PackedStringArray("4.4", "Forward Plus")
-config/icon="res://icon.svg"
 
 [autoload]
 
-Global="*res://global.gd"
+Global="*res://scripts/global.gd"
+InteractionHandler="*res://scripts/InteractionHandler.gd"
+Enums="*res://scripts/Enums.gd"
 
 [editor_plugins]
 

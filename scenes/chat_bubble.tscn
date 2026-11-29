@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3 uid="uid://7qn17p8jkn4l"]
+
+[ext_resource type="Script" uid="uid://df76cjq0wlrl4" path="res://scripts/chat_bubble.gd" id="1_qcqw1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_udckb"]
+bg_color = Color(0.964742, 0.964742, 0.964742, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.172833, 0.172833, 0.172833, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 2
+shadow_color = Color(0.312001, 0.614094, 0.657229, 0.65098)
+shadow_size = 1
+
+[node name="ChatBubble" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 80.0
+offset_bottom = 64.0
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_qcqw1")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 32.0
+
+[node name="Text" type="RichTextLabel" parent="."]
+z_index = 1
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 64.0
+scale = Vector2(0.959, 1)
+theme_override_font_sizes/normal_font_size = 30
+text = "😭"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bg" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 64.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_udckb")

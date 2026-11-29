@@ -1,8 +1,9 @@
-[gd_scene load_steps=57 format=3 uid="uid://ca6etuoglnbvn"]
+[gd_scene load_steps=58 format=3 uid="uid://ca6etuoglnbvn"]
 
 [ext_resource type="Script" uid="uid://coyeetokli6x4" path="res://scripts/player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://bifvy2phvxdc3" path="res://animations/bouncer_up_idle.png" id="2_g2els"]
 [ext_resource type="Texture2D" uid="uid://dbtj1emaw6dde" path="res://animations/bouncer_down_idle.png" id="2_ur7pv"]
+[ext_resource type="FontFile" uid="uid://58vl4ihjaubc" path="res://fonts/ARCADECLASSIC.TTF" id="2_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://c0qba8wnxv2ly" path="res://animations/bouncer_left_idle.png" id="3_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://bhs7lsy0wsfgf" path="res://animations/bouncer_right_idle.png" id="4_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://bwiqdqcccef3t" path="res://animations/bouncer_down_walk.png" id="6_3v2ag"]
@@ -380,13 +381,19 @@ shape = SubResource("CircleShape2D_4flbx")
 [node name="ForceProgress" type="ProgressBar" parent="."]
 visible = false
 z_index = 10
-offset_left = 37.0
-offset_top = -13.0
-offset_right = 41.0
-offset_bottom = 14.0
+offset_left = 46.0
+offset_top = -15.0
+offset_right = 50.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.990355, 0, 0.108413, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_y4r1p")
+theme_override_font_sizes/font_size = 25
 max_value = 2.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+light_mask = 3
 texture_filter = 1
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_qhqgy")
@@ -402,6 +409,8 @@ texture = SubResource("GradientTexture2D_y4r1p")
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
 light_mask = 2
+visibility_layer = 2
 position = Vector2(-3.55271e-15, -12)
 scale = Vector2(1, 1.71875)
+range_item_cull_mask = 2
 texture = SubResource("GradientTexture2D_d2wvv")
