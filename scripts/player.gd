@@ -29,6 +29,7 @@ func _ready():
 func hover_new(target):
 	if hover: # change last hovers color back if it existss
 		hover.modulate = Color(1,1,1,1)
+		hover.hide_name()
 			
 	hover = target
 	hover.show_name()
@@ -132,7 +133,7 @@ func _physics_process(delta: float):
 	
 	if not holding:
 		for thing in things_in: 
-			if not thing.is_in_group("npc"):
+			if not thing.is_in_group("npc") and not thing.is_in_group("dead"):
 				continue
 			
 			var dist = thing.global_position.distance_to(get_global_mouse_position())

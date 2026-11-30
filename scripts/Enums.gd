@@ -3,6 +3,8 @@ enum states {
 	IDLE,
 	WANDERING,
 	SOCIALIZE,
-	FIGHTING
+	FIGHTING,
+	WALKING,
+	DEAD
 }		
 		

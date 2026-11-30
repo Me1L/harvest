@@ -65,3 +65,18 @@ shape = SubResource("RectangleShape2D_0xm2m")
 
 [node name="npc" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(362, 109)
+
+[node name="npc3" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(265, 310)
+
+[node name="npc4" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(680, 285)
+
+[node name="npc5" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(442, 383)
+
+[node name="npc6" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(707, 100)
+
+[node name="npc7" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(172, 113)

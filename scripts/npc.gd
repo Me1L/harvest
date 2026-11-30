@@ -10,7 +10,16 @@ var chat_bubble
 
 var npc_name = Global.get_npc_name()
 
-var health = 100
+var health = randi_range(100,200):
+	set(value):
+		health = value
+		print('took damage i thinkj')
+		if value <= 0:
+			print(self.npc_name+" is dead")
+			say("🪦")
+			self.state = Enums.states.DEAD
+			self.remove_from_group("npc")
+			self.add_to_group("dead")
 var drunkness = 0.1
 
 
@@ -18,6 +27,8 @@ var anger = 0:
 	
 	
 	set(value):
+		if self.state == Enums.states.DEAD:
+			return
 		anger = clampf(value, 0.0, 1.0)
 		
 		var anger_percent = anger/1
@@ -25,8 +36,13 @@ var anger = 0:
 			Color(1.0, 0.2, 0.2),
 			anger_percent)
 			
+			
+			
 		if value>0:
 			say("😡")
+			
+		elif self.state == Enums.states.FIGHTING and value<0:
+			say("😈")
 		else:
 			say('😊')
 			
@@ -47,7 +63,6 @@ var actions_to_func = {
 	"WANDER": start_WANDER,
 	"SOCIALIZE": start_SOCIALIZE,
 	"FIGHT": start_FIGHT,
-	"DRINK": start_DRINK
 }
 
 
@@ -55,10 +70,9 @@ var actions_to_func = {
 
 
 var moves = {
-	"WANDER": 0,
+	"WANDER": 0.3,
 	"SOCIALIZE" : 0.3,
-	"FIGHT": 0,
-	"DRINK": 0
+	"FIGHT": 0.015,
 }
 
 
@@ -67,6 +81,9 @@ var THROWN = false:
 		THROWN = value
 		if THROWN == true and not HELD:
 			cancel_action()
+			if fight_target:
+				fight_target.cancel_action()
+				fight_target.state = Enums.states.IDLE
 			self.mass = 1
 			self.linear_velocity = Vector2.ZERO
 			self.angular_velocity = 0.0
@@ -74,6 +91,7 @@ var THROWN = false:
 			self.physics_material_override.bounce = 0.8
 			self.physics_material_override.friction = 0
 			self.physics_material_override.absorbent = false
+			self.state = Enums.states.IDLE
 			
 			
 			self.add_anger(0.2*maxf(get_multiplier(LAST_THROWN_FORCE,1000),1)) # the 1000 is the max force, chang when needed
@@ -88,7 +106,12 @@ var HELD = false:
 	set(value):
 		HELD = value
 		if HELD == true:
+			if fight_target:
+				fight_target.cancel_action()
+				fight_target.state = Enums.states.IDLE
 			cancel_action()
+			self.state = Enums.states.IDLE
+			
 			self.add_anger(0.1)
 			self.add_log("Got picked up by the bouncer",(get_anger_calc(0.1)))
 			
@@ -121,17 +144,21 @@ func add_log(message: String, anger: float):
 		"anger": snappedf(anger, 0.01)
 		})
 	
+#if can_show_bubble:
 func say(text):
-	if can_show_bubble:
-		chat_bubble.show_text(text)
-		chat_bubble.show()
-		$BubbleTimer.start(2.5)
-
+	if self.state == Enums.states.DEAD:
+		return
+	chat_bubble.show_text(text)
+	chat_bubble.show()
+	$BubbleTimer.start(2.5)
+#if npc1.can_show_bubble or npc2.can_show_bubble:
 func force_say(text,npc1,npc2): # says the text if one of the npc can say it, so if ur in ranger of one while both are talkn u cna see btoh
-	if npc1.can_show_bubble or npc2.can_show_bubble:
-		chat_bubble.show_text(text)
-		chat_bubble.show()
-		$BubbleTimer.start(2.5)
+	if self.state == Enums.states.DEAD:
+		return
+		
+	chat_bubble.show_text(text)
+	chat_bubble.show()
+	$BubbleTimer.start(2.5)
 
 func get_multiplier(value, max_value): # the hiogher = highher and lower equals lower but never 0 one
 	var percentage = float(value) / max_value
@@ -194,7 +221,6 @@ func add_drunkness(amount):
 	
 func choose_next_move():
 	moves["FIGHT"] = anger+(drunkness*0.5)
-	moves["DRINK"] = drunkness 
 	
 	var weights = moves.values()
 	
@@ -209,21 +235,27 @@ func choose_next_move():
 
 func cancel_action():
 	self.state = Enums.states.IDLE
-	if interaction:
-		InteractionHandler.cancel_interaction(interaction)
 	
 	
 	
 #Variables for the state thingies
 
 var next_state = Enums.states.IDLE
-
+var moving_data = {
+	
+}
 
 var wander_target
 var max_wander_time = 6
 var wander_time = max_wander_time
 var wander_speed = 70
 	
+var target
+
+var fight_target
+
+
+
 
 func start_WANDER():
 	var random_direction = Vector2.RIGHT.rotated(randf_range(0, TAU))
@@ -233,13 +265,88 @@ func start_WANDER():
 
 	self.state = Enums.states.WANDERING
 	
+	
+	
 func start_SOCIALIZE():
 	
 	var npcs = get_tree().get_nodes_in_group("npc")
 	var closest = null
 	var closest_npc = null
 	for npc in npcs:
-		if npc == self or npc.HELD or npc.THROWN or npc.state not in [Enums.states.IDLE,Enums.states.WANDERING, Enums.states.SOCIALIZE] and npc.interaction != null:
+		if npc == self or npc.HELD or npc.THROWN:
+			continue
+
+		if npc.state not in [Enums.states.IDLE, Enums.states.WANDERING]:
+			continue
+
+		if npc.interaction != null:
+			continue
+			
+			
+			
+		var distance = global_position.distance_to(npc.global_position)
+		if closest == null or distance<closest:
+			closest = distance
+			closest_npc = npc
+			
+	if not closest or closest>200:
+		print('canceling interaction')
+		cancel_action()
+		return
+		
+	move_to(closest_npc,50,SOCIALIZE,[closest_npc])
+	
+	
+var max_walk_try = 10
+var walk_time = max_walk_try
+
+func WALK(delta):#make the singular pathfinding another fucntion so it works for both npc and a chosen position
+	if not is_instance_valid(moving_data.get("target")):
+		cancel_action()
+		moving_data.clear()
+		return
+
+	walk_time -= delta
+
+	if walk_time <= 0:
+		walk_time = max_walk_try
+		moving_data.clear()
+		state = Enums.states.IDLE
+		return
+
+	var npc = moving_data["target"]
+
+	if global_position.distance_to(npc.global_position) <= moving_data["stop_dist"]:
+		var callback = moving_data["function"]
+		var args = moving_data["args"]
+
+		moving_data.clear()
+		callback.callv(args)
+		return
+
+	var direction = global_position.direction_to(npc.global_position)
+	global_position += direction * wander_speed * delta
+	
+func move_to(npc,stop_dist,function,args): # fight/ socialize should move them closer and once that finishes thye call that function
+	self.state = Enums.states.WALKING
+	moving_data["target"] = npc
+	moving_data["stop_dist"] = stop_dist
+	moving_data["function"] = function
+	moving_data["args"] = args
+	
+func start_DRINK():
+	pass
+	
+func start_FIGHT():
+	var npcs = get_tree().get_nodes_in_group("npc")
+	var closest = null
+	var closest_npc = null
+	for npc in npcs:
+		if not is_instance_valid(npc):
+			continue
+		if npc.state in [Enums.states.DEAD, Enums.states.FIGHTING, Enums.states.WALKING]:
+			continue
+		if npc == self or npc.HELD or npc.THROWN:
 			continue
 			
 			
@@ -252,25 +359,33 @@ func start_SOCIALIZE():
 
 		cancel_action()
 		return
-	
-	
-	closest_npc.cancel_action()
-	InteractionHandler.add_interaction(self,closest_npc)
 		
+	move_to(closest_npc,50,start_FIGHT_2,[closest_npc,true])
+	
+	
+func start_FIGHT_2(closest_npc,aggregator): # not proud of the fact i need 3 functions for fighitng
 	
 	
 	
-func move_to(location):
-	pass	
+	fight_target = closest_npc
+	self.state = Enums.states.FIGHTING
+	if aggregator:
+		self.add_log("Unleashed anger on " + fight_target.npc_name,-0.3)
+		self.add_anger(-0.3)
+	else:
+		self.add_log("Got in a fight with " + fight_target.npc_name,0.3)
+		self.add_anger(0.3)
+	
+	
+func cancel_interaction(npc):
+	if npc.interaction:
+		InteractionHandler.cancel_interaction(npc.interaction)
 
-	
-func start_DRINK():
-	pass
-	
-func start_FIGHT():
-	pass
-	
-
+func SOCIALIZE(closest_npc):
+	self.state = Enums.states.SOCIALIZE
+	closest_npc.cancel_action()
+	closest_npc.cancel_interaction()
+	InteractionHandler.add_interaction(self,closest_npc)
 	
 	
 func WANDER(delta):
@@ -285,28 +400,44 @@ func WANDER(delta):
 	if global_position.distance_to(wander_target) < 5:
 		linear_velocity = Vector2.ZERO
 		self.state = Enums.states.IDLE
-
-func SOCIALIZE(delta):
-	pass
+		
 
 func DRINK(delta):
 	pass
 	
 	
 	
-	
+var punch_time = randf_range(2.5,4)
+var punch_strength = randi_range(20,80)
+
+var current_time = punch_time
+
 func FIGHT(delta):
-	pass
+	if not is_instance_valid(fight_target):
+		cancel_action()
+		return
+
+	if fight_target.health <= 0:
+		
+		cancel_action()
+		return
+
+	current_time -= delta
+
+	if current_time <= 0:
+		current_time = punch_time
+		fight_target.take_punch(punch_strength, self)
+		print(self.npc_name+" did "+str(punch_strength)+" damage to "+ fight_target.npc_name)
+		
+func take_punch(damage,npc):
+	if not self.state == Enums.states.FIGHTING:
+		self.cancel_action()
+		self.cancel_interaction(self)
+		
+		start_FIGHT_2(npc,false)
+	self.health-=damage
 	
-
-
-
-
-
-
 	
-
-
 
 var decision_time = 3
 func _physics_process(delta: float) -> void:
@@ -328,8 +459,11 @@ func _physics_process(delta: float) -> void:
 		Enums.states.WANDERING:
 			WANDER(delta)
 	
+		Enums.states.WALKING:
+			WALK(delta)
 	
-	
+		Enums.states.FIGHTING:
+			FIGHT(delta)
 		
 	
 	
