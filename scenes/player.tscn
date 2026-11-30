@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://ca6etuoglnbvn"]
+[gd_scene format=3 uid="uid://ca6etuoglnbvn"]
 
 [ext_resource type="Script" uid="uid://coyeetokli6x4" path="res://scripts/player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://bifvy2phvxdc3" path="res://animations/bouncer_up_idle.png" id="2_g2els"]
@@ -180,7 +180,7 @@ region = Rect2(128, 0, 32, 32)
 [sub_resource type="SpriteFrames" id="SpriteFrames_qhqgy"]
 animations = [{
 "frames": [],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -200,7 +200,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_60mlk")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_down",
 "speed": 5.0
 }, {
@@ -220,7 +220,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ke2ow")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_left",
 "speed": 5.0
 }, {
@@ -240,7 +240,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wqfne")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_right",
 "speed": 5.0
 }, {
@@ -260,7 +260,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tuyoq")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_up",
 "speed": 5.0
 }, {
@@ -280,7 +280,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bj30b")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_down",
 "speed": 7.0
 }, {
@@ -300,7 +300,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cs1tg")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_left",
 "speed": 7.0
 }, {
@@ -320,7 +320,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_g5jhy")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_right",
 "speed": 7.0
 }, {
@@ -340,7 +340,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6e8lb")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_up",
 "speed": 7.0
 }]
@@ -365,20 +365,20 @@ fill = 1
 fill_from = Vector2(0.513761, 0.504587)
 fill_to = Vector2(0.0688073, 0.188073)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=842915033]
 light_mask = 3
 motion_mode = 1
 script = ExtResource("1_4flbx")
 
-[node name="Hitbox" type="CollisionShape2D" parent="."]
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1708400206]
 shape = SubResource("CircleShape2D_sh265")
 
-[node name="GrabArea" type="Area2D" parent="."]
+[node name="GrabArea" type="Area2D" parent="." unique_id=555973206]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GrabArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrabArea" unique_id=576268874]
 shape = SubResource("CircleShape2D_4flbx")
 
-[node name="ForceProgress" type="ProgressBar" parent="."]
+[node name="ForceProgress" type="ProgressBar" parent="." unique_id=1255333738]
 visible = false
 z_index = 10
 offset_left = 46.0
@@ -392,7 +392,7 @@ theme_override_fonts/font = ExtResource("2_y4r1p")
 theme_override_font_sizes/font_size = 25
 max_value = 2.0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1760918371]
 light_mask = 3
 texture_filter = 1
 scale = Vector2(4, 4)
@@ -400,14 +400,14 @@ sprite_frames = SubResource("SpriteFrames_qhqgy")
 animation = &"walk_up"
 frame_progress = 0.876711
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=26417269]
 modulate = Color(0.76716, 0.328129, 0.404636, 1)
 self_modulate = Color(0.694296, 0.462623, 0.691839, 1)
 z_index = -1
 position = Vector2(0, 34)
 texture = SubResource("GradientTexture2D_y4r1p")
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1214229062]
 light_mask = 2
 visibility_layer = 2
 position = Vector2(-3.55271e-15, -12)

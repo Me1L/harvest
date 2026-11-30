@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://b0sn822wqopmo"]
+[gd_scene format=3 uid="uid://b0sn822wqopmo"]
 
 [ext_resource type="Script" uid="uid://cjcw8ta1dutw6" path="res://scripts/npc.gd" id="1_nh2m4"]
 [ext_resource type="PackedScene" uid="uid://7qn17p8jkn4l" path="res://scenes/chat_bubble.tscn" id="2_abqhh"]
@@ -13,7 +13,7 @@ radius = 160.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_v7lw1"]
 radius = 19.0
 
-[node name="npc" type="RigidBody2D" groups=["npc"]]
+[node name="npc" type="RigidBody2D" unique_id=247536540 groups=["npc"]]
 mass = 15.0
 physics_material_override = SubResource("PhysicsMaterial_v7lw1")
 gravity_scale = 0.0
@@ -23,33 +23,33 @@ linear_damp_mode = 1
 linear_damp = 0.5
 script = ExtResource("1_nh2m4")
 
-[node name="ChatBubble" parent="." instance=ExtResource("2_abqhh")]
+[node name="ChatBubble" parent="." unique_id=794464715 instance=ExtResource("2_abqhh")]
 visible = false
 offset_top = -52.0
 offset_bottom = 12.0
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=709060014]
 offset_left = -16.0
 offset_top = -16.0
 offset_right = 16.0
 offset_bottom = 16.0
 
-[node name="Chatbubble_Area" type="Area2D" parent="."]
+[node name="Chatbubble_Area" type="Area2D" parent="." unique_id=117801370]
 
-[node name="HitboxChat" type="CollisionShape2D" parent="Chatbubble_Area"]
+[node name="HitboxChat" type="CollisionShape2D" parent="Chatbubble_Area" unique_id=733467574]
 shape = SubResource("CircleShape2D_abqhh")
 
-[node name="BubbleTimer" type="Timer" parent="."]
+[node name="BubbleTimer" type="Timer" parent="." unique_id=516168503]
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=522243489]
 
-[node name="HitboxArea" type="CollisionShape2D" parent="Hitbox"]
+[node name="HitboxArea" type="CollisionShape2D" parent="Hitbox" unique_id=650549710]
 shape = SubResource("CircleShape2D_v7lw1")
 
-[node name="radius" type="CollisionShape2D" parent="."]
+[node name="radius" type="CollisionShape2D" parent="." unique_id=1875507073]
 shape = SubResource("CircleShape2D_v7lw1")
 
-[node name="Holder" type="CenterContainer" parent="."]
+[node name="Holder" type="CenterContainer" parent="." unique_id=2060017331]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -64,7 +64,7 @@ grow_vertical = 0
 scale = Vector2(2.33769, 1.64)
 pivot_offset = Vector2(50, 12)
 
-[node name="Name" type="Label" parent="Holder"]
+[node name="Name" type="Label" parent="Holder" unique_id=1308931723]
 visible = false
 texture_filter = 1
 layout_mode = 2

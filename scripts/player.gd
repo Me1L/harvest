@@ -114,6 +114,7 @@ func _physics_process(delta: float):
 			return
 			
 		if hover:
+			print(Enums.states.keys()[hover.state])
 			for i in hover.logs:
 				print(i["message"] +" : "+ str(i["anger"]))
 					

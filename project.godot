@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="harvest"
-run/main_scene="uid://c4jlht0rdwpv"
+run/main_scene="uid://r7qjg53nugex"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
@@ -23,6 +23,14 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 Global="*res://scripts/global.gd"
 InteractionHandler="*res://scripts/InteractionHandler.gd"
 Enums="*res://scripts/Enums.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
 
 [editor_plugins]
 

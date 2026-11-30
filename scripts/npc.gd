@@ -91,8 +91,7 @@ var THROWN = false:
 			self.physics_material_override.bounce = 0.8
 			self.physics_material_override.friction = 0
 			self.physics_material_override.absorbent = false
-			self.state = Enums.states.IDLE
-			
+			self.cancel_action()
 			
 			self.add_anger(0.2*maxf(get_multiplier(LAST_THROWN_FORCE,1000),1)) # the 1000 is the max force, chang when needed
 			self.add_log("Got THROWN by the bouncer" , (get_anger_calc(0.2*maxf(get_multiplier(LAST_THROWN_FORCE,1000),1))))
@@ -110,7 +109,7 @@ var HELD = false:
 				fight_target.cancel_action()
 				fight_target.state = Enums.states.IDLE
 			cancel_action()
-			self.state = Enums.states.IDLE
+			
 			
 			self.add_anger(0.1)
 			self.add_log("Got picked up by the bouncer",(get_anger_calc(0.1)))
@@ -234,13 +233,13 @@ func choose_next_move():
 		
 
 func cancel_action():
-	self.state = Enums.states.IDLE
+	if self.state != Enums.states.DEAD:
+		self.state = Enums.states.IDLE
 	
 	
 	
 #Variables for the state thingies
 
-var next_state = Enums.states.IDLE
 var moving_data = {
 	
 }
@@ -385,35 +384,60 @@ func cancel_interaction(npc):
 		InteractionHandler.cancel_interaction(npc.interaction)
 
 func SOCIALIZE(closest_npc):
+	if closest_npc.state not in [Enums.states.IDLE,Enums.states.WANDERING]:
+		self.cancel_action()
+		return
+		
+		
+		
 	self.state = Enums.states.SOCIALIZE
 	closest_npc.cancel_action()
-	closest_npc.cancel_interaction()
 	InteractionHandler.add_interaction(self,closest_npc)
 	
 	
 func WANDER(delta):
 	wander_time -= delta
 	if wander_time<=0:
-		self.state = Enums.states.IDLE
-
+		self.cancel_action()
 	var dir = global_position.direction_to(wander_target)
 	
 	global_position += dir * wander_speed * delta
 
 	if global_position.distance_to(wander_target) < 5:
 		linear_velocity = Vector2.ZERO
-		self.state = Enums.states.IDLE
-		
+		self.cancel_action()
 
 func DRINK(delta):
 	pass
 	
 	
 	
-var punch_time = randf_range(2.5,4)
-var punch_strength = randi_range(20,80)
+var punch_time = randf_range(0.4,1.5)
+var punch_strength = randi_range(5,15)
 
 var current_time = punch_time
+var fight_anim_active
+var fight_tween
+
+
+func play_fight_anim():
+	if not fight_target:
+		return 
+	var dir = global_position.direction_to(fight_target.global_position)
+	# change the animation facing (left right/ mathi down, to the one facing the guy)
+	if fight_tween and fight_tween.is_running():
+		fight_tween.kill()
+
+	var original_pos = position
+	var tween = create_tween()
+	fight_tween = tween
+
+	tween.tween_property(self, "position", original_pos - dir * 8, punch_time-0.2)
+	tween.tween_property(self, "position", original_pos + dir * 5, 0.1)
+	tween.tween_property(self, "position", original_pos, 0.1)
+	
+	
+
 
 func FIGHT(delta):
 	if not is_instance_valid(fight_target):
@@ -424,10 +448,16 @@ func FIGHT(delta):
 		
 		cancel_action()
 		return
-
+	if not fight_anim_active:
+		fight_anim_active = true
+		play_fight_anim()
+		pass#activate the fight anim
 	current_time -= delta
 
 	if current_time <= 0:
+		fight_anim_active = false
+		if fight_tween and fight_tween.is_running():
+			fight_tween.kill
 		current_time = punch_time
 		fight_target.take_punch(punch_strength, self)
 		print(self.npc_name+" did "+str(punch_strength)+" damage to "+ fight_target.npc_name)
@@ -444,6 +474,8 @@ func take_punch(damage,npc):
 
 var decision_time = 3
 func _physics_process(delta: float) -> void:
+	if self.state == Enums.states.DEAD:
+		return
 	match self.state:
 		Enums.states.IDLE:
 			if state != Enums.states.IDLE or THROWN or HELD:

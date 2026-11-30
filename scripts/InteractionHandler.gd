@@ -39,8 +39,8 @@ func add_interaction(npc,npc2):
 	
 	var related_record = interactions[id]
 	
-	related_record["main"].state = Enums.states.SOCIALIZE
-	related_record["second"].state = Enums.states.SOCIALIZE
+	npc.state= Enums.states.SOCIALIZE
+	npc2.state = Enums.states.SOCIALIZE
 	
 	await get_tree().create_timer(randf_range(2.6,4)).timeout
 	if not npc.interaction or not  npc2.interaction:

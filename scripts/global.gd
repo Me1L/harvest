@@ -13,7 +13,7 @@ const last_names = [
 	"Thomas", "Jackson", "Harris", "Martin", "Thompson", 
 	"Garcia", "Martinez", "Robinson", "Clark", "Lewis"
 ]
-
+var tutorial
 
 
 var vibe = 1:
