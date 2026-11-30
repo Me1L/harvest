@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://c4jlht0rdwpv"]
+[gd_scene format=3 uid="uid://c4jlht0rdwpv"]
 
 [ext_resource type="PackedScene" uid="uid://ca6etuoglnbvn" path="res://scenes/player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://b0sn822wqopmo" path="res://scenes/npc.tscn" id="2_0xm2m"]
@@ -9,74 +9,74 @@ bounce = 0.9
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=1000919601]
 
-[node name="Player" parent="." instance=ExtResource("1_ig7tw")]
+[node name="Player" parent="." unique_id=1336751730 instance=ExtResource("1_ig7tw")]
 position = Vector2(424, 258)
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=44105652]
 scale = Vector2(1.12849, 0.598141)
 position_smoothing_enabled = true
 
-[node name="npc2" parent="." instance=ExtResource("2_0xm2m")]
+[node name="npc2" parent="." unique_id=647767775 instance=ExtResource("2_0xm2m")]
 position = Vector2(509, 120)
 
-[node name="WallTest" type="StaticBody2D" parent="."]
+[node name="WallTest" type="StaticBody2D" parent="." unique_id=1333944692]
 position = Vector2(512, -17)
 scale = Vector2(-0.558546, -1.531)
 physics_material_override = SubResource("PhysicsMaterial_0xm2m")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTest"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTest" unique_id=1879191203]
 position = Vector2(7.16145, -20.9014)
 scale = Vector2(72.0396, -3.50887)
 shape = SubResource("RectangleShape2D_0xm2m")
 
-[node name="WallTest2" type="StaticBody2D" parent="."]
+[node name="WallTest2" type="StaticBody2D" parent="." unique_id=381799479]
 position = Vector2(512, -17)
 scale = Vector2(-0.558546, -1.531)
 physics_material_override = SubResource("PhysicsMaterial_0xm2m")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTest2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTest2" unique_id=1224939471]
 position = Vector2(-10.7422, -372.306)
 scale = Vector2(77.1119, -3.25471)
 shape = SubResource("RectangleShape2D_0xm2m")
 
-[node name="WallTest3" type="StaticBody2D" parent="."]
+[node name="WallTest3" type="StaticBody2D" parent="." unique_id=425557219]
 position = Vector2(1338, -13)
 rotation = 1.5708
 scale = Vector2(-0.457961, -3.66624)
 physics_material_override = SubResource("PhysicsMaterial_0xm2m")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTest3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTest3" unique_id=1035262604]
 position = Vector2(-613.6, -370.134)
 scale = Vector2(77.1119, -3.25471)
 shape = SubResource("RectangleShape2D_0xm2m")
 
-[node name="WallTest4" type="StaticBody2D" parent="."]
+[node name="WallTest4" type="StaticBody2D" parent="." unique_id=1842697674]
 position = Vector2(2417, 266)
 rotation = 1.5708
 scale = Vector2(-0.457961, -3.66624)
 physics_material_override = SubResource("PhysicsMaterial_0xm2m")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTest4"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTest4" unique_id=23193280]
 position = Vector2(-10.7422, -372.306)
 scale = Vector2(77.1119, -3.25471)
 shape = SubResource("RectangleShape2D_0xm2m")
 
-[node name="npc" parent="." instance=ExtResource("2_0xm2m")]
+[node name="npc" parent="." unique_id=54437819 instance=ExtResource("2_0xm2m")]
 position = Vector2(362, 109)
 
-[node name="npc3" parent="." instance=ExtResource("2_0xm2m")]
+[node name="npc3" parent="." unique_id=599823821 instance=ExtResource("2_0xm2m")]
 position = Vector2(265, 310)
 
-[node name="npc4" parent="." instance=ExtResource("2_0xm2m")]
+[node name="npc4" parent="." unique_id=1523197953 instance=ExtResource("2_0xm2m")]
 position = Vector2(680, 285)
 
-[node name="npc5" parent="." instance=ExtResource("2_0xm2m")]
+[node name="npc5" parent="." unique_id=416230683 instance=ExtResource("2_0xm2m")]
 position = Vector2(442, 383)
 
-[node name="npc6" parent="." instance=ExtResource("2_0xm2m")]
+[node name="npc6" parent="." unique_id=1317796497 instance=ExtResource("2_0xm2m")]
 position = Vector2(707, 100)
 
-[node name="npc7" parent="." instance=ExtResource("2_0xm2m")]
+[node name="npc7" parent="." unique_id=61480624 instance=ExtResource("2_0xm2m")]
 position = Vector2(172, 113)

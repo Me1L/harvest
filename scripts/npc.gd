@@ -376,7 +376,10 @@ func start_FIGHT_2(closest_npc,aggregator): # not proud of the fact i need 3 fun
 		self.add_log("Got in a fight with " + fight_target.npc_name,0.3)
 		self.add_anger(0.3)
 	
-	
+func cancel_interaction_self():
+	if self.interaction:
+		InteractionHandler.cancel_interaction(self.interaction)	
+
 func cancel_interaction(npc):
 	if npc.interaction:
 		InteractionHandler.cancel_interaction(npc.interaction)
@@ -432,7 +435,7 @@ func FIGHT(delta):
 func take_punch(damage,npc):
 	if not self.state == Enums.states.FIGHTING:
 		self.cancel_action()
-		self.cancel_interaction(self)
+		self.cancel_interaction_self()
 		
 		start_FIGHT_2(npc,false)
 	self.health-=damage
