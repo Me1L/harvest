@@ -453,6 +453,10 @@ func SOCIALIZE(closest_npc):
 		
 	self.state = Enums.states.SOCIALIZE
 	closest_npc.cancel_action()
+<<<<<<< HEAD
+=======
+	closest_npc.cancel_interaction(closest_npc)
+>>>>>>> origin/friend-work
 	InteractionHandler.add_interaction(self,closest_npc)
 	
 	

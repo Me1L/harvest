@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://cqdk4n52wi17w" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="FontFile" uid="uid://cy3xox2l1g4di" path="res://fonts/ByteBounce.ttf" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://ca6etuoglnbvn" path="res://scenes/player.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://b0sn822wqopmo" path="res://scenes/npc.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://bb5xmr7a5yp4h" path="res://UI.gd" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://dgbrmkb8udy07" path="res://event_log.gd" id="3_lquwl"]
 [ext_resource type="Script" uid="uid://cuqbm6meyhwf0" path="res://npc_inspection.gd" id="5_272bh"]
+[ext_resource type="PackedScene" uid="uid://1yt4hcwk2hhc" path="res://scenes/tileWIP.tscn" id="7_272bh"]
 
 [sub_resource type="Theme" id="Theme_h2yge"]
 default_font = ExtResource("1_h2yge")
@@ -44,12 +44,6 @@ corner_radius_top_left = 2
 corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0xm2m"]
-friction = 0.0
-bounce = 0.9
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ry2dv"]
 
@@ -240,82 +234,44 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="World" type="Node" parent="." unique_id=1022238623]
+[node name="Player" parent="." unique_id=842915033 instance=ExtResource("1_ig7tw")]
+unique_name_in_owner = true
+position = Vector2(620, 488)
+collision_layer = 3
+collision_mask = 3
+platform_wall_layers = 3
 
-[node name="Player" parent="World" unique_id=1336751730 instance=ExtResource("1_ig7tw")]
-position = Vector2(424, 258)
+[node name="Hitbox" parent="Player" index="0" unique_id=1708400206]
+z_index = 1
+scale = Vector2(0.16000974, 0.36)
 
-[node name="Camera2D" type="Camera2D" parent="World/Player" unique_id=44105652]
-scale = Vector2(1.12849, 0.598141)
+[node name="GrabArea" parent="Player" index="1" unique_id=555973206]
+visible = false
+
+[node name="AnimatedSprite2D" parent="Player" index="3" unique_id=1760918371]
+scale = Vector2(1, 1)
+
+[node name="Sprite2D" parent="Player" index="4" unique_id=26417269]
+position = Vector2(0, 12)
+scale = Vector2(0.5, 0.5)
+
+[node name="PointLight2D" parent="Player" index="5" unique_id=1214229062]
+energy = 1.3
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1337336435]
+position = Vector2(2, 7)
+zoom = Vector2(3, 3)
 position_smoothing_enabled = true
 
-[node name="WallTest" type="StaticBody2D" parent="World" unique_id=1333944692]
-position = Vector2(512, -17)
-rotation = -3.1415927
-scale = Vector2(0.558546, 1.531)
-physics_material_override = SubResource("PhysicsMaterial_0xm2m")
+[node name="World" parent="." unique_id=2104672184 instance=ExtResource("7_272bh")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallTest" unique_id=1879191203]
-position = Vector2(7.16145, -20.9014)
-scale = Vector2(72.0396, -3.50887)
-shape = SubResource("RectangleShape2D_0xm2m")
+[node name="ImportantArea2D" type="Node2D" parent="World" unique_id=799969650]
 
-[node name="WallTest2" type="StaticBody2D" parent="World" unique_id=381799479]
-position = Vector2(512, -17)
-rotation = -3.1415927
-scale = Vector2(0.558546, 1.531)
-physics_material_override = SubResource("PhysicsMaterial_0xm2m")
+[node name="Door" type="Area2D" parent="World/ImportantArea2D" unique_id=54232860]
+position = Vector2(621, 592)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallTest2" unique_id=1224939471]
-position = Vector2(-10.7422, -372.306)
-scale = Vector2(77.1119, -3.25471)
-shape = SubResource("RectangleShape2D_0xm2m")
-
-[node name="WallTest3" type="StaticBody2D" parent="World" unique_id=425557219]
-position = Vector2(1338, -13)
-rotation = -1.5707927
-scale = Vector2(0.457961, 3.66624)
-physics_material_override = SubResource("PhysicsMaterial_0xm2m")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallTest3" unique_id=1035262604]
-position = Vector2(-613.6, -370.134)
-scale = Vector2(77.1119, -3.25471)
-shape = SubResource("RectangleShape2D_0xm2m")
-
-[node name="WallTest4" type="StaticBody2D" parent="World" unique_id=1842697674]
-position = Vector2(2417, 266)
-rotation = -1.5707927
-scale = Vector2(0.457961, 3.66624)
-physics_material_override = SubResource("PhysicsMaterial_0xm2m")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallTest4" unique_id=23193280]
-position = Vector2(-10.7422, -372.306)
-scale = Vector2(77.1119, -3.25471)
-shape = SubResource("RectangleShape2D_0xm2m")
-
-[node name="npc2" parent="World" unique_id=647767775 instance=ExtResource("2_0xm2m")]
-position = Vector2(509, 120)
-
-[node name="npc" parent="World" unique_id=54437819 instance=ExtResource("2_0xm2m")]
-position = Vector2(362, 109)
-
-[node name="npc3" parent="World" unique_id=599823821 instance=ExtResource("2_0xm2m")]
-position = Vector2(265, 310)
-
-[node name="npc4" parent="World" unique_id=1523197953 instance=ExtResource("2_0xm2m")]
-position = Vector2(680, 285)
-
-[node name="npc5" parent="World" unique_id=416230683 instance=ExtResource("2_0xm2m")]
-position = Vector2(442, 383)
-
-[node name="npc6" parent="World" unique_id=1317796497 instance=ExtResource("2_0xm2m")]
-position = Vector2(707, 100)
-
-[node name="npc7" parent="World" unique_id=61480624 instance=ExtResource("2_0xm2m")]
-position = Vector2(172, 113)
-
-[node name="Door" type="Area2D" parent="." unique_id=54232860 groups=["door"]]
-position = Vector2(131, 474)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=1747009783]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ImportantArea2D/Door" unique_id=1747009783]
 shape = SubResource("RectangleShape2D_ry2dv")
+
+[editable path="Player"]
+[editable path="World"]

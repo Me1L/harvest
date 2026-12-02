@@ -11,7 +11,7 @@ func _ready():
 
 	GameManager.start_new_game()
 	
-	$World/Player.show_ins.connect($CanvasLayer/UI/NpcInspection.show_ins_npc)
+	$Player.show_ins.connect($CanvasLayer/UI/NpcInspection.show_ins_npc)
 
 func update_money():
 	pass

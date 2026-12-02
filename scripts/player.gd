@@ -4,7 +4,7 @@ class_name PLAYER
 signal holding_changed
 signal show_ins
 
-const max_speed = 300.0
+const max_speed = 100.0
 const acceleration = 30
 const friction = 50
 const select_color = Color(1,1,0.6,1)
