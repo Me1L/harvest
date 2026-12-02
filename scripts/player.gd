@@ -148,7 +148,7 @@ func _physics_process(delta: float):
 			
 	else:
 		var extra_pos = (get_global_mouse_position()-self.global_position).normalized()
-		holding.global_position = self.global_position+(extra_pos*20)
+		holding.global_position = self.global_position+(extra_pos*10)
 		
 		
 	if holding and holding_m1:

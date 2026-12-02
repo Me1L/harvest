@@ -287,7 +287,7 @@ var moving_data = {
 var wander_target
 var max_wander_time = 6
 var wander_time = max_wander_time
-var wander_speed = 70
+var wander_speed = 32
 	
 var target
 
@@ -333,7 +333,7 @@ func start_SOCIALIZE():
 		cancel_action()
 		return
 		
-	move_to(closest_npc,50,SOCIALIZE,[closest_npc])
+	move_to(closest_npc,25,SOCIALIZE,[closest_npc])
 	
 	
 var max_walk_try = 10
@@ -431,7 +431,7 @@ func start_FIGHT():
 		cancel_action()
 		return
 		
-	move_to(closest_npc,50,start_FIGHT_2,[closest_npc,true])
+	move_to(closest_npc,25,start_FIGHT_2,[closest_npc,true])
 	
 	
 	
