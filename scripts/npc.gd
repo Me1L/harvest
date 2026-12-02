@@ -387,7 +387,7 @@ func cancel_interaction(npc):
 func SOCIALIZE(closest_npc):
 	self.state = Enums.states.SOCIALIZE
 	closest_npc.cancel_action()
-	closest_npc.cancel_interaction()
+	closest_npc.cancel_interaction(closest_npc)
 	InteractionHandler.add_interaction(self,closest_npc)
 	
 	
