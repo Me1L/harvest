@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://1yt4hcwk2hhc"]
 
+[ext_resource type="PackedScene" uid="uid://bmyh4j1nacu1s" path="res://scenes/waste_scenes/table_1.tscn" id="1_q1mao"]
 [ext_resource type="Texture2D" uid="uid://ce7s3wojmc185" path="res://tiles/tile set WIP.png" id="1_w2cfb"]
 [ext_resource type="Texture2D" uid="uid://bvda3lyx6kggj" path="res://tiles/testfornow.png" id="2_j833e"]
 [ext_resource type="Texture2D" uid="uid://c8ao144ou3jtk" path="res://tiles/tile set WIP-sheet-sheet.png" id="4_dbbme"]
 [ext_resource type="Texture2D" uid="uid://vuiaow1y6dnq" path="res://tiles/tiles_extended.png" id="5_5f4dh"]
 [ext_resource type="Texture2D" uid="uid://b86odr64ijjn2" path="res://tiles/drinks_carpet.png" id="6_opdat"]
-[ext_resource type="Texture2D" uid="uid://cmp8bj1vlj8ac" path="res://assets/big_basic_table.png" id="7_uds3o"]
 [ext_resource type="Texture2D" uid="uid://bv0ndhufpwf8t" path="res://assets/chair.png" id="8_i8uox"]
 [ext_resource type="Texture2D" uid="uid://gt1nhx5xmuk" path="res://assets/chair_up.png" id="9_5g2wa"]
 [ext_resource type="Texture2D" uid="uid://bi6otnf2n8vm8" path="res://assets/sofa_left.png" id="9_d43bo"]
@@ -29,6 +29,9 @@ gradient = SubResource("Gradient_jtfm4")
 fill = 1
 fill_from = Vector2(0.5304348, 0.4869565)
 fill_to = Vector2(0.93043476, 0.24782608)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ry2dv"]
+size = Vector2(12, 14.5)
 
 [sub_resource type="Environment" id="Environment_vf68r"]
 background_mode = 3
@@ -248,8 +251,45 @@ texture = ExtResource("5_5f4dh")
 4:9/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_4phea"]
-sources/0 = SubResource("TileSetAtlasSource_opdat")
 sources/3 = SubResource("TileSetAtlasSource_wvwto")
+sources/0 = SubResource("TileSetAtlasSource_opdat")
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_jtfm4"]
+vertices = PackedVector2Array(786.7969, 448.95313, 789.78906, 597.78906, 409.28125, 590.2031, 413.28125, 450.22656, 266.21875, 303.27344, 65.52344, 297.29688, 76.5, 85.859375, 400.20313, 81.13281, 410.1875, 160, 793.4375, 160, 790.4219, 90.64844, 984, 84.28906, 993.9922, 181.45313, 990.1406, 449.95313, 278.21875, 447.20313)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7, 8), PackedInt32Array(9, 10, 11, 12), PackedInt32Array(9, 12, 13, 0, 8), PackedInt32Array(4, 8, 0, 3, 14)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(67, 76, 409, 71, 419, 150, 783, 150, 780, 81, 993, 74, 1004, 181, 1000, 460, 797, 459, 800, 608, 399, 600, 403, 460, 269, 457, 257, 313, 55, 307)])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exv2y"]
+size = Vector2(354.02335, 21.278854)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7fxxd"]
+size = Vector2(327.6414, 48.099743)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w5icm"]
+size = Vector2(230, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gkcsb"]
+size = Vector2(22, 126.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vg7f"]
+size = Vector2(24.5, 146)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dmkq1"]
+size = Vector2(128, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1c6a"]
+size = Vector2(20, 127.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xawfi"]
+size = Vector2(170.5, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1g2sd"]
+size = Vector2(216.5, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ij5h3"]
+size = Vector2(20, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtfm4"]
 
 [node name="Node2D" type="Node2D" unique_id=2104672184]
 
@@ -269,10 +309,11 @@ shape = SubResource("RectangleShape2D_bxc4r")
 
 [node name="maintable_1" type="Node2D" parent="furnitures/restaurant" unique_id=868351762]
 
-[node name="table1" type="Sprite2D" parent="furnitures/restaurant/maintable_1" unique_id=1573751102]
-z_index = 1
+[node name="table1" parent="furnitures/restaurant/maintable_1" unique_id=706508352 instance=ExtResource("1_q1mao")]
 position = Vector2(950, 392)
-texture = ExtResource("7_uds3o")
+
+[node name="CollisionPolygon2D" parent="furnitures/restaurant/maintable_1/table1/StaticBody2D" parent_id_path=PackedInt32Array(706508352, 1586579619) index="0" unique_id=1415247230]
+polygon = PackedVector2Array(17, -16, -16, -16, -15, 23, 17, 22)
 
 [node name="chair" type="Sprite2D" parent="furnitures/restaurant/maintable_1" unique_id=1565443702]
 position = Vector2(951, 371)
@@ -306,10 +347,11 @@ texture = SubResource("GradientTexture2D_vf68r")
 unique_name_in_owner = true
 position = Vector2(-1068, -468)
 
-[node name="table1" type="Sprite2D" parent="furnitures/restaurant/maintable_2" unique_id=713112894]
-z_index = 1
+[node name="table2" parent="furnitures/restaurant/maintable_2" unique_id=1056648544 instance=ExtResource("1_q1mao")]
 position = Vector2(1890, 783)
-texture = ExtResource("7_uds3o")
+
+[node name="CollisionPolygon2D" parent="furnitures/restaurant/maintable_2/table2/StaticBody2D" parent_id_path=PackedInt32Array(1056648544, 1586579619) index="0" unique_id=1415247230]
+polygon = PackedVector2Array(18, -16, -16, -16, -15, 23, 18, 23)
 
 [node name="chair" type="Sprite2D" parent="furnitures/restaurant/maintable_2" unique_id=1581283194]
 position = Vector2(1891, 762)
@@ -337,11 +379,6 @@ texture = ExtResource("12_i8uox")
 unique_name_in_owner = true
 position = Vector2(-6, 11)
 
-[node name="table1" type="Sprite2D" parent="furnitures/restaurant/maintable_3" unique_id=534979303]
-z_index = 1
-position = Vector2(948, 211)
-texture = ExtResource("7_uds3o")
-
 [node name="chair" type="Sprite2D" parent="furnitures/restaurant/maintable_3" unique_id=561455694]
 position = Vector2(949, 190)
 texture = ExtResource("8_i8uox")
@@ -364,14 +401,21 @@ z_index = 3
 position = Vector2(949, 210)
 texture = ExtResource("12_i8uox")
 
+[node name="table3" parent="furnitures/restaurant/maintable_3" unique_id=843588245 instance=ExtResource("1_q1mao")]
+position = Vector2(948, 211)
+
+[node name="CollisionPolygon2D" parent="furnitures/restaurant/maintable_3/table3/StaticBody2D" parent_id_path=PackedInt32Array(843588245, 1586579619) index="0" unique_id=1415247230]
+polygon = PackedVector2Array(18, -16, -16, -16, -16, 22, 18, 22)
+
 [node name="maintable_4" type="Node2D" parent="furnitures/restaurant" unique_id=692673710]
 unique_name_in_owner = true
 position = Vector2(820, 150)
 
-[node name="table1" type="Sprite2D" parent="furnitures/restaurant/maintable_4" unique_id=2137525020]
-z_index = 1
+[node name="table4" parent="furnitures/restaurant/maintable_4" unique_id=290320038 instance=ExtResource("1_q1mao")]
 position = Vector2(-1, -1)
-texture = ExtResource("7_uds3o")
+
+[node name="CollisionPolygon2D" parent="furnitures/restaurant/maintable_4/table4/StaticBody2D" parent_id_path=PackedInt32Array(290320038, 1586579619) index="0" unique_id=1415247230]
+polygon = PackedVector2Array(18, -16, -16, -16, -16, 23, 18, 23)
 
 [node name="chair" type="Sprite2D" parent="furnitures/restaurant/maintable_4" unique_id=1722673315]
 position = Vector2(0, -22)
@@ -403,9 +447,23 @@ texture = ExtResource("12_i8uox")
 position = Vector2(767, 546)
 texture = ExtResource("9_d43bo")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_1/sofa_left_1" unique_id=249542008]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/recreation/sofa_group_1/sofa_left_1/StaticBody2D" unique_id=844413086]
+position = Vector2(0.5, -4.5)
+shape = SubResource("RectangleShape2D_ry2dv")
+
 [node name="sofa_right_1" type="Sprite2D" parent="furnitures/recreation/sofa_group_1" unique_id=922735614]
 position = Vector2(706, 545)
 texture = ExtResource("10_tidnj")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_1/sofa_right_1" unique_id=346004610]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/recreation/sofa_group_1/sofa_right_1/StaticBody2D" unique_id=1616351568]
+position = Vector2(0.5, -4.5)
+shape = SubResource("RectangleShape2D_ry2dv")
 
 [node name="sofa_group_2" type="Node2D" parent="furnitures/recreation" unique_id=1313781443]
 
@@ -413,9 +471,23 @@ texture = ExtResource("10_tidnj")
 position = Vector2(500, 545)
 texture = ExtResource("9_d43bo")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_2/sofa_right" unique_id=22958159]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/recreation/sofa_group_2/sofa_right/StaticBody2D" unique_id=656374391]
+position = Vector2(0.5, -4.5)
+shape = SubResource("RectangleShape2D_ry2dv")
+
 [node name="sofa_left" type="Sprite2D" parent="furnitures/recreation/sofa_group_2" unique_id=360578408]
 position = Vector2(438, 545)
 texture = ExtResource("10_tidnj")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_2/sofa_left" unique_id=619472923]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/recreation/sofa_group_2/sofa_left/StaticBody2D" unique_id=502112978]
+position = Vector2(0.5, -4.5)
+shape = SubResource("RectangleShape2D_ry2dv")
 
 [node name="sofa_group_3" type="Node2D" parent="furnitures/recreation" unique_id=792951467]
 
@@ -423,9 +495,23 @@ texture = ExtResource("10_tidnj")
 position = Vector2(766, 491)
 texture = ExtResource("9_d43bo")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_3/sofa_right" unique_id=228235102]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/recreation/sofa_group_3/sofa_right/StaticBody2D" unique_id=1720611033]
+position = Vector2(0.5, -4.5)
+shape = SubResource("RectangleShape2D_ry2dv")
+
 [node name="sofa_left" type="Sprite2D" parent="furnitures/recreation/sofa_group_3" unique_id=1880681283]
 position = Vector2(704, 491)
 texture = ExtResource("10_tidnj")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_3/sofa_left" unique_id=141534310]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/recreation/sofa_group_3/sofa_left/StaticBody2D" unique_id=1434405493]
+position = Vector2(0.5, -4.5)
+shape = SubResource("RectangleShape2D_ry2dv")
 
 [node name="sofa_group_4" type="Node2D" parent="furnitures/recreation" unique_id=940362213]
 
@@ -433,9 +519,23 @@ texture = ExtResource("10_tidnj")
 position = Vector2(501, 491)
 texture = ExtResource("9_d43bo")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_4/sofa_right" unique_id=880503679]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/recreation/sofa_group_4/sofa_right/StaticBody2D" unique_id=1907356536]
+position = Vector2(0.5, -4.5)
+shape = SubResource("RectangleShape2D_ry2dv")
+
 [node name="sofa_left" type="Sprite2D" parent="furnitures/recreation/sofa_group_4" unique_id=303165840]
 position = Vector2(439, 491)
 texture = ExtResource("10_tidnj")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_4/sofa_left" unique_id=377138477]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/recreation/sofa_group_4/sofa_left/StaticBody2D" unique_id=1548351608]
+position = Vector2(0.5, -4.5)
+shape = SubResource("RectangleShape2D_ry2dv")
 
 [node name="bar" type="Node2D" parent="furnitures" unique_id=2005941719]
 
@@ -448,27 +548,68 @@ texture = ExtResource("6_opdat")
 position = Vector2(602, 379)
 texture = ExtResource("11_khq40")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/bar/bar_counter" unique_id=1008269215]
+visible = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="furnitures/bar/bar_counter/StaticBody2D" unique_id=954168550]
+polygon = PackedVector2Array(-19, -7, 41, -10, 114, -21, 128, -11, 93, -3, 9, 8, -85, 1, -136, -9, -117, -20)
+
 [node name="bar_chairs" type="Node2D" parent="furnitures/bar" unique_id=40587749]
 
 [node name="bar_chair_red_1" type="Sprite2D" parent="furnitures/bar/bar_chairs" unique_id=184993151]
 position = Vector2(485, 386)
 texture = ExtResource("12_khq40")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/bar/bar_chairs/bar_chair_red_1" unique_id=1814737896]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/bar/bar_chairs/bar_chair_red_1/StaticBody2D" unique_id=1514928299]
+position = Vector2(-0.5, -2)
+shape = SubResource("RectangleShape2D_ry2dv")
+
 [node name="bar_chair_blue_1" type="Sprite2D" parent="furnitures/bar/bar_chairs" unique_id=1116190235]
 position = Vector2(534, 394)
 texture = ExtResource("13_jtfm4")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/bar/bar_chairs/bar_chair_blue_1" unique_id=985594262]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/bar/bar_chairs/bar_chair_blue_1/StaticBody2D" unique_id=768923190]
+position = Vector2(-0.5, -2)
+shape = SubResource("RectangleShape2D_ry2dv")
 
 [node name="bar_chair_red_2" type="Sprite2D" parent="furnitures/bar/bar_chairs" unique_id=1750717438]
 position = Vector2(596, 397)
 texture = ExtResource("12_khq40")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/bar/bar_chairs/bar_chair_red_2" unique_id=12372209]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/bar/bar_chairs/bar_chair_red_2/StaticBody2D" unique_id=1981639884]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_ry2dv")
+
 [node name="bar_chair_blue_2" type="Sprite2D" parent="furnitures/bar/bar_chairs" unique_id=85346579]
 position = Vector2(653, 394)
 texture = ExtResource("13_jtfm4")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/bar/bar_chairs/bar_chair_blue_2" unique_id=574279060]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/bar/bar_chairs/bar_chair_blue_2/StaticBody2D" unique_id=488640806]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_ry2dv")
+
 [node name="bar_chair_red_3" type="Sprite2D" parent="furnitures/bar/bar_chairs" unique_id=210517920]
 position = Vector2(711, 385)
 texture = ExtResource("12_khq40")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/bar/bar_chairs/bar_chair_red_3" unique_id=1407372795]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/bar/bar_chairs/bar_chair_red_3/StaticBody2D" unique_id=1293095884]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_ry2dv")
 
 [node name="graphics" type="Node2D" parent="." unique_id=2027565642]
 
@@ -597,3 +738,143 @@ modulate = Color(0, 0, 0, 1)
 position = Vector2(757, 365.00003)
 scale = Vector2(1.0935006, 1.1679333)
 texture = ExtResource("18_q1mao")
+
+[node name="pathfinding" type="Node2D" parent="." unique_id=19957048]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="pathfinding" unique_id=1269077203]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_jtfm4")
+
+[node name="wallhitboxes" type="Node2D" parent="." unique_id=1855514102]
+
+[node name="upperdance" type="StaticBody2D" parent="wallhitboxes" unique_id=1922091068]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/upperdance" unique_id=1403603956]
+position = Vector2(240.98833, 73)
+shape = SubResource("RectangleShape2D_exv2y")
+
+[node name="lowerrestro" type="StaticBody2D" parent="wallhitboxes" unique_id=274793186]
+visible = false
+position = Vector2(744, 6.9999995)
+scale = Vector2(0.6111099, 0.9490537)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/lowerrestro" unique_id=2114120282]
+position = Vector2(248.72781, 476.2639)
+shape = SubResource("RectangleShape2D_exv2y")
+
+[node name="leftdance" type="StaticBody2D" parent="wallhitboxes" unique_id=271204284]
+visible = false
+position = Vector2(90.99999, -12.000001)
+rotation = 1.5801804
+scale = Vector2(0.7600005, 0.48002225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/leftdance" unique_id=1717636356]
+position = Vector2(257.70694, 79.74834)
+scale = Vector2(1.0000007, 1.0000007)
+shape = SubResource("RectangleShape2D_7fxxd")
+
+[node name="rightrestro" type="StaticBody2D" parent="wallhitboxes" unique_id=336591127]
+visible = false
+position = Vector2(1032, 8.999998)
+rotation = 1.5801804
+scale = Vector2(1.0424688, 0.4148943)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/rightrestro" unique_id=1320581238]
+position = Vector2(243.75, 72)
+shape = SubResource("RectangleShape2D_exv2y")
+
+[node name="lowerdance" type="StaticBody2D" parent="wallhitboxes" unique_id=413562723]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/lowerdance" unique_id=654320423]
+position = Vector2(153, 317)
+shape = SubResource("RectangleShape2D_w5icm")
+
+[node name="leftlowerdance" type="StaticBody2D" parent="wallhitboxes" unique_id=104642477]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/leftlowerdance" unique_id=1145070261]
+position = Vector2(258, 391.25)
+shape = SubResource("RectangleShape2D_gkcsb")
+
+[node name="leftrecess" type="StaticBody2D" parent="wallhitboxes" unique_id=2119037895]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/leftrecess" unique_id=1699688138]
+position = Vector2(400, 523)
+shape = SubResource("RectangleShape2D_5vg7f")
+
+[node name="midrecessdance" type="StaticBody2D" parent="wallhitboxes" unique_id=120671124]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/midrecessdance" unique_id=1152710462]
+position = Vector2(326, 460)
+shape = SubResource("RectangleShape2D_dmkq1")
+
+[node name="rightrecess" type="StaticBody2D" parent="wallhitboxes" unique_id=1536246522]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/rightrecess" unique_id=1680486266]
+position = Vector2(797, 530.25)
+shape = SubResource("RectangleShape2D_n1c6a")
+
+[node name="lowerrecessleft" type="StaticBody2D" parent="wallhitboxes" unique_id=1198175783]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/lowerrecessleft" unique_id=1784191748]
+position = Vector2(475.25, 603)
+shape = SubResource("RectangleShape2D_xawfi")
+
+[node name="lowerrecessright" type="StaticBody2D" parent="wallhitboxes" unique_id=303973157]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/lowerrecessright" unique_id=1703163666]
+position = Vector2(752, 604)
+scale = Vector2(0.68, 1)
+shape = SubResource("RectangleShape2D_xawfi")
+
+[node name="upperrestro" type="StaticBody2D" parent="wallhitboxes" unique_id=1975028330]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/upperrestro" unique_id=558878211]
+position = Vector2(891.75, 75)
+shape = SubResource("RectangleShape2D_1g2sd")
+
+[node name="hallway" type="StaticBody2D" parent="wallhitboxes" unique_id=24624984]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/hallway" unique_id=956871180]
+position = Vector2(597, 152)
+scale = Vector2(1.6399975, 1)
+shape = SubResource("RectangleShape2D_1g2sd")
+
+[node name="filler" type="StaticBody2D" parent="wallhitboxes" unique_id=990902725]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/filler" unique_id=180853510]
+position = Vector2(419, 113)
+shape = SubResource("RectangleShape2D_ij5h3")
+
+[node name="filler2" type="StaticBody2D" parent="wallhitboxes" unique_id=2065963355]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/filler2" unique_id=1637117450]
+position = Vector2(774, 117)
+shape = SubResource("RectangleShape2D_ij5h3")
+
+[node name="filler3" type="StaticBody2D" parent="wallhitboxes" unique_id=797556078]
+visible = false
+
+[node name="ImportantArea2D" type="Node2D" parent="." unique_id=1617775473]
+
+[node name="Door" type="Area2D" parent="ImportantArea2D" unique_id=454582071 groups=["door"]]
+position = Vector2(621, 592)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ImportantArea2D/Door" unique_id=1504600983]
+shape = SubResource("RectangleShape2D_jtfm4")
+
+[editable path="furnitures/restaurant/maintable_1/table1"]
+[editable path="furnitures/restaurant/maintable_2/table2"]
+[editable path="furnitures/restaurant/maintable_3/table3"]
+[editable path="furnitures/restaurant/maintable_4/table4"]

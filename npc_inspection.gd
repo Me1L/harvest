@@ -1,9 +1,9 @@
 extends PanelContainer
 @onready var close = $MarginContainer/Header/Header/Close
-@onready var name_label = $MarginContainer/Header/Header/NpcName
+@onready var name_label = $MarginContainer/Header/Header/NameHolder/NpcName
 @onready var personality_label = $MarginContainer/Header/Personaltiies
 @onready var history_container = $MarginContainer/Header/HistoryContainer
-
+@onready var DeadLabel = $MarginContainer/Header/Header/NameHolder/DeadLabel
 
 
 
@@ -16,10 +16,11 @@ func show_ins_npc(npc):
 		
 		
 	print('show?')
+	DeadLabel.hide()
 	self.show()
 	name_label.text = npc.npc_name
 	if npc.state == Enums.states.DEAD:
-		name_label.text = npc.npc_name + "DEAD"
+		DeadLabel.show()
 	personality_label.text = npc.personality_string
 	for i in npc.logs:
 

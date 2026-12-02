@@ -367,6 +367,7 @@ fill_to = Vector2(0.0688073, 0.188073)
 
 [node name="Player" type="CharacterBody2D" unique_id=842915033]
 light_mask = 3
+z_index = 10
 motion_mode = 1
 script = ExtResource("1_4flbx")
 
@@ -395,7 +396,6 @@ max_value = 2.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1760918371]
 light_mask = 3
 texture_filter = 1
-scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_qhqgy")
 animation = &"walk_up"
 frame_progress = 0.876711

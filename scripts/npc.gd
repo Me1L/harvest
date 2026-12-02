@@ -1,7 +1,7 @@
 extends RigidBody2D
 class_name NPC
-@onready var door = get_tree().get_first_node_in_group("door")
-
+var door
+@onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 var can_show_bubble = false:
 	set(value):
 		can_show_bubble = value
@@ -213,11 +213,11 @@ func _ready():
 	
 	$Hitbox.body_entered.connect(_body_entered)
 	
+	door = get_tree().get_first_node_in_group("door")
 	
 	print("temper: ",self.mood["temper"])
 	$Holder/Name.text = npc_name
 	self.fill_personality_string()
-	
 	
 
 func _chat_bubble_exited(body):
@@ -339,9 +339,8 @@ func start_SOCIALIZE():
 var max_walk_try = 10
 var walk_time = max_walk_try
 
-
-func PathFind(target):
-	pass
+func PathFind(target_position: Vector2):
+	nav_agent.target_position = target_position
 	
 	
 func start_LEAVE():
@@ -356,8 +355,10 @@ func start_LEAVE():
 	
 
 	
-func WALK(delta):#make the singular pathfinding another fucntion so it works for both npc and a chosen position
-	if not is_instance_valid(moving_data.get("target")):
+func WALK(delta):
+	var target = moving_data.get("target")
+
+	if not is_instance_valid(target):
 		cancel_action()
 		moving_data.clear()
 		return
@@ -367,30 +368,43 @@ func WALK(delta):#make the singular pathfinding another fucntion so it works for
 	if walk_time <= 0:
 		walk_time = max_walk_try
 		moving_data.clear()
-		state = Enums.states.IDLE
+		cancel_action()
 		return
 
-	var target = moving_data["target"]
+	if nav_agent.target_position.distance_to(target.global_position) > 8:
+		PathFind(target.global_position)
 
 	if global_position.distance_to(target.global_position) <= moving_data["stop_dist"]:
 		var callback = moving_data["function"]
 		var args = moving_data["args"]
 
 		moving_data.clear()
+
 		if callback:
 			callback.callv(args)
 		return
 
-	var direction = global_position.direction_to(target.global_position)
-	global_position += direction * wander_speed * delta
-	
-func move_to(target,stop_dist,function,args): # fight/ socialize should move them closer and once that finishes thye call that function
-	self.state = Enums.states.WALKING
+	var next_position = nav_agent.get_next_path_position()
+	var direction = global_position.direction_to(next_position)
+
+	if direction.length_squared() > 0:
+		global_position += direction * wander_speed * delta
+		
+		
+func move_to(target: Node2D, stop_dist, function, args):
+	state = Enums.states.WALKING
+
 	moving_data["target"] = target
 	moving_data["stop_dist"] = stop_dist
 	moving_data["function"] = function
 	moving_data["args"] = args
+
+	walk_time = max_walk_try
+
+	nav_agent.target_desired_distance = maxf(stop_dist, 4.0)
+	PathFind(target.global_position)
 	
+		
 func start_DRINK():
 	pass
 	
@@ -453,10 +467,6 @@ func SOCIALIZE(closest_npc):
 		
 	self.state = Enums.states.SOCIALIZE
 	closest_npc.cancel_action()
-<<<<<<< HEAD
-=======
-	closest_npc.cancel_interaction(closest_npc)
->>>>>>> origin/friend-work
 	InteractionHandler.add_interaction(self,closest_npc)
 	
 	

@@ -4,7 +4,7 @@
 [ext_resource type="Shader" uid="uid://ddioo2pf3p7rn" path="res://blur.gdshader" id="1_iwfq2"]
 [ext_resource type="Script" uid="uid://b5pg35dmdiigh" path="res://play_button.gd" id="2_qoqlk"]
 [ext_resource type="Script" uid="uid://cunjvrtggk0ca" path="res://quit.gd" id="3_qoqlk"]
-[ext_resource type="Texture2D" uid="uid://et6e5o4j8cd6" path="res://assets/images/bg.png" id="4_qoqlk"]
+[ext_resource type="Texture2D" uid="uid://c03slou3hcskb" path="res://assets/images/map.png" id="5_iwfq2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qoqlk"]
 shader = ExtResource("1_iwfq2")
@@ -145,7 +145,7 @@ offset_right = 44.052563
 offset_bottom = 44.278614
 scale = Vector2(28.92, 16.079998)
 mouse_filter = 2
-texture = ExtResource("4_qoqlk")
+texture = ExtResource("5_iwfq2")
 expand_mode = 2
 
 [connection signal="pressed" from="VBoxContainer/Quit" to="VBoxContainer/Quit" method="_on_pressed"]

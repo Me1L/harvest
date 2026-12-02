@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cqdk4n52wi17w" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="FontFile" uid="uid://cy3xox2l1g4di" path="res://fonts/ByteBounce.ttf" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://ca6etuoglnbvn" path="res://scenes/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b0sn822wqopmo" path="res://scenes/npc.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://bb5xmr7a5yp4h" path="res://UI.gd" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://dgbrmkb8udy07" path="res://event_log.gd" id="3_lquwl"]
 [ext_resource type="Script" uid="uid://cuqbm6meyhwf0" path="res://npc_inspection.gd" id="5_272bh"]
@@ -44,8 +45,6 @@ corner_radius_top_left = 2
 corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ry2dv"]
 
 [node name="Main" type="Node2D" unique_id=1000919601]
 script = ExtResource("1_7mycd")
@@ -180,15 +179,25 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="NpcName" type="Label" parent="CanvasLayer/UI/NpcInspection/MarginContainer/Header/Header" unique_id=770359070]
-custom_minimum_size = Vector2(425, 0)
+[node name="NameHolder" type="VBoxContainer" parent="CanvasLayer/UI/NpcInspection/MarginContainer/Header/Header" unique_id=1506176622]
+layout_mode = 2
+
+[node name="NpcName" type="Label" parent="CanvasLayer/UI/NpcInspection/MarginContainer/Header/Header/NameHolder" unique_id=770359070]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7137255, 0.41568628, 0.32941177, 1)
 theme_override_font_sizes/font_size = 64
 text = "Npc Name"
 
+[node name="DeadLabel" type="Label" parent="CanvasLayer/UI/NpcInspection/MarginContainer/Header/Header/NameHolder" unique_id=1376751235]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9718166, 0.18821487, 0.18494189, 1)
+theme_override_font_sizes/font_size = 32
+text = "Dead"
+
 [node name="Close" type="Button" parent="CanvasLayer/UI/NpcInspection/MarginContainer/Header/Header" unique_id=26463069]
-custom_minimum_size = Vector2(40, 40)
+custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7137255, 0.41568628, 0.32941177, 1)
 theme_override_font_sizes/font_size = 32
@@ -248,9 +257,6 @@ scale = Vector2(0.16000974, 0.36)
 [node name="GrabArea" parent="Player" index="1" unique_id=555973206]
 visible = false
 
-[node name="AnimatedSprite2D" parent="Player" index="3" unique_id=1760918371]
-scale = Vector2(1, 1)
-
 [node name="Sprite2D" parent="Player" index="4" unique_id=26417269]
 position = Vector2(0, 12)
 scale = Vector2(0.5, 0.5)
@@ -265,13 +271,15 @@ position_smoothing_enabled = true
 
 [node name="World" parent="." unique_id=2104672184 instance=ExtResource("7_272bh")]
 
-[node name="ImportantArea2D" type="Node2D" parent="World" unique_id=799969650]
+[node name="npc" parent="." unique_id=247536540 instance=ExtResource("2_0xm2m")]
+position = Vector2(543, 488)
 
-[node name="Door" type="Area2D" parent="World/ImportantArea2D" unique_id=54232860]
-position = Vector2(621, 592)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ImportantArea2D/Door" unique_id=1747009783]
-shape = SubResource("RectangleShape2D_ry2dv")
+[node name="npc2" parent="." unique_id=933818115 instance=ExtResource("2_0xm2m")]
+position = Vector2(573, 453)
 
 [editable path="Player"]
 [editable path="World"]
+[editable path="World/furnitures/restaurant/maintable_1/table1"]
+[editable path="World/furnitures/restaurant/maintable_2/table2"]
+[editable path="World/furnitures/restaurant/maintable_3/table3"]
+[editable path="World/furnitures/restaurant/maintable_4/table4"]

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bmyh4j1nacu1s"]
+
+[ext_resource type="Texture2D" uid="uid://cmp8bj1vlj8ac" path="res://assets/big_basic_table.png" id="1_j2hxs"]
+
+[node name="table1" type="Sprite2D" unique_id=706508352]
+z_index = 1
+texture = ExtResource("1_j2hxs")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1586579619]
+visible = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1415247230]
+polygon = PackedVector2Array(17, -15, -15, -16, -15, 24, 17, 23)

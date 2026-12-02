@@ -11,9 +11,10 @@ absorbent = true
 radius = 160.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v7lw1"]
-radius = 19.0
+radius = 8.5
 
 [node name="npc" type="RigidBody2D" unique_id=247536540 groups=["npc"]]
+z_index = 1
 mass = 15.0
 physics_material_override = SubResource("PhysicsMaterial_v7lw1")
 gravity_scale = 0.0
@@ -23,18 +24,18 @@ linear_damp_mode = 1
 linear_damp = 0.5
 script = ExtResource("1_nh2m4")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1745465987]
+
 [node name="ChatBubble" parent="." unique_id=794464715 instance=ExtResource("2_abqhh")]
 visible = false
-offset_top = -52.0
-offset_bottom = 12.0
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=709060014]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
+offset_left = -4.0
+offset_top = -25.0
+offset_right = 76.0
+offset_bottom = 39.0
+scale = Vector2(0.25, 0.25)
 
 [node name="Chatbubble_Area" type="Area2D" parent="." unique_id=117801370]
+visible = false
 
 [node name="HitboxChat" type="CollisionShape2D" parent="Chatbubble_Area" unique_id=733467574]
 shape = SubResource("CircleShape2D_abqhh")
@@ -46,26 +47,24 @@ shape = SubResource("CircleShape2D_abqhh")
 [node name="HitboxArea" type="CollisionShape2D" parent="Hitbox" unique_id=650549710]
 shape = SubResource("CircleShape2D_v7lw1")
 
-[node name="radius" type="CollisionShape2D" parent="." unique_id=1875507073]
-shape = SubResource("CircleShape2D_v7lw1")
-
 [node name="Holder" type="CenterContainer" parent="." unique_id=2060017331]
+visible = false
+z_index = 10
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -50.0
-offset_top = 24.0
+offset_top = 2.9999995
 offset_right = 50.0
-offset_bottom = 49.0
+offset_bottom = 28.0
 grow_horizontal = 2
 grow_vertical = 0
-scale = Vector2(2.33769, 1.64)
+scale = Vector2(0.39848468, 0.35309613)
 pivot_offset = Vector2(50, 12)
 
 [node name="Name" type="Label" parent="Holder" unique_id=1308931723]
-visible = false
 texture_filter = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -75,3 +74,19 @@ theme_override_font_sizes/font_size = 15
 text = "waltuh white"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1417277109]
+path_desired_distance = 3.0
+target_desired_distance = 3.0
+path_postprocessing = 1
+debug_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1244960006]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 24.0
+scale = Vector2(0.5, 0.5)
+
+[node name="radius" type="CollisionShape2D" parent="." unique_id=50782049]
+shape = SubResource("CircleShape2D_v7lw1")
