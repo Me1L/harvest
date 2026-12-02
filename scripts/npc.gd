@@ -1,5 +1,6 @@
 extends RigidBody2D
 class_name NPC
+@onready var door = get_tree().get_first_node_in_group("door")
 
 var can_show_bubble = false:
 	set(value):
@@ -20,9 +21,12 @@ var health = randi_range(100,200):
 			self.state = Enums.states.DEAD
 			self.remove_from_group("npc")
 			self.add_to_group("dead")
+
+
+	
+	
+var personality_string = ""
 var drunkness = 0.1
-
-
 var anger = 0:
 	
 	
@@ -49,13 +53,12 @@ var anger = 0:
 var state = Enums.states.IDLE
 var action_id
 			
-			
 var interaction = null	
 
 var mood = {
 	
 	"temper": randf()*2,
-	"sensitivity": randf()*2,
+	
 	
 }
 
@@ -72,13 +75,15 @@ var actions_to_func = {
 var moves = {
 	"WANDER": 0.3,
 	"SOCIALIZE" : 0.3,
-	"FIGHT": 0.015,
+	"FIGHT": 0.05,
 }
 
 
 var THROWN = false:
 	set(value):
 		THROWN = value
+		if self.state == Enums.states.DEAD:
+			return
 		if THROWN == true and not HELD:
 			cancel_action()
 			if fight_target:
@@ -104,6 +109,8 @@ var THROWN = false:
 var HELD = false:
 	set(value):
 		HELD = value
+		if self.state == Enums.states.DEAD:
+			return
 		if HELD == true:
 			if fight_target:
 				fight_target.cancel_action()
@@ -127,6 +134,10 @@ var rng = RandomNumberGenerator.new()
 			
 #mood and the vibe of the club shld affect how fast anger go up and anger decides thier behavior
 
+
+
+
+
 func disable_chat_bubble():
 	chat_bubble.hide()
 	
@@ -137,20 +148,25 @@ func show_name():
 func hide_name():
 	$Holder/Name.hide()
 	
+const max_log = 8
+	
 func add_log(message: String, anger: float):
-		logs.append({
+	logs.append({
 		"message": message,
 		"anger": snappedf(anger, 0.01)
-		})
-	
-#if can_show_bubble:
+	})
+
+
+	if logs.size() > max_log:
+		logs.pop_front()
+		
 func say(text):
 	if self.state == Enums.states.DEAD:
 		return
 	chat_bubble.show_text(text)
 	chat_bubble.show()
 	$BubbleTimer.start(2.5)
-#if npc1.can_show_bubble or npc2.can_show_bubble:
+	
 func force_say(text,npc1,npc2): # says the text if one of the npc can say it, so if ur in ranger of one while both are talkn u cna see btoh
 	if self.state == Enums.states.DEAD:
 		return
@@ -167,10 +183,25 @@ func get_multiplier(value, max_value): # the hiogher = highher and lower equals 
 func _body_entered(hit):
 	if not hit is NPC:
 		return
-	if hit.linear_velocity.length()>3:
-		add_log("Bouncer hit me with a random dude",-0.1)
+	if hit.linear_velocity.length()>20 and (hit.HELD or hit.THROWN) :
+		add_log("Bouncer hit me with a random dude",0.1)
 		self.add_anger(0.1)
 		cancel_action()
+
+var physical_color = "[color=#FF6666]" # Red
+var economical_color = "[color=#75D99A]" # Green
+var good_color = "[color=#80C8FF]" # Light blue
+
+var end_color = "[/color]"
+
+func fill_personality_string():
+	personality_string = ""
+
+	if mood["temper"] < 0.5:
+		personality_string += " | " + good_color + "Saint" + end_color 	+" | "
+	if mood["temper"]>1.3:
+		personality_string += " | " + physical_color + "Short Tempered" + end_color + " | "
+		
 
 func _ready():
 	
@@ -185,6 +216,9 @@ func _ready():
 	
 	print("temper: ",self.mood["temper"])
 	$Holder/Name.text = npc_name
+	self.fill_personality_string()
+	
+	
 
 func _chat_bubble_exited(body):
 	if body is PLAYER:
@@ -219,7 +253,13 @@ func add_drunkness(amount):
 	
 	
 func choose_next_move():
-	moves["FIGHT"] = anger+(drunkness*0.5)
+	print(moves)
+	if self.state == Enums.states.DEAD:
+		return
+	if leaving:
+		return "start_LEAVE"
+	
+	moves["FIGHT"] = 0.05 + anger # 0.05 being the normal anger value
 	
 	var weights = moves.values()
 	
@@ -299,6 +339,23 @@ func start_SOCIALIZE():
 var max_walk_try = 10
 var walk_time = max_walk_try
 
+
+func PathFind(target):
+	pass
+	
+	
+func start_LEAVE():
+	if self.state == Enums.states.DEAD:
+		return
+	
+	
+	self.cancel_interaction(interaction)
+	self.state = Enums.states.LEAVING
+	
+	move_to(door,0,null,null)
+	
+
+	
 func WALK(delta):#make the singular pathfinding another fucntion so it works for both npc and a chosen position
 	if not is_instance_valid(moving_data.get("target")):
 		cancel_action()
@@ -313,22 +370,23 @@ func WALK(delta):#make the singular pathfinding another fucntion so it works for
 		state = Enums.states.IDLE
 		return
 
-	var npc = moving_data["target"]
+	var target = moving_data["target"]
 
-	if global_position.distance_to(npc.global_position) <= moving_data["stop_dist"]:
+	if global_position.distance_to(target.global_position) <= moving_data["stop_dist"]:
 		var callback = moving_data["function"]
 		var args = moving_data["args"]
 
 		moving_data.clear()
-		callback.callv(args)
+		if callback:
+			callback.callv(args)
 		return
 
-	var direction = global_position.direction_to(npc.global_position)
+	var direction = global_position.direction_to(target.global_position)
 	global_position += direction * wander_speed * delta
 	
-func move_to(npc,stop_dist,function,args): # fight/ socialize should move them closer and once that finishes thye call that function
+func move_to(target,stop_dist,function,args): # fight/ socialize should move them closer and once that finishes thye call that function
 	self.state = Enums.states.WALKING
-	moving_data["target"] = npc
+	moving_data["target"] = target
 	moving_data["stop_dist"] = stop_dist
 	moving_data["function"] = function
 	moving_data["args"] = args
@@ -362,6 +420,8 @@ func start_FIGHT():
 	move_to(closest_npc,50,start_FIGHT_2,[closest_npc,true])
 	
 	
+	
+	
 func start_FIGHT_2(closest_npc,aggregator): # not proud of the fact i need 3 functions for fighitng
 	
 	
@@ -369,6 +429,7 @@ func start_FIGHT_2(closest_npc,aggregator): # not proud of the fact i need 3 fun
 	fight_target = closest_npc
 	self.state = Enums.states.FIGHTING
 	if aggregator:
+		GameManager.change_vibe(-12,"A fight broke out In the XYZ area! Check their logs and throw out the aggregator!")
 		self.add_log("Unleashed anger on " + fight_target.npc_name,-0.3)
 		self.add_anger(-0.3)
 	else:
@@ -471,11 +532,18 @@ func take_punch(damage,npc):
 	self.health-=damage
 	
 	
+var leaving
+var leave_time = 200
 
 var decision_time = 3
 func _physics_process(delta: float) -> void:
 	if self.state == Enums.states.DEAD:
 		return
+		
+	leave_time -= delta
+	if leave_time <= 0:
+		leaving = true
+			
 	match self.state:
 		Enums.states.IDLE:
 			if state != Enums.states.IDLE or THROWN or HELD:

@@ -5,6 +5,7 @@ enum states {
 	SOCIALIZE,
 	FIGHTING,
 	WALKING,
-	DEAD
+	DEAD,
+	LEAVING
 }		
 		

@@ -13,15 +13,9 @@ const last_names = [
 	"Thomas", "Jackson", "Harris", "Martin", "Thompson", 
 	"Garcia", "Martinez", "Robinson", "Clark", "Lewis"
 ]
-var tutorial
 
 
-var vibe = 1:
-	set(value):
-			vibe = minf(value,0.1)
 			
-var max_vibe = 1
-var reputation = 1
 
 
 
@@ -29,5 +23,5 @@ func get_npc_name():
 	return first_names.pick_random() + " " + last_names.pick_random()
 
 func get_vibe_multiplier():
-	var percentage = float(vibe) / max_vibe
+	var percentage = float(GameManager.vibe) / GameManager.max_vibe
 	return max(0.2, 2.0 - (percentage * 2.0))

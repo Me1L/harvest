@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://r7qjg53nugex"]
 
 [ext_resource type="FontFile" uid="uid://cy3xox2l1g4di" path="res://fonts/ByteBounce.ttf" id="1_eiy7p"]
+[ext_resource type="Shader" uid="uid://ddioo2pf3p7rn" path="res://blur.gdshader" id="1_iwfq2"]
 [ext_resource type="Script" uid="uid://b5pg35dmdiigh" path="res://play_button.gd" id="2_qoqlk"]
 [ext_resource type="Script" uid="uid://cunjvrtggk0ca" path="res://quit.gd" id="3_qoqlk"]
 [ext_resource type="Texture2D" uid="uid://et6e5o4j8cd6" path="res://assets/images/bg.png" id="4_qoqlk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qoqlk"]
+shader = ExtResource("1_iwfq2")
+shader_parameter/blur_amount = 2.5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7a2f"]
 bg_color = Color(0.16078432, 0.13725491, 0.19215687, 1)
@@ -14,6 +19,10 @@ bg_color = Color(0.16078432, 0.13725491, 0.19215687, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iwfq2"]
 bg_color = Color(0.16078432, 0.13725491, 0.19215687, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7r1g0"]
+shader = ExtResource("1_iwfq2")
+shader_parameter/blur_amount = 2.5
+
 [node name="MainMenu" type="Control" unique_id=1269276293]
 layout_mode = 3
 anchors_preset = 15
@@ -23,7 +32,9 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TempBg" type="ColorRect" parent="." unique_id=2007894519]
+visible = false
 modulate = Color(1, 1, 1, 0.6)
+material = SubResource("ShaderMaterial_qoqlk")
 layout_mode = 0
 offset_right = 1279.0
 offset_bottom = 712.0
@@ -127,6 +138,8 @@ text = "music,sfx: aashraya"
 [node name="Bg" type="TextureRect" parent="." unique_id=2091305657]
 self_modulate = Color(1, 1, 1, 0.56078434)
 z_index = -1
+texture_filter = 4
+material = SubResource("ShaderMaterial_7r1g0")
 layout_mode = 0
 offset_right = 44.052563
 offset_bottom = 44.278614

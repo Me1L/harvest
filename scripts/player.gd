@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name PLAYER
 
 signal holding_changed
-
+signal show_ins
 
 const max_speed = 300.0
 const acceleration = 30
@@ -114,9 +114,7 @@ func _physics_process(delta: float):
 			return
 			
 		if hover:
-			print(Enums.states.keys()[hover.state])
-			for i in hover.logs:
-				print(i["message"] +" : "+ str(i["anger"]))
+			show_ins.emit(hover)
 					
 			
 		
