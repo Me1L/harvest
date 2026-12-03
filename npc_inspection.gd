@@ -4,7 +4,7 @@ extends PanelContainer
 @onready var personality_label = $MarginContainer/Header/Personaltiies
 @onready var history_container = $MarginContainer/Header/HistoryContainer
 @onready var DeadLabel = $MarginContainer/Header/Header/NameHolder/DeadLabel
-
+@onready var employee_bonus_label = $MarginContainer/Header/EmployeeBonus
 
 
 func _ready() -> void:
@@ -15,12 +15,14 @@ func show_ins_npc(npc):
 		child.queue_free()
 		
 		
+	employee_bonus_label.text = "Employee Bonus: ???"
 	print('show?')
 	DeadLabel.hide()
 	self.show()
 	name_label.text = npc.npc_name
 	if npc.state == Enums.states.DEAD:
 		DeadLabel.show()
+		
 	personality_label.text = npc.personality_string
 	for i in npc.logs:
 

@@ -3,11 +3,12 @@
 [ext_resource type="Script" uid="uid://cqdk4n52wi17w" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="FontFile" uid="uid://cy3xox2l1g4di" path="res://fonts/ByteBounce.ttf" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://ca6etuoglnbvn" path="res://scenes/player.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://b0sn822wqopmo" path="res://scenes/npc.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://bb5xmr7a5yp4h" path="res://UI.gd" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://dgbrmkb8udy07" path="res://event_log.gd" id="3_lquwl"]
 [ext_resource type="Script" uid="uid://cuqbm6meyhwf0" path="res://npc_inspection.gd" id="5_272bh"]
 [ext_resource type="PackedScene" uid="uid://1yt4hcwk2hhc" path="res://scenes/tileWIP.tscn" id="7_272bh"]
+[ext_resource type="Script" uid="uid://bui8sjelmvrik" path="res://door.gd" id="8_kek77"]
+[ext_resource type="PackedScene" uid="uid://c6yruwkni074r" path="res://scenes/drink.tscn" id="9_kek77"]
 
 [sub_resource type="Theme" id="Theme_h2yge"]
 default_font = ExtResource("1_h2yge")
@@ -163,6 +164,7 @@ offset_left = 333.8011
 offset_top = 104.636826
 offset_right = 833.8011
 offset_bottom = 604.63684
+scale = Vector2(1, 1.1199994)
 script = ExtResource("5_272bh")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI/NpcInspection" unique_id=1475411218]
@@ -216,6 +218,7 @@ text = "Characteristics:
 horizontal_alignment = 1
 
 [node name="Personaltiies" type="RichTextLabel" parent="CanvasLayer/UI/NpcInspection/MarginContainer/Header" unique_id=473384184]
+custom_maximum_size = Vector2(-1, 150)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 23
 bbcode_enabled = true
@@ -223,13 +226,21 @@ fit_content = true
 horizontal_alignment = 1
 
 [node name="HSeparator2" type="HSeparator" parent="CanvasLayer/UI/NpcInspection/MarginContainer/Header" unique_id=947815508]
-custom_minimum_size = Vector2(0, 50)
+custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
+
+[node name="EmployeeBonus" type="Label" parent="CanvasLayer/UI/NpcInspection/MarginContainer/Header" unique_id=1360348676]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.41568628, 0.32941177, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "Employee Bonus
+"
 
 [node name="Logs" type="Label" parent="CanvasLayer/UI/NpcInspection/MarginContainer/Header" unique_id=1032511485]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8980392, 0.7882353, 0.65882355, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 18
 text = "Logs: 
 "
 horizontal_alignment = 1
@@ -239,6 +250,7 @@ custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 
 [node name="HistoryContainer" type="VBoxContainer" parent="CanvasLayer/UI/NpcInspection/MarginContainer/Header/ScrollContainer" unique_id=1277388974]
+custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -271,11 +283,27 @@ position_smoothing_enabled = true
 
 [node name="World" parent="." unique_id=2104672184 instance=ExtResource("7_272bh")]
 
-[node name="npc" parent="." unique_id=247536540 instance=ExtResource("2_0xm2m")]
-position = Vector2(543, 488)
+[node name="bar_counter" parent="World/furnitures/bar" parent_id_path=PackedInt32Array(2104672184, 2005941719) index="1" unique_id=1506114365]
+scale = Vector2(1, 1.0056038)
 
-[node name="npc2" parent="." unique_id=933818115 instance=ExtResource("2_0xm2m")]
-position = Vector2(573, 453)
+[node name="Door" parent="World/ImportantArea2D" parent_id_path=PackedInt32Array(2104672184, 1617775473) index="0" unique_id=454582071]
+script = ExtResource("8_kek77")
+
+[node name="NpcHolder" type="Node2D" parent="." unique_id=190731321 groups=["npc_holder"]]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=442114012]
+
+[node name="Label" type="Label" parent="Node2D" unique_id=1168977273]
+offset_left = 599.0
+offset_top = 355.0
+offset_right = 641.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 8
+text = "Take Drink
+"
+
+[node name="Drink" parent="." unique_id=96836947 groups=["drink"] instance=ExtResource("9_kek77")]
+position = Vector2(618, 375)
 
 [editable path="Player"]
 [editable path="World"]

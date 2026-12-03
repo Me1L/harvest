@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c6yruwkni074r"]
+
+[ext_resource type="Texture2D" uid="uid://bbtr1jxwpxddk" path="res://assets/images/drink_bottle.png" id="1_sh5s6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ry2dv"]
+size = Vector2(1, 2)
+
+[node name="Drink" type="StaticBody2D" unique_id=96836947]
+position = Vector2(65, 33)
+scale = Vector2(14.039993, 11.679994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1367797286]
+shape = SubResource("RectangleShape2D_ry2dv")
+
+[node name="DrinkBottle" type="Sprite2D" parent="." unique_id=1113310851]
+position = Vector2(-2.9802322e-07, 3.2782555e-07)
+scale = Vector2(0.093750015, 0.093750015)
+texture = ExtResource("1_sh5s6")

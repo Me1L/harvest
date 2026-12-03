@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccgjyih46wmm8"
-path="res://.godot/imported/eyepatch.png-036e25658d1560b72b4be60d1e345fc7.ctex"
+path="res://.godot/imported/eyepatch.png-99c759f278ec369bcdd4b0b57c4ded3e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/npcs/npc_1/eyepatch.png"
-dest_files=["res://.godot/imported/eyepatch.png-036e25658d1560b72b4be60d1e345fc7.ctex"]
+source_file="res://assets/npcs/eyepatch.png"
+dest_files=["res://.godot/imported/eyepatch.png-99c759f278ec369bcdd4b0b57c4ded3e.ctex"]
 
 [params]
 

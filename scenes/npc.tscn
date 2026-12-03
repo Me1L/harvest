@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b0sn822wqopmo"]
 
 [ext_resource type="Script" uid="uid://cjcw8ta1dutw6" path="res://scripts/npc.gd" id="1_nh2m4"]
+[ext_resource type="SpriteFrames" uid="uid://caedl4d5nfovx" path="res://assets/frames/npc_1.tres" id="2_7n8xq"]
 [ext_resource type="PackedScene" uid="uid://7qn17p8jkn4l" path="res://scenes/chat_bubble.tscn" id="2_abqhh"]
 [ext_resource type="FontFile" uid="uid://58vl4ihjaubc" path="res://fonts/ARCADECLASSIC.TTF" id="3_rv78h"]
 
@@ -10,12 +11,15 @@ absorbent = true
 [sub_resource type="CircleShape2D" id="CircleShape2D_abqhh"]
 radius = 160.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_v7lw1"]
-radius = 8.5
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7n8xq"]
+size = Vector2(4.8076982, 8.333326)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4wlns"]
+size = Vector2(5, 9)
 
 [node name="npc" type="RigidBody2D" unique_id=247536540 groups=["npc"]]
 z_index = 1
-mass = 15.0
+mass = 200.0
 physics_material_override = SubResource("PhysicsMaterial_v7lw1")
 gravity_scale = 0.0
 lock_rotation = true
@@ -25,14 +29,15 @@ linear_damp = 0.5
 script = ExtResource("1_nh2m4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1745465987]
+position = Vector2(2, -6)
+sprite_frames = ExtResource("2_7n8xq")
+animation = &"down_walk"
 
 [node name="ChatBubble" parent="." unique_id=794464715 instance=ExtResource("2_abqhh")]
 visible = false
-offset_left = -4.0
-offset_top = -25.0
-offset_right = 76.0
-offset_bottom = 39.0
-scale = Vector2(0.25, 0.25)
+offset_top = -21.0
+offset_bottom = 43.0
+scale = Vector2(0.16999984, 0.16999984)
 
 [node name="Chatbubble_Area" type="Area2D" parent="." unique_id=117801370]
 visible = false
@@ -42,29 +47,24 @@ shape = SubResource("CircleShape2D_abqhh")
 
 [node name="BubbleTimer" type="Timer" parent="." unique_id=516168503]
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=522243489]
-
-[node name="HitboxArea" type="CollisionShape2D" parent="Hitbox" unique_id=650549710]
-shape = SubResource("CircleShape2D_v7lw1")
-
 [node name="Holder" type="CenterContainer" parent="." unique_id=2060017331]
-visible = false
 z_index = 10
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -50.0
-offset_top = 2.9999995
-offset_right = 50.0
-offset_bottom = 28.0
+offset_left = -56.999992
+offset_top = -1.9999993
+offset_right = 93.00001
+offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 0
 scale = Vector2(0.39848468, 0.35309613)
 pivot_offset = Vector2(50, 12)
 
 [node name="Name" type="Label" parent="Holder" unique_id=1308931723]
+visible = false
 texture_filter = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -81,12 +81,13 @@ target_desired_distance = 3.0
 path_postprocessing = 1
 debug_enabled = true
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1244960006]
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 24.0
-offset_bottom = 24.0
-scale = Vector2(0.5, 0.5)
-
 [node name="radius" type="CollisionShape2D" parent="." unique_id=50782049]
-shape = SubResource("CircleShape2D_v7lw1")
+position = Vector2(0.49999976, -0.49999994)
+scale = Vector2(1.0399987, 1.0800009)
+shape = SubResource("RectangleShape2D_7n8xq")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=522243489]
+
+[node name="HitboxArea" type="CollisionShape2D" parent="Hitbox" unique_id=650549710]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_4wlns")

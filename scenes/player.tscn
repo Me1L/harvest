@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://d4e12xb5gwr6y" path="res://animations/bouncer_up_walk.png" id="9_oprun"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sh265"]
-radius = 16.0
+radius = 5.0990195
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4flbx"]
 radius = 100.0
@@ -372,9 +372,11 @@ motion_mode = 1
 script = ExtResource("1_4flbx")
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1708400206]
+scale = Vector2(0.95413744, 2.2955565)
 shape = SubResource("CircleShape2D_sh265")
 
 [node name="GrabArea" type="Area2D" parent="." unique_id=555973206]
+scale = Vector2(0.7156523, 0.67999995)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GrabArea" unique_id=576268874]
 shape = SubResource("CircleShape2D_4flbx")

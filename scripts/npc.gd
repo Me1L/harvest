@@ -1,7 +1,91 @@
 extends RigidBody2D
 class_name NPC
 var door
+var midpoint
+
+var current_area = "Bar"
+
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+var facing = "down"
+var social_target = null
+
+const FRAMES_FOLDER = "res://assets/frames/"
+
+
+
+func assign_random_character():
+	var dir = DirAccess.open(FRAMES_FOLDER)
+
+	if dir == null:
+		push_error("Could not open NPC frames folder!")
+		return
+
+	var files = []
+
+	dir.list_dir_begin()
+	var file = dir.get_next()
+
+	while file != "":
+		if file.ends_with(".tres") and not dir.current_is_dir():
+			files.append(file)
+
+		file = dir.get_next()
+
+	dir.list_dir_end()
+
+	if files.is_empty():
+		push_error("No SpriteFrames resources found!")
+		return
+
+	var random_file = files.pick_random()
+	var frames = load(FRAMES_FOLDER + random_file) as SpriteFrames
+
+	if frames:
+		animated_sprite.sprite_frames = frames
+	else:
+		push_error("Failed to load SpriteFrames: " + random_file)
+		
+		
+		
+func update_npc_animation():
+	if animated_sprite.sprite_frames == null:
+		return
+	var direction = Vector2.ZERO
+	var moving = false
+
+	match state:
+		Enums.states.WALKING:
+			direction = linear_velocity
+			moving = direction.length() > 2
+
+		Enums.states.WANDERING:
+			direction = wander_target - global_position
+			moving = direction.length() > 2
+
+		Enums.states.FIGHTING:
+			if is_instance_valid(fight_target):
+				direction = fight_target.global_position - global_position
+
+		Enums.states.SOCIALIZE:
+			if is_instance_valid(social_target):
+				direction = social_target.global_position - global_position
+
+	if direction.length_squared() > 0.01:
+		if abs(direction.x) > abs(direction.y):
+			facing = "right" if direction.x > 0 else "left"
+		else:
+			facing = "down" if direction.y > 0 else "up"
+
+	var animation = facing + ("_walk" if moving else "_idle")
+
+	if animated_sprite.sprite_frames.has_animation(animation):
+		if animated_sprite.animation != animation:
+			animated_sprite.play(animation)
+
+
+
 var can_show_bubble = false:
 	set(value):
 		can_show_bubble = value
@@ -14,14 +98,15 @@ var npc_name = Global.get_npc_name()
 var health = randi_range(100,200):
 	set(value):
 		health = value
-		print('took damage i thinkj')
 		if value <= 0:
-			print(self.npc_name+" is dead")
 			say("🪦")
+			GameManager.npc_count-=1
 			self.state = Enums.states.DEAD
 			self.remove_from_group("npc")
 			self.add_to_group("dead")
-
+		
+		if interaction != null:
+			InteractionHandler.cancel_interaction(interaction)
 
 	
 	
@@ -34,38 +119,45 @@ var anger = 0:
 		if self.state == Enums.states.DEAD:
 			return
 		anger = clampf(value, 0.0, 1.0)
-		
+	
 		var anger_percent = anger/1
-		$ColorRect.modulate = Color.WHITE.lerp(
+		self.modulate = Color.WHITE.lerp(
 			Color(1.0, 0.2, 0.2),
 			anger_percent)
 			
-			
-			
-		if value>0:
-			say("😡")
-			
-		elif self.state == Enums.states.FIGHTING and value<0:
+		if self.state == Enums.states.FIGHTING and value < 0:
 			say("😈")
-		else:
-			say('😊')
 			
-var state = Enums.states.IDLE
+			
+		
+			
+var state = Enums.states.IDLE:
+	set(new_state):
+		if state == Enums.states.DEAD:
+			return
+		else:
+			state = new_state
 var action_id
 			
 var interaction = null	
 
 var mood = {
-	
-	"temper": randf()*2,
-	
-	
+	"temper": randf_range(0.0, 2.0),
+	"alchoholic": randf_range(0.0, 2.0),
+	"sensitivity": randf_range(0.5, 1.5),
+	"sociability": randf_range(0.5, 1.5),
+	"restlessness": randf_range(0.5, 1.5)
 }
+
+var personality_traits = []
+var employee_bonus = 0
 
 var actions_to_func = {
 	"WANDER": start_WANDER,
 	"SOCIALIZE": start_SOCIALIZE,
 	"FIGHT": start_FIGHT,
+	"LEAVE":start_LEAVE,
+	"DRINK":start_DRINK
 }
 
 
@@ -75,7 +167,9 @@ var actions_to_func = {
 var moves = {
 	"WANDER": 0.3,
 	"SOCIALIZE" : 0.3,
-	"FIGHT": 0.05,
+	"FIGHT": 0.005,
+	"DRINK":0.2,
+	
 }
 
 
@@ -84,6 +178,9 @@ var THROWN = false:
 		THROWN = value
 		if self.state == Enums.states.DEAD:
 			return
+		if THROWN == true:
+			self.cancel_interaction_self()
+			
 		if THROWN == true and not HELD:
 			cancel_action()
 			if fight_target:
@@ -92,7 +189,6 @@ var THROWN = false:
 			self.mass = 1
 			self.linear_velocity = Vector2.ZERO
 			self.angular_velocity = 0.0
-			self.remove_collision_exception_with(self)
 			self.physics_material_override.bounce = 0.8
 			self.physics_material_override.friction = 0
 			self.physics_material_override.absorbent = false
@@ -101,7 +197,7 @@ var THROWN = false:
 			self.add_anger(0.2*maxf(get_multiplier(LAST_THROWN_FORCE,1000),1)) # the 1000 is the max force, chang when needed
 			self.add_log("Got THROWN by the bouncer" , (get_anger_calc(0.2*maxf(get_multiplier(LAST_THROWN_FORCE,1000),1))))
 		else:
-			self.mass = 15
+			self.mass = 200
 			self.physics_material_override.friction = 1
 			self.physics_material_override.bounce = 0
 			self.physics_material_override.absorbent = true
@@ -112,10 +208,12 @@ var HELD = false:
 		if self.state == Enums.states.DEAD:
 			return
 		if HELD == true:
+			self.cancel_interaction_self()
 			if fight_target:
+				
+				cancel_action()
 				fight_target.cancel_action()
 				fight_target.state = Enums.states.IDLE
-			cancel_action()
 			
 			
 			self.add_anger(0.1)
@@ -153,7 +251,7 @@ const max_log = 8
 func add_log(message: String, anger: float):
 	logs.append({
 		"message": message,
-		"anger": snappedf(anger, 0.01)
+		"anger": snappedf(anger, 0.001)
 	})
 
 
@@ -188,23 +286,141 @@ func _body_entered(hit):
 		self.add_anger(0.1)
 		cancel_action()
 
-var physical_color = "[color=#FF6666]" # Red
-var economical_color = "[color=#75D99A]" # Green
-var good_color = "[color=#80C8FF]" # Light blue
+var physical_color = "#FF6666"
+var economical_color = "#75D99A"
+var good_color = "#80C8FF"
 
 var end_color = "[/color]"
 
+
+func generate_employee_bonus():
+	var bonus = randi_range(5, 20)
+
+	for t in personality_traits:
+		bonus += t["modifier"]
+
+	employee_bonus = clampi(bonus, 0, 25)
+
+
+
+
+
+func add_personality(trait_name: String, description: String, color: String, bonus_modifier: int):
+	personality_traits.append({
+		"name": trait_name,
+		"description": description,
+		"modifier": bonus_modifier
+	})
+
+	personality_string += (
+		"[color=" + color + "][b]" + trait_name + "[/b][/color]\n"
+		+ description + "\n\n"
+	)
+
+
+
 func fill_personality_string():
 	personality_string = ""
+	personality_traits.clear()
 
 	if mood["temper"] < 0.5:
-		personality_string += " | " + good_color + "Saint" + end_color 	+" | "
-	if mood["temper"]>1.3:
-		personality_string += " | " + physical_color + "Short Tempered" + end_color + " | "
-		
+		add_personality(
+			"Saint",
+			"Has a hard time getting angry",
+			good_color,
+			2
+		)
+
+	if mood["temper"] > 1.3:
+		add_personality(
+			"Short Tempered",
+			"Gets angry easily and is more likely to cause trouble.",
+			physical_color,
+			-5
+		)
+
+	if mood["alchoholic"] > 1.4:
+		add_personality(
+			"Alcoholic",
+			"Frequently orders drinks.",
+			economical_color,
+			-8
+		)
+
+	if punch_strength >= 12:
+		add_personality(
+			"Hard Hitter",
+			"Deals considerable damage during fights.",
+			physical_color,
+			-3
+		)
+
+	if mood["sociability"] > 1.3:
+		add_personality(
+			"Social Butterfly",
+			"Enjoys socializing with other customers.",
+			good_color,
+			3
+		)
+
+	if mood["restlessness"] > 1.3:
+		add_personality(
+			"Restless",
+			"Has trouble staying in one place for long.",
+			physical_color,
+			-2
+		)
+
+	if mood["sociability"] < 0.5:
+		add_personality(
+			"Can't Socialize",
+			"Struggles to socialize with other customers.",
+			physical_color,
+			-3
+		)
+
+	if mood["restlessness"] < 0.5:
+		add_personality(
+			"Homebody",
+			"Prefers staying in one place.",
+			good_color,
+			2
+		)
+
+
+
+
+	if mood["sociability"] < 0.5 and mood["restlessness"] < 0.5:
+		add_personality(
+			"Loner",
+			"Prefers keeping to themselves.",
+			physical_color,
+			-1
+		)
+
+	if mood["sociability"] > 1.5 and mood["alchoholic"] > 1.4:
+		add_personality(
+			"Party Animal",
+			"Loves drinking and meeting other customers.",
+			economical_color,
+			1
+		)
+
+	if mood["sociability"] > 1.5 and mood["temper"] < 0.8:
+		add_personality(
+			"Philosopher",
+			"Enjoys discussing life and big ideas.",
+			good_color,
+			4
+		)
+
+
+	if personality_traits.is_empty():
+		personality_string = "No notable personality traits."
 
 func _ready():
-	
+	assign_random_character()
+	animated_sprite.play("down_idle")
 	chat_bubble = $ChatBubble
 	sleeping_state_changed.connect(_on_sleeping_changed)
 	$Chatbubble_Area.body_entered.connect(_chat_bubble_entered)
@@ -214,10 +430,13 @@ func _ready():
 	$Hitbox.body_entered.connect(_body_entered)
 	
 	door = get_tree().get_first_node_in_group("door")
-	
+	midpoint = get_tree().get_first_node_in_group("midpoint")
+
 	print("temper: ",self.mood["temper"])
 	$Holder/Name.text = npc_name
 	self.fill_personality_string()
+	self.generate_employee_bonus()
+	self.move_to(midpoint,randf_range(1,50),null,null)
 	
 
 func _chat_bubble_exited(body):
@@ -238,11 +457,11 @@ func _on_sleeping_changed():
 	
 
 func get_anger_calc(amount):
-	return (amount * mood["temper"]) * Global.get_vibe_multiplier()
+	return (amount * mood["temper"]) * Global.get_vibe_multiplier() * 0.5
 
 
 func add_anger(anger_amount):
-	var value_to_add = (anger_amount * mood["temper"]) * Global.get_vibe_multiplier()
+	var value_to_add = (anger_amount * 0.5 * mood["temper"]) * Global.get_vibe_multiplier()
 	anger += value_to_add
 	
 func add_drunkness(amount):
@@ -257,9 +476,13 @@ func choose_next_move():
 	if self.state == Enums.states.DEAD:
 		return
 	if leaving:
-		return "start_LEAVE"
+		actions_to_func["LEAVE"].call()
+		return
+	moves["FIGHT"] = 0.002 + pow(anger, 3) * 0.03
+	moves["DRINK"] = 0.3 * mood["alchoholic"]
+	moves["SOCIALIZE"] = 0.3 * mood["sociability"]
+	moves["WANDER"] = 0.3 * mood["restlessness"]
 	
-	moves["FIGHT"] = 0.05 + anger # 0.05 being the normal anger value
 	
 	var weights = moves.values()
 	
@@ -298,7 +521,7 @@ var fight_target
 
 func start_WANDER():
 	var random_direction = Vector2.RIGHT.rotated(randf_range(0, TAU))
-	var distance = randf_range(50, 200)
+	var distance = randf_range(20,50)
 	wander_time = max_wander_time
 	wander_target = global_position + random_direction * distance
 
@@ -331,9 +554,10 @@ func start_SOCIALIZE():
 	if not closest or closest>200:
 		print('canceling interaction')
 		cancel_action()
+		choose_next_move()
 		return
 		
-	move_to(closest_npc,25,SOCIALIZE,[closest_npc])
+	move_to(closest_npc,35,SOCIALIZE,[closest_npc])
 	
 	
 var max_walk_try = 10
@@ -348,9 +572,8 @@ func start_LEAVE():
 		return
 	
 	
-	self.cancel_interaction(interaction)
+	self.cancel_interaction_self()
 	self.state = Enums.states.LEAVING
-	
 	move_to(door,0,null,null)
 	
 
@@ -368,6 +591,7 @@ func WALK(delta):
 	if walk_time <= 0:
 		walk_time = max_walk_try
 		moving_data.clear()
+		self.linear_velocity = Vector2.ZERO
 		cancel_action()
 		return
 
@@ -379,7 +603,7 @@ func WALK(delta):
 		var args = moving_data["args"]
 
 		moving_data.clear()
-
+		self.linear_velocity = Vector2.ZERO
 		if callback:
 			callback.callv(args)
 		return
@@ -388,10 +612,11 @@ func WALK(delta):
 	var direction = global_position.direction_to(next_position)
 
 	if direction.length_squared() > 0:
-		global_position += direction * wander_speed * delta
+		linear_velocity = direction * wander_speed
+	else:
+		linear_velocity = Vector2.ZERO
 		
-		
-func move_to(target: Node2D, stop_dist, function, args):
+func move_to(target, stop_dist, function, args):
 	state = Enums.states.WALKING
 
 	moving_data["target"] = target
@@ -404,9 +629,19 @@ func move_to(target: Node2D, stop_dist, function, args):
 	nav_agent.target_desired_distance = maxf(stop_dist, 4.0)
 	PathFind(target.global_position)
 	
+var waiting_drink = false
+var waiting_drink_time = 16
+		
 		
 func start_DRINK():
-	pass
+	self.state = Enums.states.DRINKING
+	self.waiting_drink = true
+	self.waiting_drink_time = 16
+	
+	if not GameManager.has_bartender:
+		GameManager.log_event(self.npc_name+" ordered a drink in the "+ self.current_area +"("+str(self.waiting_drink_time)+"s left!)","quest")
+	
+	say("🍷")
 	
 func start_FIGHT():
 	var npcs = get_tree().get_nodes_in_group("npc")
@@ -415,7 +650,7 @@ func start_FIGHT():
 	for npc in npcs:
 		if not is_instance_valid(npc):
 			continue
-		if npc.state in [Enums.states.DEAD, Enums.states.FIGHTING, Enums.states.WALKING]:
+		if npc.state not in [Enums.states.IDLE,Enums.states.WANDERING,Enums.states]:
 			continue
 		if npc == self or npc.HELD or npc.THROWN:
 			continue
@@ -438,16 +673,17 @@ func start_FIGHT():
 	
 func start_FIGHT_2(closest_npc,aggregator): # not proud of the fact i need 3 functions for fighitng
 	
-	
+	if state == Enums.states.DEAD:
+		return
 	
 	fight_target = closest_npc
 	self.state = Enums.states.FIGHTING
 	if aggregator:
-		GameManager.change_vibe(-12,"A fight broke out In the XYZ area! Check their logs and throw out the aggregator!")
-		self.add_log("Unleashed anger on " + fight_target.npc_name,-0.3)
+		GameManager.change_vibe(-12,"A fight broke out In the "+ self.current_area+ "! Check their logs and throw out the aggregator!")
+		self.add_log("Unleashed anger on " + fight_target.npc_name,get_anger_calc(-0.3))
 		self.add_anger(-0.3)
 	else:
-		self.add_log("Got in a fight with " + fight_target.npc_name,0.3)
+		self.add_log("Got in a fight with " + fight_target.npc_name,get_anger_calc(0.3))
 		self.add_anger(0.3)
 	
 func cancel_interaction_self():
@@ -459,13 +695,17 @@ func cancel_interaction(npc):
 		InteractionHandler.cancel_interaction(npc.interaction)
 
 func SOCIALIZE(closest_npc):
+	if state == Enums.states.DEAD:
+		return
 	if closest_npc.state not in [Enums.states.IDLE,Enums.states.WANDERING]:
 		self.cancel_action()
 		return
 		
 		
-		
 	self.state = Enums.states.SOCIALIZE
+	social_target = closest_npc
+	
+	
 	closest_npc.cancel_action()
 	InteractionHandler.add_interaction(self,closest_npc)
 	
@@ -481,9 +721,31 @@ func WANDER(delta):
 	if global_position.distance_to(wander_target) < 5:
 		linear_velocity = Vector2.ZERO
 		self.cancel_action()
+		
+var got_drink = false
 
 func DRINK(delta):
-	pass
+	self.waiting_drink_time -= delta
+	
+	if got_drink:
+		got_drink = false
+		GameManager.add_money(GameManager.drink_cost)
+		add_log("Had a good drink!",self.get_anger_calc(-0.03))
+		add_anger(-0.03)
+		self.cancel_action()
+		return
+	
+	
+	if self.waiting_drink_time <= 0:
+		
+		self.add_log("Ordered a drink, did not get it.",self.get_anger_calc(0.05))
+		self.add_anger(0.05)
+		
+		if GameManager.has_bartender:
+			GameManager.log_event(self.npc_name+" didnt get the drink they ordered! Consider upgrading your bartender","failed")
+		else:
+			GameManager.log_event(self.npc_name+" didnt get the drink they ordered! Mabye get a bartender","failed")
+		self.cancel_action()
 	
 	
 	
@@ -495,6 +757,7 @@ var fight_anim_active
 var fight_tween
 
 
+	
 func play_fight_anim():
 	if not fight_target:
 		return 
@@ -547,13 +810,17 @@ func take_punch(damage,npc):
 	
 	
 var leaving
-var leave_time = 200
+var leave_time = randf_range(60,240)
+
 
 var decision_time = 3
 func _physics_process(delta: float) -> void:
 	if self.state == Enums.states.DEAD:
 		return
 		
+	update_npc_animation()
+	if state == Enums.states.IDLE:
+		anger = move_toward(anger, 0.0, 0.005 * delta)
 	leave_time -= delta
 	if leave_time <= 0:
 		leaving = true
@@ -581,6 +848,9 @@ func _physics_process(delta: float) -> void:
 	
 		Enums.states.FIGHTING:
 			FIGHT(delta)
+		
+		Enums.states.DRINKING:
+			DRINK(delta)
 		
 	
 	
