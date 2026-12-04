@@ -479,7 +479,7 @@ func choose_next_move():
 		actions_to_func["LEAVE"].call()
 		return
 	moves["FIGHT"] = 0.002 + pow(anger, 3) * 0.03
-	moves["DRINK"] = 0.3 * mood["alchoholic"]
+	moves["DRINK"] = 0.2 * mood["alchoholic"]
 	moves["SOCIALIZE"] = 0.3 * mood["sociability"]
 	moves["WANDER"] = 0.4 * mood["restlessness"]
 	

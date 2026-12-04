@@ -32,6 +32,9 @@ func add_event(message, category = "general"):
 		var oldest = get_child(0)
 		remove_child(oldest)
 		oldest.queue_free()
+		
+	await get_tree().process_frame
+	get_parent().scroll_vertical = get_parent().get_v_scroll_bar().max_value
 
 	
 func _ready():

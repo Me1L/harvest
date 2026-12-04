@@ -10,6 +10,8 @@ signal failed_item(item,npc)
 
 signal cost_changed()
 
+var unlocked_areas = ["bar"]
+
 
 var money = 0
 var target_money = 10000
@@ -20,6 +22,9 @@ var vibe = 100.0
 var max_basic_vibe = 100
 var max_vibe = 100.0
 
+var cost_hire_bartender = 30
+var cost_hire_chef = 240
+var cost_hire_dj = 800
 
 
 
@@ -35,7 +40,7 @@ var npc_count = 0:
 var max_npc_count = 5
 
 #drinks related stuff
-var has_bartender = true
+var has_bartender = false
 
 var drink_cost = 5
 var drink_serve_time = 3
@@ -61,7 +66,7 @@ func start_new_game():
 	money_changed.emit(money,"")
 	vibe_changed.emit(vibe)
 
-	log_event("Get ready to manage the club. And get rich or something")
+	log_event("Get ready to manage the club. Pick up a drink from the bar and get ready to serve")
 
 
 func add_money(amount, reason = ""):

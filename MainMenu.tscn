@@ -5,10 +5,6 @@
 [ext_resource type="Script" uid="uid://b5pg35dmdiigh" path="res://play_button.gd" id="2_qoqlk"]
 [ext_resource type="Texture2D" uid="uid://c03slou3hcskb" path="res://assets/images/map.png" id="5_iwfq2"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qoqlk"]
-shader = ExtResource("1_iwfq2")
-shader_parameter/blur_amount = 2.5
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7a2f"]
 bg_color = Color(0.16078432, 0.13725491, 0.19215687, 1)
 
@@ -26,15 +22,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="TempBg" type="ColorRect" parent="." unique_id=2007894519]
-visible = false
-modulate = Color(1, 1, 1, 0.6)
-material = SubResource("ShaderMaterial_qoqlk")
-layout_mode = 0
-offset_right = 1279.0
-offset_bottom = 712.0
-color = Color(0.06666667, 0.0627451, 0.08627451, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=751780129]
 layout_mode = 1

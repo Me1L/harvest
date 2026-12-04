@@ -11,3 +11,4 @@ func _ready():
 	
 	
 	$Player.show_ins.connect($CanvasLayer/UI/NpcInspection/MainInspection.show_ins_npc)
+	

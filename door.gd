@@ -31,7 +31,7 @@ func something_hit(hit):
 		
 		
 		
-var spawn_time = randf_range(10,60)
+var spawn_time = randf_range(10,30)
 var first = true
 func _process(delta):
 	if GameManager.npc_count >= GameManager.max_npc_count:

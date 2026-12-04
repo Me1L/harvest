@@ -315,19 +315,25 @@ offset_right = 1038.3767
 offset_bottom = 627.59955
 
 [node name="HireAsBartender" type="Button" parent="CanvasLayer/UI/NpcInspection/VBoxContainer" unique_id=1771354167]
+visible = false
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
 text = "Hire As Bartender : $235"
 
 [node name="HireAsCook" type="Button" parent="CanvasLayer/UI/NpcInspection/VBoxContainer" unique_id=1776133355]
+visible = false
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
-text = "Hire As Bartender : $235"
+theme_override_font_sizes/font_size = 22
+text = "Hire As Chef : $235"
 
 [node name="HireAsDJ" type="Button" parent="CanvasLayer/UI/NpcInspection/VBoxContainer" unique_id=1148604187]
+visible = false
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
-text = "Hire As Bartender : $235"
+theme_override_font_sizes/font_size = 22
+text = "Hire As DJ : $235"
 
 [node name="Player" parent="." unique_id=842915033 instance=ExtResource("1_ig7tw")]
 unique_name_in_owner = true
@@ -362,6 +368,9 @@ mouse_filter = 2
 
 [node name="bar_counter" parent="World/furnitures/bar" parent_id_path=PackedInt32Array(2104672184, 2005941719) index="1" unique_id=1506114365]
 scale = Vector2(1, 1.0056038)
+
+[node name="wallhitboxes" parent="World" index="6" unique_id=1855514102]
+visible = false
 
 [node name="Door" parent="World/ImportantArea2D" parent_id_path=PackedInt32Array(2104672184, 1617775473) index="0" unique_id=454582071]
 script = ExtResource("8_kek77")
