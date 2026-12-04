@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cd6u1o3l3hegv"]
+
+[ext_resource type="Script" uid="uid://d3snm6fki0wly" path="res://scripts/bartender.gd" id="1_6awep"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ry2dv"]
+size = Vector2(6, 8)
+
+[node name="Bartender" type="CharacterBody2D" unique_id=1315131957]
+script = ExtResource("1_6awep")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=780411225]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1569977895]
+shape = SubResource("RectangleShape2D_ry2dv")

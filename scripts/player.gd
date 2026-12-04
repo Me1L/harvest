@@ -4,12 +4,15 @@ class_name PLAYER
 signal holding_changed
 signal show_ins
 
+var current_area = "Bar"
+
+var holding_drink = null
 const max_speed = 100.0
 const acceleration = 30
 const friction = 50
 const select_color = Color(1,1,0.6,1)
 const max_force = 1000
-const force_increase_speed = 1 # ts means 1x per second, meaning it takes 2 seconds (hopefully)
+const force_increase_speed = 1
 
 var grab_area 
 var hover
@@ -26,150 +29,156 @@ var dir = "down"
 func _ready():
 	grab_area = $GrabArea
 
+
 func hover_new(target):
-	if hover: # change last hovers color back if it existss
+	if hover:
 		hover.modulate = Color(1,1,1,1)
-		hover.hide_name()
-			
+		if hover.has_method("hide_name"):
+			hover.hide_name()
+
 	hover = target
-	hover.show_name()
+	if hover.has_method("show_name"):
+		hover.show_name()
 	hover.modulate = select_color
+
 
 func dehover():
 	if hover:
 		hover.modulate = Color(1,1,1,1)
-		hover.hide_name()
-		
+		if hover.has_method("hide_name"):
+			hover.hide_name()
+
 		hover = null
+
 
 func stop_holding():
 	if holding:
+		holding.remove_collision_exception_with(self)
 
-		
-		
 		var direction = (get_global_mouse_position() - global_position).normalized()
-		var half_force = max_force/2 # doin this cuz the holding force goes to a max multiplier of 2
+		var half_force = max_force/2
 		var used_force = half_force*force
 		if force<0.2:
 			used_force = 0
-			
-		
+
 		holding.HELD = false
 		if force>0.2:
 			holding.THROWN = true
 		holding.sleeping = false
-	
-	
+
 		holding.linear_velocity = direction * used_force
-	
+
 		holding = null
-		
-		
-		
+
 		force = 0
 		$ForceProgress.value = force
 		$ForceProgress.visible = false
-		
-		
+
+
 func start_holding():
-	if hover:
+	if holding_drink:
+		if hover and hover.is_in_group("npc"):
+			if hover.state == Enums.states.DRINKING:
+				hover.got_drink = true
+
+		holding_drink.queue_free()
+		holding_drink = null
+		dehover()
+		return
+
+	if not hover:
+		return
+
+	if hover.is_in_group("drink"):
+		holding_drink = hover.duplicate()
+		holding_drink.get_node("CollisionShape2D").disabled = true
+		get_tree().current_scene.add_child(holding_drink)
+		holding_drink.global_position = get_global_mouse_position()
+		dehover()
+		return
+
+	if hover.is_in_group("npc") or hover.is_in_group("dead"):
 		holding = hover
 		dehover()
 		holding.HELD = true
 		holding.add_collision_exception_with(self)
-		
-		
-		
-		
-		
-		
+
+
 func _physics_process(delta: float):
-	
-	
-	var input =  Vector2(
+
+	var input = Vector2(
 		Input.get_action_strength("right")-Input.get_action_strength("left"),
 		Input.get_action_strength("down")-Input.get_action_strength("up")
 	).normalized()
-	
+
 	var lerp_weight = minf(delta*(acceleration if input else friction),1)
-	velocity =	lerp(velocity,input*max_speed,lerp_weight)
-	
-	
+	velocity = lerp(velocity,input*max_speed,lerp_weight)
+
 	move_and_slide()
-	
-	
-	
-	
-	
-	
+	if holding_drink:
+		var extra_pos = (get_global_mouse_position()-global_position).normalized()
+		holding_drink.global_position = global_position+(extra_pos*10)
 	if Input.is_action_just_pressed("grab"):
 		holding_m1 = true
-		
+
 	if Input.is_action_just_released("letgo"):
-		
 		if holding:
 			holding_m1 = false
 			force = 0
 			stop_holding()
 			return
-			
+
 		if hover:
 			show_ins.emit(hover)
-					
-			
-		
+
 	if Input.is_action_just_released("grab"):
 		holding_m1 = false
-		
+
 		if holding:
 			stop_holding()
 		else:
-			
 			start_holding()
-	
 	var things_in = grab_area.get_overlapping_bodies()
-	var current_closest
-	
+	var current_closest = INF
+
 	if not holding:
-		for thing in things_in: 
-			if not thing.is_in_group("npc") and not thing.is_in_group("dead"):
-				continue
-			
+		for thing in things_in:
+			if holding_drink:
+				if not thing.is_in_group("npc"):
+					continue
+			else:
+				if not thing.is_in_group("npc") and not thing.is_in_group("dead") and not thing.is_in_group("drink"):
+					continue
+
 			var dist = thing.global_position.distance_to(get_global_mouse_position())
-			if dist<35:
-				if current_closest and dist<current_closest or not current_closest: #long ahh statement checks if distance is close enuf and compares 
-					current_closest = dist
-					if hover != thing:
-						hover_new(thing)
-					
-					
-		if not current_closest:
+			if dist < 8 and dist < current_closest:
+				current_closest = dist
+				if hover != thing:
+					hover_new(thing)
+
+		if current_closest == INF:
 			dehover()
-			
+
 	else:
-		var extra_pos = (get_global_mouse_position()-self.global_position).normalized()
-		holding.global_position = self.global_position+(extra_pos*10)
-		
-		
+		if holding or holding_drink:
+			var extra_pos = (get_global_mouse_position()-global_position).normalized()
+
+			if holding:
+				holding.global_position = global_position+(extra_pos*10)
+			
+
 	if holding and holding_m1:
 		$ForceProgress.visible = true
-		
+
 		force = minf(force + force_increase_speed * delta, 2.0)
 		$ForceProgress.value = force
-		
-		
+
 	if input:
 		if abs(input.x) > abs(input.y):
 			dir = "right" if input.x > 0 else "left"
-			
 		else:
 			dir = "down" if input.y > 0 else "up"
 
 		$AnimatedSprite2D.play("walk_" + dir)
 	else:
 		$AnimatedSprite2D.play("idle_" + dir)
-			
-	
-	
-		
-	

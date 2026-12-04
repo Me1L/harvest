@@ -20,12 +20,16 @@ func add_event(message, category = "general"):
 	
 	elif category == "money":
 		entry.add_theme_color_override("font_color", Color("#75E69A"))
+	elif category == "quest":
+		entry.add_theme_color_override("font_color",Color(0.931, 0.682, 0.177, 1.0))
+	elif category == "failed":
+		entry.add_theme_color_override("font_color",Color(0.799, 0.328, 0.398, 1.0))
+		
 
 	add_child(entry)
-	move_child(entry, 0)
 
 	while get_child_count() > MAX_ENTRIES:
-		var oldest = get_child(get_child_count() - 1)
+		var oldest = get_child(0)
 		remove_child(oldest)
 		oldest.queue_free()
 

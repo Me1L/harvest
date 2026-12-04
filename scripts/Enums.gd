@@ -6,6 +6,7 @@ enum states {
 	FIGHTING,
 	WALKING,
 	DEAD,
-	LEAVING
+	LEAVING,
+	DRINKING
 }		
 		

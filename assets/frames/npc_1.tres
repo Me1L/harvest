@@ -1,6 +1,26 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://caedl4d5nfovx"]
 
-[ext_resource type="Texture2D" uid="uid://ccgjyih46wmm8" path="res://assets/npcs/npc_1/eyepatch.png" id="1_8byob"]
+[ext_resource type="Texture2D" uid="uid://ccgjyih46wmm8" path="res://assets/npcs/eyepatch.png" id="1_8byob"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8byob"]
+atlas = ExtResource("1_8byob")
+region = Rect2(135, 330, 27, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mulot"]
+atlas = ExtResource("1_8byob")
+region = Rect2(162, 330, 27, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nes6f"]
+atlas = ExtResource("1_8byob")
+region = Rect2(189, 330, 27, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6ntw"]
+atlas = ExtResource("1_8byob")
+region = Rect2(216, 330, 27, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rib4"]
+atlas = ExtResource("1_8byob")
+region = Rect2(243, 330, 27, 33)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aamfa"]
 atlas = ExtResource("1_8byob")
@@ -146,6 +166,26 @@ region = Rect2(269, 292, 33, 36)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_8byob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mulot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nes6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6ntw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rib4")
+}],
+"loop": 1,
+"name": &"down_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_aamfa")
 }, {
 "duration": 1.0,
@@ -202,11 +242,6 @@ animations = [{
 }],
 "loop": 1,
 "name": &"left_walk",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"new_animation",
 "speed": 5.0
 }, {
 "frames": [{

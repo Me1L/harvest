@@ -17,7 +17,16 @@ var objective_complete =  false
 
 var event_log 
 
+var npc_count = 0:
+	set(value):
+		npc_count = value
+		if value == 0:
+			log_event("You threw away your last customer! Wait about a minute for another one.")
+var max_npc_count = 5
 
+#drinks related stuff
+var has_bartender = false
+var drink_cost = 10
 
 
 
