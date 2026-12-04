@@ -245,7 +245,7 @@ size_flags_vertical = 3
 
 [node name="Player" parent="." unique_id=842915033 instance=ExtResource("1_ig7tw")]
 unique_name_in_owner = true
-position = Vector2(620, 488)
+position = Vector2(605, 554)
 collision_layer = 3
 collision_mask = 3
 platform_wall_layers = 3

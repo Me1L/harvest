@@ -1,22 +1,44 @@
 [gd_scene format=3 uid="uid://1yt4hcwk2hhc"]
 
+[ext_resource type="Shader" uid="uid://5ny2vw7yvpul" path="res://scenes/crt.gdshader" id="1_h1kc3"]
 [ext_resource type="PackedScene" uid="uid://bmyh4j1nacu1s" path="res://scenes/waste_scenes/table_1.tscn" id="1_q1mao"]
 [ext_resource type="Texture2D" uid="uid://ce7s3wojmc185" path="res://tiles/tile set WIP.png" id="1_w2cfb"]
 [ext_resource type="Texture2D" uid="uid://bvda3lyx6kggj" path="res://tiles/testfornow.png" id="2_j833e"]
 [ext_resource type="Texture2D" uid="uid://c8ao144ou3jtk" path="res://tiles/tile set WIP-sheet-sheet.png" id="4_dbbme"]
 [ext_resource type="Texture2D" uid="uid://vuiaow1y6dnq" path="res://tiles/tiles_extended.png" id="5_5f4dh"]
 [ext_resource type="Texture2D" uid="uid://b86odr64ijjn2" path="res://tiles/drinks_carpet.png" id="6_opdat"]
+[ext_resource type="Texture2D" uid="uid://b0gsg7nfw7bcv" path="res://assets/candle.png" id="6_ugcr3"]
 [ext_resource type="Texture2D" uid="uid://bv0ndhufpwf8t" path="res://assets/chair.png" id="8_i8uox"]
 [ext_resource type="Texture2D" uid="uid://gt1nhx5xmuk" path="res://assets/chair_up.png" id="9_5g2wa"]
 [ext_resource type="Texture2D" uid="uid://bi6otnf2n8vm8" path="res://assets/sofa_left.png" id="9_d43bo"]
+[ext_resource type="Texture2D" uid="uid://dq6sg01e5kyjp" path="res://assets/glass_table.png" id="9_q1mao"]
+[ext_resource type="Texture2D" uid="uid://p4kn3dj125ki" path="res://assets/pool_table.png" id="10_1d8og"]
 [ext_resource type="Texture2D" uid="uid://umtquw8nkjg7" path="res://assets/chair_right.png" id="10_d43bo"]
 [ext_resource type="Texture2D" uid="uid://qmquknjjai7f" path="res://assets/sofa_right.png" id="10_tidnj"]
+[ext_resource type="Texture2D" uid="uid://bvyrc7dk8u01x" path="res://assets/npcs/plant_rose.png" id="11_6p57l"]
 [ext_resource type="Texture2D" uid="uid://nmnvcccqes0b" path="res://assets/bar_counter.png" id="11_khq40"]
 [ext_resource type="Texture2D" uid="uid://c5apb1uyd54rv" path="res://assets/chair_left.png" id="11_tidnj"]
-[ext_resource type="Texture2D" uid="uid://b4mh5ktcr8ie8" path="res://assets/flower_in_pot.png" id="12_i8uox"]
 [ext_resource type="Texture2D" uid="uid://bc41dhlyft7wy" path="res://assets/bar_chair_red.png" id="12_khq40"]
+[ext_resource type="Texture2D" uid="uid://dmqdpm6vd06gl" path="res://assets/chess_board.png" id="12_qka2v"]
 [ext_resource type="Texture2D" uid="uid://beny5120y1f8c" path="res://assets/bar_chair_blue.png" id="13_jtfm4"]
+[ext_resource type="Texture2D" uid="uid://ijt6y6mwqw2d" path="res://assets/book_prop_flipped.png" id="13_rls8q"]
+[ext_resource type="Texture2D" uid="uid://c8ikrq87ho4f4" path="res://assets/feather_pen_prop.png" id="14_wiuw5"]
+[ext_resource type="Texture2D" uid="uid://6rt41bm52tbk" path="res://assets/speaker.png" id="15_n4yxb"]
+[ext_resource type="Texture2D" uid="uid://c0o6rbdg8w5np" path="res://assets/plant_long.png" id="15_s62bf"]
+[ext_resource type="Texture2D" uid="uid://bejxlp5yxeprt" path="res://assets/dj_table_and_set.png" id="16_qauaw"]
+[ext_resource type="Texture2D" uid="uid://bctaxpahx8f1k" path="res://assets/npcs/dj_npc.png" id="17_ugcr3"]
 [ext_resource type="Texture2D" uid="uid://bjn3nraubf2hd" path="res://assets/basic_table.png" id="18_q1mao"]
+[ext_resource type="Texture2D" uid="uid://b4mh5ktcr8ie8" path="res://assets/flower_in_pot.png" id="20_wiuw5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vf68r"]
+shader = ExtResource("1_h1kc3")
+shader_parameter/resolution = Vector2(320, 180)
+shader_parameter/scan_line_amount = 0.5
+shader_parameter/warp_amount = 0.05
+shader_parameter/vignette_amount = 0.5
+shader_parameter/vignette_intensity = 0.3
+shader_parameter/grille_amount = 0.05
+shader_parameter/brightness_boost = 1.2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bxc4r"]
 size = Vector2(368, 96)
@@ -28,10 +50,108 @@ colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 gradient = SubResource("Gradient_jtfm4")
 fill = 1
 fill_from = Vector2(0.5304348, 0.4869565)
-fill_to = Vector2(0.93043476, 0.24782608)
+fill_to = Vector2(0.88235295, 0.57058823)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiuw5"]
+atlas = ExtResource("6_ugcr3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1kc3"]
+atlas = ExtResource("6_ugcr3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82iox"]
+atlas = ExtResource("6_ugcr3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bxc4r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiuw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1kc3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82iox")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ry2dv"]
 size = Vector2(12, 14.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vf68r"]
+size = Vector2(98.888916, 69.99996)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7lhyx"]
+size = Vector2(42, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4phea"]
+size = Vector2(34, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_td4gm"]
+size = Vector2(186, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s62bf"]
+atlas = ExtResource("17_ugcr3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6p57l"]
+atlas = ExtResource("17_ugcr3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qka2v"]
+atlas = ExtResource("17_ugcr3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mggf"]
+atlas = ExtResource("17_ugcr3")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rls8q"]
+atlas = ExtResource("17_ugcr3")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vf68r"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s62bf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6p57l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qka2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0mggf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rls8q")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 10.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_wiuw5"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bxc4r"]
+gradient = SubResource("Gradient_wiuw5")
+fill = 1
+fill_from = Vector2(0.5117647, 0.49411765)
+fill_to = Vector2(0.85882354, 0.7705882)
 
 [sub_resource type="Environment" id="Environment_vf68r"]
 background_mode = 3
@@ -293,6 +413,14 @@ size = Vector2(20, 84)
 
 [node name="Node2D" type="Node2D" unique_id=2104672184]
 
+[node name="shader" type="CanvasLayer" parent="." unique_id=1925461499]
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=1717335729]
+material = SubResource("ShaderMaterial_vf68r")
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(32.08, 17.920002)
+
 [node name="hitboxes" type="Node2D" parent="." unique_id=1595894179]
 
 [node name="mid_block_collision" type="StaticBody2D" parent="hitboxes" unique_id=2131423238]
@@ -332,16 +460,20 @@ texture = ExtResource("10_d43bo")
 position = Vector2(963, 392)
 texture = ExtResource("11_tidnj")
 
-[node name="flower_pot" type="Sprite2D" parent="furnitures/restaurant/maintable_1" unique_id=1226151488]
-z_index = 3
-position = Vector2(951, 391)
-texture = ExtResource("12_i8uox")
-
 [node name="table_light" type="PointLight2D" parent="furnitures/restaurant/maintable_1" unique_id=680247756]
-position = Vector2(950, 396)
-color = Color(1, 1, 0.6901961, 1)
+position = Vector2(952, 393)
+color = Color(0.9722236, 0.95097834, 0, 1)
 energy = 0.7
 texture = SubResource("GradientTexture2D_vf68r")
+
+[node name="candle" type="AnimatedSprite2D" parent="furnitures/restaurant/maintable_1" unique_id=611698286]
+z_index = 3
+position = Vector2(952, 391)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_bxc4r")
+autoplay = "default"
+frame = 1
+frame_progress = 0.6397768
 
 [node name="maintable_2" type="Node2D" parent="furnitures/restaurant" unique_id=1372838750]
 unique_name_in_owner = true
@@ -370,10 +502,20 @@ texture = ExtResource("10_d43bo")
 position = Vector2(1903, 783)
 texture = ExtResource("11_tidnj")
 
-[node name="flower_pot" type="Sprite2D" parent="furnitures/restaurant/maintable_2" unique_id=1960622333]
+[node name="table_light" type="PointLight2D" parent="furnitures/restaurant/maintable_2" unique_id=2066180249]
+position = Vector2(1892, 786)
+color = Color(0.972549, 0.9490196, 0, 1)
+energy = 0.7
+texture = SubResource("GradientTexture2D_vf68r")
+
+[node name="candle" type="AnimatedSprite2D" parent="furnitures/restaurant/maintable_2" unique_id=1632803616]
 z_index = 3
-position = Vector2(1891, 781)
-texture = ExtResource("12_i8uox")
+position = Vector2(1891, 782)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_bxc4r")
+autoplay = "default"
+frame = 1
+frame_progress = 0.6397768
 
 [node name="maintable_3" type="Node2D" parent="furnitures/restaurant" unique_id=41252766]
 unique_name_in_owner = true
@@ -396,16 +538,26 @@ texture = ExtResource("10_d43bo")
 position = Vector2(961, 211)
 texture = ExtResource("11_tidnj")
 
-[node name="flower_pot" type="Sprite2D" parent="furnitures/restaurant/maintable_3" unique_id=1202098383]
-z_index = 3
-position = Vector2(949, 210)
-texture = ExtResource("12_i8uox")
-
 [node name="table3" parent="furnitures/restaurant/maintable_3" unique_id=843588245 instance=ExtResource("1_q1mao")]
 position = Vector2(948, 211)
 
 [node name="CollisionPolygon2D" parent="furnitures/restaurant/maintable_3/table3/StaticBody2D" parent_id_path=PackedInt32Array(843588245, 1586579619) index="0" unique_id=1415247230]
 polygon = PackedVector2Array(18, -16, -16, -16, -16, 22, 18, 22)
+
+[node name="table_light" type="PointLight2D" parent="furnitures/restaurant/maintable_3" unique_id=646106804]
+position = Vector2(949, 214)
+color = Color(0.972549, 0.9490196, 0, 1)
+energy = 0.7
+texture = SubResource("GradientTexture2D_vf68r")
+
+[node name="candle" type="AnimatedSprite2D" parent="furnitures/restaurant/maintable_3" unique_id=460168954]
+z_index = 3
+position = Vector2(949.99994, 211)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_bxc4r")
+autoplay = "default"
+frame = 1
+frame_progress = 0.6397768
 
 [node name="maintable_4" type="Node2D" parent="furnitures/restaurant" unique_id=692673710]
 unique_name_in_owner = true
@@ -434,17 +586,27 @@ texture = ExtResource("10_d43bo")
 position = Vector2(12, -1)
 texture = ExtResource("11_tidnj")
 
-[node name="flower_pot" type="Sprite2D" parent="furnitures/restaurant/maintable_4" unique_id=557389515]
+[node name="table_light" type="PointLight2D" parent="furnitures/restaurant/maintable_4" unique_id=1520351554]
+position = Vector2(0, 1)
+color = Color(0.972549, 0.9490196, 0, 1)
+energy = 0.7
+texture = SubResource("GradientTexture2D_vf68r")
+
+[node name="candle" type="AnimatedSprite2D" parent="furnitures/restaurant/maintable_4" unique_id=1880820367]
 z_index = 3
-position = Vector2(0, -2)
-texture = ExtResource("12_i8uox")
+position = Vector2(1.41859055e-05, -1.0000081)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_bxc4r")
+autoplay = "default"
+frame = 1
+frame_progress = 0.6397768
 
 [node name="recreation" type="Node2D" parent="furnitures" unique_id=1243941738]
 
 [node name="sofa_group_1" type="Node2D" parent="furnitures/recreation" unique_id=953517644]
 
 [node name="sofa_left_1" type="Sprite2D" parent="furnitures/recreation/sofa_group_1" unique_id=2041702577]
-position = Vector2(767, 546)
+position = Vector2(766, 537)
 texture = ExtResource("9_d43bo")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_1/sofa_left_1" unique_id=249542008]
@@ -455,7 +617,7 @@ position = Vector2(0.5, -4.5)
 shape = SubResource("RectangleShape2D_ry2dv")
 
 [node name="sofa_right_1" type="Sprite2D" parent="furnitures/recreation/sofa_group_1" unique_id=922735614]
-position = Vector2(706, 545)
+position = Vector2(705, 536)
 texture = ExtResource("10_tidnj")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_1/sofa_right_1" unique_id=346004610]
@@ -468,7 +630,7 @@ shape = SubResource("RectangleShape2D_ry2dv")
 [node name="sofa_group_2" type="Node2D" parent="furnitures/recreation" unique_id=1313781443]
 
 [node name="sofa_right" type="Sprite2D" parent="furnitures/recreation/sofa_group_2" unique_id=458524464]
-position = Vector2(500, 545)
+position = Vector2(500, 534)
 texture = ExtResource("9_d43bo")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_2/sofa_right" unique_id=22958159]
@@ -479,7 +641,7 @@ position = Vector2(0.5, -4.5)
 shape = SubResource("RectangleShape2D_ry2dv")
 
 [node name="sofa_left" type="Sprite2D" parent="furnitures/recreation/sofa_group_2" unique_id=360578408]
-position = Vector2(438, 545)
+position = Vector2(438, 534)
 texture = ExtResource("10_tidnj")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_2/sofa_left" unique_id=619472923]
@@ -492,7 +654,7 @@ shape = SubResource("RectangleShape2D_ry2dv")
 [node name="sofa_group_3" type="Node2D" parent="furnitures/recreation" unique_id=792951467]
 
 [node name="sofa_right" type="Sprite2D" parent="furnitures/recreation/sofa_group_3" unique_id=719603255]
-position = Vector2(766, 491)
+position = Vector2(766, 496)
 texture = ExtResource("9_d43bo")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_3/sofa_right" unique_id=228235102]
@@ -503,7 +665,7 @@ position = Vector2(0.5, -4.5)
 shape = SubResource("RectangleShape2D_ry2dv")
 
 [node name="sofa_left" type="Sprite2D" parent="furnitures/recreation/sofa_group_3" unique_id=1880681283]
-position = Vector2(704, 491)
+position = Vector2(704, 496)
 texture = ExtResource("10_tidnj")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_3/sofa_left" unique_id=141534310]
@@ -516,7 +678,7 @@ shape = SubResource("RectangleShape2D_ry2dv")
 [node name="sofa_group_4" type="Node2D" parent="furnitures/recreation" unique_id=940362213]
 
 [node name="sofa_right" type="Sprite2D" parent="furnitures/recreation/sofa_group_4" unique_id=1136883563]
-position = Vector2(501, 491)
+position = Vector2(501, 494)
 texture = ExtResource("9_d43bo")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_4/sofa_right" unique_id=880503679]
@@ -527,7 +689,7 @@ position = Vector2(0.5, -4.5)
 shape = SubResource("RectangleShape2D_ry2dv")
 
 [node name="sofa_left" type="Sprite2D" parent="furnitures/recreation/sofa_group_4" unique_id=303165840]
-position = Vector2(439, 491)
+position = Vector2(438, 494)
 texture = ExtResource("10_tidnj")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/sofa_group_4/sofa_left" unique_id=377138477]
@@ -536,6 +698,50 @@ visible = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/recreation/sofa_group_4/sofa_left/StaticBody2D" unique_id=1548351608]
 position = Vector2(0.5, -4.5)
 shape = SubResource("RectangleShape2D_ry2dv")
+
+[node name="glass_table_1" type="Sprite2D" parent="furnitures/recreation" unique_id=1406125689]
+position = Vector2(736, 511)
+texture = ExtResource("9_q1mao")
+
+[node name="glass_table_2" type="Sprite2D" parent="furnitures/recreation" unique_id=1676883278]
+position = Vector2(470, 511)
+texture = ExtResource("9_q1mao")
+
+[node name="pool_table" type="Sprite2D" parent="furnitures/recreation" unique_id=837471077]
+position = Vector2(600, 514)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("10_1d8og")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/recreation/pool_table" unique_id=1693982341]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/recreation/pool_table/StaticBody2D" unique_id=1051200172]
+position = Vector2(-0.555542, -23.888977)
+shape = SubResource("RectangleShape2D_vf68r")
+
+[node name="props" type="Node2D" parent="furnitures/recreation" unique_id=1273713183]
+
+[node name="plant_rose_1" type="Sprite2D" parent="furnitures/recreation/props" unique_id=701101200]
+z_index = 2
+position = Vector2(471, 542)
+texture = ExtResource("11_6p57l")
+
+[node name="plant_rose_2" type="Sprite2D" parent="furnitures/recreation/props" unique_id=1978157886]
+z_index = 2
+position = Vector2(737, 540)
+texture = ExtResource("11_6p57l")
+
+[node name="chess" type="Sprite2D" parent="furnitures/recreation/props" unique_id=503778775]
+position = Vector2(469, 512)
+texture = ExtResource("12_qka2v")
+
+[node name="flipped_book" type="Sprite2D" parent="furnitures/recreation/props" unique_id=882811877]
+position = Vector2(739, 499)
+texture = ExtResource("13_rls8q")
+
+[node name="feather_ink" type="Sprite2D" parent="furnitures/recreation/props" unique_id=1260186079]
+position = Vector2(732, 487)
+texture = ExtResource("14_wiuw5")
 
 [node name="bar" type="Node2D" parent="furnitures" unique_id=2005941719]
 
@@ -611,13 +817,83 @@ visible = false
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_ry2dv")
 
+[node name="long_plant_1" type="Sprite2D" parent="furnitures/bar" unique_id=1801567945]
+z_index = 2
+position = Vector2(451, 363)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("15_s62bf")
+
+[node name="long_plant_2" type="Sprite2D" parent="furnitures/bar" unique_id=707641458]
+z_index = 2
+position = Vector2(762.00006, 362)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("15_s62bf")
+
+[node name="props" type="Node2D" parent="furnitures/bar" unique_id=1424865123]
+
+[node name="flower_pot" type="Sprite2D" parent="furnitures/bar/props" unique_id=1206822602]
+position = Vector2(520, 366)
+texture = ExtResource("20_wiuw5")
+
+[node name="dance_area" type="Node2D" parent="furnitures" unique_id=1264818391]
+
+[node name="speaker_1" type="Sprite2D" parent="furnitures/dance_area" unique_id=1487228427]
+position = Vector2(364, 134)
+texture = ExtResource("15_n4yxb")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/dance_area/speaker_1" unique_id=2096780312]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/dance_area/speaker_1/StaticBody2D" unique_id=1829735806]
+position = Vector2(-16, -4.5)
+shape = SubResource("RectangleShape2D_7lhyx")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="furnitures/dance_area/speaker_1/StaticBody2D" unique_id=1416379354]
+position = Vector2(-16, -35.5)
+shape = SubResource("RectangleShape2D_4phea")
+
+[node name="speaker_2" type="Sprite2D" parent="furnitures/dance_area" unique_id=654249541]
+position = Vector2(133, 134)
+texture = ExtResource("15_n4yxb")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/dance_area/speaker_2" unique_id=267322240]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/dance_area/speaker_2/StaticBody2D" unique_id=1701116849]
+position = Vector2(-16, -4.5)
+shape = SubResource("RectangleShape2D_7lhyx")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="furnitures/dance_area/speaker_2/StaticBody2D" unique_id=1240980516]
+position = Vector2(-16, -35.5)
+shape = SubResource("RectangleShape2D_4phea")
+
+[node name="dj_table_and_set" type="Sprite2D" parent="furnitures/dance_area" unique_id=221604269]
+position = Vector2(230, 113)
+texture = ExtResource("16_qauaw")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="furnitures/dance_area/dj_table_and_set" unique_id=2044694433]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/dance_area/dj_table_and_set/StaticBody2D" unique_id=1817790091]
+position = Vector2(2, 3.5)
+shape = SubResource("RectangleShape2D_td4gm")
+
+[node name="dj" type="AnimatedSprite2D" parent="furnitures/dance_area" unique_id=1393467004]
+z_index = 2
+position = Vector2(228, 95)
+sprite_frames = SubResource("SpriteFrames_vf68r")
+animation = &"new_animation"
+autoplay = "new_animation"
+frame_progress = 0.80770916
+
+[node name="dj_ambient_light" type="PointLight2D" parent="furnitures/dance_area/dj" unique_id=1543625995]
+energy = 0.17
+texture = SubResource("GradientTexture2D_bxc4r")
+
 [node name="graphics" type="Node2D" parent="." unique_id=2027565642]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="graphics" unique_id=355365809]
 environment = SubResource("Environment_vf68r")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="graphics" unique_id=1827884571]
-color = Color(0.39893603, 0.37084058, 0.5346324, 1)
+color = Color(0.5031007, 0.47494006, 0.6471605, 1)
 
 [node name="tiles" type="Node2D" parent="." unique_id=1462644910]
 
@@ -636,48 +912,6 @@ layer_0/z_index = -1
 layer_0/tile_data = PackedInt32Array(1900575, 262144, 11, 1900576, 262144, 11, 1900577, 262144, 11, 1900578, 262144, 11, 1900579, 262144, 11, 1900580, 262144, 11, 1900581, 262144, 11, 1900582, 262144, 11, 1900583, 262144, 11, 1900584, 262144, 11, 1900585, 262144, 11, 1900586, 262144, 11, 1900587, 262144, 11, 1900588, 262144, 11, 1900589, 262144, 11, 1900590, 262144, 11, 1900591, 262144, 11, 2097179, 262144, 11, 2097180, 262144, 11, 2097181, 262144, 11, 2097182, 262144, 11, 2097183, 262144, 11, 2097184, 262144, 11, 2097185, 262144, 11, 2097186, 262144, 11, 2097187, 262144, 11, 2097188, 262144, 11, 2097189, 262144, 11, 2097190, 262144, 11, 2097191, 262144, 11, 2097192, 262144, 11, 2097193, 262144, 11, 2097194, 262144, 11, 2097195, 262144, 11, 2097196, 262144, 11, 2097197, 262144, 11, 2097198, 262144, 11, 2097199, 262144, 11, 2293807, 262144, 11, 2293806, 262144, 11, 2293805, 262144, 11, 2293804, 262144, 11, 2293803, 262144, 11, 2293802, 262144, 11, 2293801, 262144, 11, 2293800, 262144, 11, 2293799, 262144, 11, 2293798, 262144, 11, 2293797, 262144, 11, 2293796, 262144, 11, 2293795, 262144, 11, 2293794, 262144, 11, 2293793, 262144, 11, 2293792, 262144, 11, 2293791, 262144, 11, 2293790, 262144, 11, 2293789, 262144, 11, 2293788, 262144, 11, 2293787, 262144, 11, 1900571, 262144, 11, 1900572, 262144, 11, 1900573, 262144, 11, 1900574, 262144, 11, 1769498, 524288, 11, 1769499, 524288, 11, 1769500, 524288, 11, 1769501, 524288, 11, 1769502, 524288, 11, 1769503, 524288, 11, 1769504, 524288, 11, 1769505, 524288, 11, 1769506, 524288, 11, 1769507, 524288, 11, 1769508, 524288, 11, 1769509, 524288, 11, 1769510, 524288, 11, 1769511, 524288, 11, 1769512, 524288, 11, 1769513, 524288, 11, 1769514, 524288, 11, 1769515, 524288, 11, 1769516, 524288, 11, 1769517, 524288, 11, 1769518, 524288, 11, 1769519, 524288, 11, 1769520, 524288, 11, 1245201, 786435, 12, 1245202, 851971, 12, 1245203, 917507, 12, 1245204, 786435, 12, 1245205, 851971, 12, 1245206, 917507, 12, 1245207, 786435, 12, 1245208, 851971, 12, 1245209, 917507, 12, 1310737, 786435, 13, 1310738, 851971, 13, 1310739, 917507, 13, 1310740, 786435, 13, 1310741, 851971, 13, 1310742, 917507, 13, 1310743, 786435, 13, 1310744, 851971, 13, 1310745, 917507, 13, 1376273, 786435, 12, 1376274, 851971, 12, 1376275, 917507, 12, 1376276, 786435, 12, 1376277, 851971, 12, 1376278, 917507, 12, 1376279, 786435, 12, 1376280, 851971, 12, 1376281, 917507, 12, 1441809, 786435, 13, 1441810, 851971, 13, 1441811, 917507, 13, 1441812, 786435, 13, 1441813, 851971, 13, 1441814, 917507, 13, 1441815, 786435, 13, 1441816, 851971, 13, 1441817, 917507, 13, 1507345, 786435, 12, 1507346, 851971, 12, 1507347, 917507, 12, 1507348, 786435, 12, 1507349, 851971, 12, 1507350, 917507, 12, 1507351, 786435, 12, 1507352, 851971, 12, 1507353, 917507, 12, 1572881, 786435, 13, 1572882, 851971, 13, 1572883, 917507, 13, 1572884, 786435, 13, 1572885, 851971, 13, 1572886, 917507, 13, 1572887, 786435, 13, 1572888, 851971, 13, 1572889, 917507, 13, 1638417, 786435, 12, 1638418, 851971, 12, 1638419, 917507, 12, 1638420, 786435, 12, 1638421, 851971, 12, 1638422, 917507, 12, 1638423, 786435, 12, 1638424, 851971, 12, 1638425, 917507, 12, 1703953, 786435, 13, 1703954, 851971, 13, 1703955, 917507, 13, 1703956, 786435, 13, 1703957, 851971, 13, 1703958, 917507, 13, 1703959, 786435, 13, 1703960, 851971, 13, 1703961, 917507, 13, 1769489, 786435, 12, 1769490, 851971, 12, 1769491, 917507, 12, 1769492, 786435, 12, 1769493, 851971, 12, 1769494, 917507, 12, 1769495, 786435, 12, 1769496, 851971, 12, 1769497, 917507, 12, 1179652, 786435, 13, 1179653, 851971, 13, 1179654, 917507, 13, 1179655, 786435, 13, 1179656, 851971, 13, 1179657, 917507, 13, 1179658, 786435, 13, 1179659, 851971, 13, 1179660, 917507, 13, 1179661, 786435, 13, 1179662, 851971, 13, 1179663, 917507, 13, 1179664, 786435, 13, 1179665, 851971, 13, 1179666, 917507, 13, 1179667, 786435, 13, 1179668, 851971, 13, 1179669, 917507, 13, 1179670, 786435, 13, 1179671, 851971, 13, 1179672, 917507, 13, 1114116, 786435, 12, 1114117, 851971, 12, 1114118, 917507, 12, 1114119, 786435, 12, 1114120, 851971, 12, 1114121, 917507, 12, 1114122, 786435, 12, 1114123, 851971, 12, 1114124, 917507, 12, 1114125, 786435, 12, 1114126, 851971, 12, 1114127, 917507, 12, 1114128, 786435, 12, 1114129, 851971, 12, 1114130, 917507, 12, 1114131, 786435, 12, 1114132, 851971, 12, 1114133, 917507, 12, 1114134, 786435, 12, 1114135, 851971, 12, 1114136, 917507, 12, 524292, 786435, 13, 524293, 786435, 13, 524294, 851971, 13, 524295, 917507, 13, 524296, 786435, 13, 524297, 851971, 13, 524298, 917507, 13, 524299, 786435, 13, 524300, 851971, 13, 524301, 917507, 13, 524302, 786435, 13, 524303, 851971, 13, 524304, 917507, 13, 524305, 786435, 13, 524306, 851971, 13, 524307, 917507, 13, 524308, 786435, 13, 524309, 851971, 13, 524310, 917507, 13, 524311, 786435, 13, 524312, 851971, 13, 458756, 786435, 12, 458757, 851971, 12, 458758, 917507, 12, 458759, 786435, 12, 458760, 851971, 12, 458761, 917507, 12, 458762, 786435, 12, 458763, 851971, 12, 458764, 917507, 12, 458765, 786435, 12, 458766, 851971, 12, 458767, 917507, 12, 458768, 786435, 12, 458769, 851971, 12, 458770, 917507, 12, 458771, 786435, 12, 458772, 851971, 12, 458773, 917507, 12, 458774, 786435, 12, 458775, 851971, 12, 458776, 917507, 12, 1048599, 786435, 13, 1048600, 851971, 13, 1048601, 917507, 13, 1048602, 786435, 13, 1048603, 851971, 13, 1048604, 917507, 13, 1048605, 786435, 13, 1048606, 851971, 13, 1048607, 917507, 13, 1048608, 786435, 13, 1048609, 851971, 13, 1048610, 917507, 13, 1048611, 786435, 13, 1048612, 851971, 13, 1048613, 917507, 13, 1048614, 786435, 13, 1048615, 851971, 13, 1048616, 917507, 13, 1048617, 786435, 13, 1048618, 851971, 13, 1048619, 917507, 13, 1048620, 786435, 13, 1048621, 851971, 13, 1048622, 917507, 13, 983063, 786435, 12, 983064, 851971, 12, 983065, 917507, 12, 983066, 786435, 12, 983067, 851971, 12, 983068, 917507, 12, 983069, 786435, 12, 983070, 851971, 12, 983071, 917507, 12, 983072, 786435, 12, 983073, 851971, 12, 983074, 917507, 12, 983075, 786435, 12, 983076, 851971, 12, 983077, 917507, 12, 983078, 786435, 12, 983079, 851971, 12, 983080, 917507, 12, 983081, 786435, 12, 983082, 851971, 12, 983083, 917507, 12, 983084, 786435, 12, 983085, 851971, 12, 983086, 917507, 12, 917527, 786435, 13, 917528, 851971, 13, 917529, 917507, 13, 917530, 786435, 13, 917531, 851971, 13, 917532, 917507, 13, 917533, 786435, 13, 917534, 851971, 13, 917535, 917507, 13, 917536, 786435, 13, 917537, 851971, 13, 917538, 917507, 13, 917539, 786435, 13, 917540, 851971, 13, 917541, 917507, 13, 917542, 786435, 13, 917543, 851971, 13, 917544, 917507, 13, 917545, 786435, 13, 917546, 851971, 13, 917547, 917507, 13, 917548, 786435, 13, 917549, 851971, 13, 917550, 917507, 13, 851991, 786435, 12, 851992, 851971, 12, 851993, 917507, 12, 851994, 786435, 12, 851995, 851971, 12, 851996, 917507, 12, 851997, 786435, 12, 851998, 851971, 12, 851999, 917507, 12, 852000, 786435, 12, 852001, 851971, 12, 852002, 917507, 12, 852003, 786435, 12, 852004, 851971, 12, 852005, 917507, 12, 852006, 786435, 12, 852007, 851971, 12, 852008, 917507, 12, 852009, 786435, 12, 852010, 851971, 12, 852011, 917507, 12, 852012, 786435, 12, 852013, 851971, 12, 852014, 917507, 12, 786455, 786435, 13, 786456, 851971, 13, 786457, 917507, 13, 786458, 786435, 13, 786459, 851971, 13, 786460, 917507, 13, 786461, 786435, 13, 786462, 851971, 13, 786463, 917507, 13, 786464, 786435, 13, 786465, 851971, 13, 786466, 917507, 13, 786467, 786435, 13, 786468, 851971, 13, 786469, 917507, 13, 786470, 786435, 13, 786471, 851971, 13, 786472, 917507, 13, 786473, 786435, 13, 786474, 851971, 13, 786475, 917507, 13, 786476, 786435, 13, 786477, 851971, 13, 786478, 917507, 13, 589847, 786435, 12, 589848, 851971, 12, 589849, 917507, 12, 655383, 786435, 13, 655384, 851971, 13, 655385, 917507, 13, 720919, 786435, 12, 720920, 851971, 12, 720921, 917507, 12, 589828, 786435, 12, 589829, 851971, 12, 655364, 786435, 13, 655365, 851971, 13, 720900, 786435, 12, 720901, 851971, 12, 786436, 786435, 13, 786437, 851971, 13, 851972, 786435, 12, 851973, 851971, 12, 917508, 786435, 13, 917509, 851971, 13, 983044, 786435, 12, 983045, 851971, 12, 1048580, 786435, 13, 1048581, 851971, 13, 786479, 851971, 13, 786480, 917507, 13, 852015, 786435, 12, 852016, 851971, 12, 917551, 851971, 13, 917552, 917507, 13, 983087, 786435, 12, 983088, 851971, 12, 1048623, 851971, 13, 1048624, 851971, 13, 1114137, 851971, 12, 1179673, 851971, 13, 458777, 851971, 12, 524313, 917507, 13, 393220, 786435, 13, 393221, 851971, 13, 393222, 917507, 13, 393223, 786435, 13, 393224, 851971, 13, 393225, 917507, 13, 393226, 786435, 13, 393227, 851971, 13, 393228, 917507, 13, 393229, 786435, 13, 393230, 851971, 13, 393231, 917507, 13, 393232, 786435, 13, 393233, 851971, 13, 393234, 917507, 13, 393235, 786435, 13, 393236, 851971, 13, 393237, 917507, 13, 393238, 786435, 13, 393239, 851971, 13, 393240, 917507, 13, 393241, 851971, 13)
 
 [node name="redacted blocks" type="Node2D" parent="." unique_id=943773486]
-
-[node name="Sprite2D" type="Sprite2D" parent="redacted blocks" unique_id=944283659]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(735, 540)
-scale = Vector2(1.0935006, 1.1679333)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D2" type="Sprite2D" parent="redacted blocks" unique_id=1520093816]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(733, 488.99997)
-scale = Vector2(1.1957436, 1.3640683)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D3" type="Sprite2D" parent="redacted blocks" unique_id=1803041356]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(469, 488)
-scale = Vector2(1.3075464, 1.5931408)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D4" type="Sprite2D" parent="redacted blocks" unique_id=1977402367]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(467, 542)
-scale = Vector2(1.0935006, 1.1679333)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D5" type="Sprite2D" parent="redacted blocks" unique_id=152053791]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(604.00006, 513)
-scale = Vector2(2.3384006, 2.1220763)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D6" type="Sprite2D" parent="redacted blocks" unique_id=1318483626]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(434, 579)
-scale = Vector2(0.70173967, 0.9467012)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D7" type="Sprite2D" parent="redacted blocks" unique_id=381138094]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(761.00006, 581.99994)
-scale = Vector2(0.70173967, 0.9467012)
-texture = ExtResource("18_q1mao")
 
 [node name="Sprite2D8" type="Sprite2D" parent="redacted blocks" unique_id=1014173085]
 modulate = Color(0, 0, 0, 1)
@@ -709,12 +943,6 @@ position = Vector2(883.00006, 118.99999)
 scale = Vector2(5.901731, 0.6667012)
 texture = ExtResource("18_q1mao")
 
-[node name="Sprite2D13" type="Sprite2D" parent="redacted blocks" unique_id=1323116264]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(226, 121.00001)
-scale = Vector2(9.675742, 1.8440683)
-texture = ExtResource("18_q1mao")
-
 [node name="Sprite2D14" type="Sprite2D" parent="redacted blocks" unique_id=221013333]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(78.00001, 241)
@@ -725,18 +953,6 @@ texture = ExtResource("18_q1mao")
 modulate = Color(0, 0, 0, 1)
 position = Vector2(402.00003, 319)
 scale = Vector2(0.5017397, 3.306702)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D16" type="Sprite2D" parent="redacted blocks" unique_id=1633892493]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(443, 369.00003)
-scale = Vector2(1.0935006, 1.1679333)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D17" type="Sprite2D" parent="redacted blocks" unique_id=953193738]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(757, 365.00003)
-scale = Vector2(1.0935006, 1.1679333)
 texture = ExtResource("18_q1mao")
 
 [node name="pathfinding" type="Node2D" parent="." unique_id=19957048]
