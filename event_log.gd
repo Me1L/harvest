@@ -1,6 +1,6 @@
 extends VBoxContainer
 class_name Event_Log
-const MAX_ENTRIES = 6
+const MAX_ENTRIES = 12
 
 
 func add_event(message, category = "general"):
@@ -34,3 +34,5 @@ func add_event(message, category = "general"):
 		oldest.queue_free()
 
 	
+func _ready():
+	GameManager.event_logged.connect(self.add_event)

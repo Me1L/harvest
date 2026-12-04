@@ -151,7 +151,7 @@ func _physics_process(delta: float):
 					continue
 
 			var dist = thing.global_position.distance_to(get_global_mouse_position())
-			if dist < 8 and dist < current_closest:
+			if dist < 15 and dist < current_closest:
 				current_closest = dist
 				if hover != thing:
 					hover_new(thing)
@@ -164,7 +164,7 @@ func _physics_process(delta: float):
 			var extra_pos = (get_global_mouse_position()-global_position).normalized()
 
 			if holding:
-				holding.global_position = global_position+(extra_pos*10)
+				holding.global_position = global_position+(extra_pos*12)
 			
 
 	if holding and holding_m1:

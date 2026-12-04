@@ -6,9 +6,11 @@
 [ext_resource type="Script" uid="uid://bb5xmr7a5yp4h" path="res://UI.gd" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://dgbrmkb8udy07" path="res://event_log.gd" id="3_lquwl"]
 [ext_resource type="Script" uid="uid://cuqbm6meyhwf0" path="res://npc_inspection.gd" id="5_272bh"]
+[ext_resource type="Script" uid="uid://dh41mvnpmnk6" path="res://cost_holder.gd" id="6_4c57u"]
 [ext_resource type="PackedScene" uid="uid://1yt4hcwk2hhc" path="res://scenes/tileWIP.tscn" id="7_272bh"]
 [ext_resource type="Script" uid="uid://bui8sjelmvrik" path="res://door.gd" id="8_kek77"]
 [ext_resource type="PackedScene" uid="uid://c6yruwkni074r" path="res://scenes/drink.tscn" id="9_kek77"]
+[ext_resource type="PackedScene" uid="uid://cd6u1o3l3hegv" path="res://scenes/bartender.tscn" id="11_efxa6"]
 
 [sub_resource type="Theme" id="Theme_h2yge"]
 default_font = ExtResource("1_h2yge")
@@ -72,10 +74,15 @@ offset_bottom = 30.0
 grow_horizontal = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI/TopBar" unique_id=1141787298]
+custom_maximum_size = Vector2(-1, 200)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 0.9427826
+offset_top = -33.998207
+offset_right = 0.942749
+offset_bottom = 166.0018
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 16
@@ -84,10 +91,15 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/TopBar/MarginContainer" unique_id=1685053510]
+custom_minimum_size = Vector2(850, 100)
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="Bucks" type="RichTextLabel" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer" unique_id=2040685403]
+[node name="BucksContainer" type="VBoxContainer" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer" unique_id=2083191589]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="Bucks" type="RichTextLabel" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer/BucksContainer" unique_id=2040685403]
 custom_minimum_size = Vector2(300, 40)
 layout_mode = 2
 theme_override_colors/default_color = Color(0.8980392, 0.7882353, 0.65882355, 1)
@@ -97,7 +109,12 @@ bbcode_enabled = true
 text = "[wave amp=30 freq=3.0 connected=1]$100[/wave]"
 fit_content = true
 scroll_active = false
+horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Reasons" type="VBoxContainer" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer/BucksContainer" unique_id=1070192553]
+custom_minimum_size = Vector2(0, 125)
+layout_mode = 2
 
 [node name="spacer" type="Control" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer" unique_id=968767912]
 custom_minimum_size = Vector2(100, 0)
@@ -143,14 +160,17 @@ show_percentage = false
 
 [node name="EventChat" type="PanelContainer" parent="CanvasLayer/UI" unique_id=238932171]
 layout_mode = 0
-offset_left = 954.86475
-offset_top = 71.821236
-offset_right = 1238.8647
-offset_bottom = 255.82123
+offset_left = 951.8362
+offset_top = 86.81549
+offset_right = 1235.8362
+offset_bottom = 270.8155
 scale = Vector2(1.1232003, 1.0560014)
 theme_override_styles/panel = SubResource("StyleBoxFlat_272bh")
 
-[node name="EventLog" type="VBoxContainer" parent="CanvasLayer/UI/EventChat" unique_id=163418500]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/UI/EventChat" unique_id=560780662]
+layout_mode = 2
+
+[node name="EventLog" type="VBoxContainer" parent="CanvasLayer/UI/EventChat/ScrollContainer" unique_id=163418500]
 custom_minimum_size = Vector2(280, 180)
 layout_mode = 2
 script = ExtResource("3_lquwl")
@@ -165,6 +185,7 @@ offset_top = 104.636826
 offset_right = 833.8011
 offset_bottom = 604.63684
 scale = Vector2(1, 1.1199994)
+mouse_filter = 2
 script = ExtResource("5_272bh")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI/NpcInspection" unique_id=1475411218]
@@ -255,6 +276,28 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
+[node name="CostHolder" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=291292285 groups=["cost_holder"]]
+layout_mode = 0
+offset_left = 2.9122581
+offset_top = 46.005615
+offset_right = 295.41763
+offset_bottom = 226.07806
+mouse_filter = 2
+script = ExtResource("6_4c57u")
+
+[node name="DrinkCost" type="Label" parent="CanvasLayer/UI/CostHolder" unique_id=303697668]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "🍷Drink Cost: "
+
+[node name="FoodCost" type="Label" parent="CanvasLayer/UI/CostHolder" unique_id=173067138]
+visible = false
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "🍷Food Cost: "
+
 [node name="Player" parent="." unique_id=842915033 instance=ExtResource("1_ig7tw")]
 unique_name_in_owner = true
 position = Vector2(605, 554)
@@ -283,6 +326,9 @@ position_smoothing_enabled = true
 
 [node name="World" parent="." unique_id=2104672184 instance=ExtResource("7_272bh")]
 
+[node name="ColorRect" parent="World/shader" parent_id_path=PackedInt32Array(2104672184, 1925461499) index="0" unique_id=1717335729]
+mouse_filter = 2
+
 [node name="bar_counter" parent="World/furnitures/bar" parent_id_path=PackedInt32Array(2104672184, 2005941719) index="1" unique_id=1506114365]
 scale = Vector2(1, 1.0056038)
 
@@ -294,16 +340,21 @@ script = ExtResource("8_kek77")
 [node name="Node2D" type="Node2D" parent="." unique_id=442114012]
 
 [node name="Label" type="Label" parent="Node2D" unique_id=1168977273]
-offset_left = 599.0
-offset_top = 355.0
-offset_right = 641.0
-offset_bottom = 382.0
+offset_left = 535.0
+offset_top = 348.0
+offset_right = 577.0
+offset_bottom = 375.0
 theme_override_font_sizes/font_size = 8
 text = "Take Drink
 "
 
 [node name="Drink" parent="." unique_id=96836947 groups=["drink"] instance=ExtResource("9_kek77")]
-position = Vector2(618, 375)
+position = Vector2(553, 371)
+
+[node name="Employees" type="Node2D" parent="." unique_id=1761255037]
+
+[node name="Bartender" parent="Employees" unique_id=187030429 instance=ExtResource("11_efxa6")]
+position = Vector2(591, 362)
 
 [editable path="Player"]
 [editable path="World"]

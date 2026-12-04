@@ -3,7 +3,6 @@
 [ext_resource type="FontFile" uid="uid://cy3xox2l1g4di" path="res://fonts/ByteBounce.ttf" id="1_eiy7p"]
 [ext_resource type="Shader" uid="uid://ddioo2pf3p7rn" path="res://blur.gdshader" id="1_iwfq2"]
 [ext_resource type="Script" uid="uid://b5pg35dmdiigh" path="res://play_button.gd" id="2_qoqlk"]
-[ext_resource type="Script" uid="uid://cunjvrtggk0ca" path="res://quit.gd" id="3_qoqlk"]
 [ext_resource type="Texture2D" uid="uid://c03slou3hcskb" path="res://assets/images/map.png" id="5_iwfq2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qoqlk"]
@@ -14,9 +13,6 @@ shader_parameter/blur_amount = 2.5
 bg_color = Color(0.16078432, 0.13725491, 0.19215687, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qoqlk"]
-bg_color = Color(0.16078432, 0.13725491, 0.19215687, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iwfq2"]
 bg_color = Color(0.16078432, 0.13725491, 0.19215687, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7r1g0"]
@@ -75,15 +71,6 @@ theme_override_fonts/font = ExtResource("1_eiy7p")
 theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxFlat_qoqlk")
 text = "  Tutorial (recommended)"
-
-[node name="Quit" type="Button" parent="VBoxContainer" unique_id=708473500]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.8980392, 0.7882353, 0.65882355, 1)
-theme_override_fonts/font = ExtResource("1_eiy7p")
-theme_override_font_sizes/font_size = 36
-theme_override_styles/normal = SubResource("StyleBoxFlat_iwfq2")
-text = "Quit"
-script = ExtResource("3_qoqlk")
 
 [node name="Title" type="RichTextLabel" parent="." unique_id=869833780]
 layout_mode = 0
@@ -147,5 +134,3 @@ scale = Vector2(28.92, 16.079998)
 mouse_filter = 2
 texture = ExtResource("5_iwfq2")
 expand_mode = 2
-
-[connection signal="pressed" from="VBoxContainer/Quit" to="VBoxContainer/Quit" method="_on_pressed"]
