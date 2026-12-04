@@ -292,6 +292,7 @@ script = ExtResource("8_kek77")
 [node name="NpcHolder" type="Node2D" parent="." unique_id=190731321 groups=["npc_holder"]]
 
 [node name="Node2D" type="Node2D" parent="." unique_id=442114012]
+position = Vector2(-32, -32)
 
 [node name="Label" type="Label" parent="Node2D" unique_id=1168977273]
 offset_left = 599.0
@@ -303,7 +304,8 @@ text = "Take Drink
 "
 
 [node name="Drink" parent="." unique_id=96836947 groups=["drink"] instance=ExtResource("9_kek77")]
-position = Vector2(618, 375)
+position = Vector2(584, 373)
+scale = Vector2(9, 7.488)
 
 [editable path="Player"]
 [editable path="World"]
