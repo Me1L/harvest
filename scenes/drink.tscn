@@ -10,6 +10,7 @@ position = Vector2(65, 33)
 scale = Vector2(14.039993, 11.679994)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1367797286]
+visible = false
 shape = SubResource("RectangleShape2D_ry2dv")
 
 [node name="DrinkBottle" type="Sprite2D" parent="." unique_id=1113310851]

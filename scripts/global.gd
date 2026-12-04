@@ -22,6 +22,11 @@ const last_names = [
 func get_npc_name():
 	return first_names.pick_random() + " " + last_names.pick_random()
 
+func get_vibe_money_mult():
+	var percentage = float(GameManager.vibe)/GameManager.max_basic_vibe
+	return max(0.1,percentage)
+
+
 func get_vibe_multiplier():
 	var percentage = float(GameManager.vibe) / GameManager.max_vibe
 	return max(0.2, 2.0 - (percentage * 2.0))

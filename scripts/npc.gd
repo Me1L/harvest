@@ -5,6 +5,7 @@ var midpoint
 
 var current_area = "Bar"
 
+
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -638,8 +639,8 @@ func start_DRINK():
 	self.waiting_drink = true
 	self.waiting_drink_time = 16
 	
-	if not GameManager.has_bartender:
-		GameManager.log_event(self.npc_name+" ordered a drink in the "+ self.current_area +"("+str(self.waiting_drink_time)+"s left!)","quest")
+	GameManager.log_event(self.npc_name+" ordered a drink in the "+ self.current_area +"("+str(self.waiting_drink_time)+"s left!)","quest")
+	GameManager.ordered_item.emit("drink",self)
 	
 	say("🍷")
 	
@@ -729,7 +730,7 @@ func DRINK(delta):
 	
 	if got_drink:
 		got_drink = false
-		GameManager.add_money(GameManager.drink_cost)
+		GameManager.add_money(GameManager.drink_cost,self.npc_name+" had a drink")
 		add_log("Had a good drink!",self.get_anger_calc(-0.03))
 		add_anger(-0.03)
 		self.cancel_action()
@@ -737,7 +738,7 @@ func DRINK(delta):
 	
 	
 	if self.waiting_drink_time <= 0:
-		
+		GameManager.failed_item.emit("drink",self)
 		self.add_log("Ordered a drink, did not get it.",self.get_anger_calc(0.05))
 		self.add_anger(0.05)
 		

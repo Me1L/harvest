@@ -365,7 +365,7 @@ fill = 1
 fill_from = Vector2(0.513761, 0.504587)
 fill_to = Vector2(0.0688073, 0.188073)
 
-[node name="Player" type="CharacterBody2D" unique_id=842915033]
+[node name="Player" type="CharacterBody2D" unique_id=842915033 groups=["player"]]
 light_mask = 3
 z_index = 10
 motion_mode = 1

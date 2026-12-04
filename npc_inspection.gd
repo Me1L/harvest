@@ -10,6 +10,8 @@ extends PanelContainer
 func _ready() -> void:
 	close.pressed.connect(hide)
 	
+	
+	
 func show_ins_npc(npc):
 	for child in $MarginContainer/Header/ScrollContainer/HistoryContainer.get_children():
 		child.queue_free()

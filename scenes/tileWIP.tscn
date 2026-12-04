@@ -29,8 +29,9 @@
 [ext_resource type="Texture2D" uid="uid://bejxlp5yxeprt" path="res://assets/dj_table_and_set.png" id="16_qauaw"]
 [ext_resource type="Texture2D" uid="uid://bctaxpahx8f1k" path="res://assets/npcs/dj_npc.png" id="17_ugcr3"]
 [ext_resource type="Script" uid="uid://bbbtnh0blygvf" path="res://scripts/area_setters/dance.gd" id="18_1d8og"]
-[ext_resource type="Script" uid="uid://c8knvmrr63ck2" path="res://scenes/bar.gd" id="19_1d8og"]
+[ext_resource type="Texture2D" uid="uid://bjn3nraubf2hd" path="res://assets/basic_table.png" id="18_q1mao"]
 [ext_resource type="Script" uid="uid://cc1ngft8b05m8" path="res://scenes/diner.gd" id="20_n4yxb"]
+[ext_resource type="Texture2D" uid="uid://b4mh5ktcr8ie8" path="res://assets/flower_in_pot.png" id="20_wiuw5"]
 [ext_resource type="Script" uid="uid://b27xgeayk8sk" path="res://scripts/area_setters/hallway.gd" id="21_qauaw"]
 [ext_resource type="Texture2D" uid="uid://b4b6t68jeiki7" path="res://assets/bar_counter_lamp.png" id="21_qcm3n"]
 [ext_resource type="Texture2D" uid="uid://cmevbsldyvco7" path="res://assets/wine_glass.png" id="22_lj8js"]
@@ -461,6 +462,22 @@ fill_to = Vector2(0.9229249, 0.986166)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7kkkf"]
 size = Vector2(347, 216)
+
+[sub_resource type="GDScript" id="GDScript_3x6pa"]
+script/source = "extends Area2D
+
+
+func _ready() -> void:
+	self.body_entered.connect(on_body_enter)
+	
+	
+func on_body_enter(hit):
+	if not hit is NPC and not hit is PLAYER:
+		return
+		
+	hit.current_area = \"Bar\"
+	
+"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bgsvk"]
 size = Vector2(54.106926, 55.58661)
@@ -956,6 +973,7 @@ position = Vector2(364, 134)
 texture = ExtResource("15_n4yxb")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="furnitures/dance_area/speaker_1" unique_id=2096780312]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/dance_area/speaker_1/StaticBody2D" unique_id=1829735806]
 position = Vector2(-16, -4.5)
@@ -970,6 +988,7 @@ position = Vector2(133, 134)
 texture = ExtResource("15_n4yxb")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="furnitures/dance_area/speaker_2" unique_id=267322240]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/dance_area/speaker_2/StaticBody2D" unique_id=1701116849]
 position = Vector2(-16, -4.5)
@@ -984,6 +1003,7 @@ position = Vector2(230, 113)
 texture = ExtResource("16_qauaw")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="furnitures/dance_area/dj_table_and_set" unique_id=2044694433]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="furnitures/dance_area/dj_table_and_set/StaticBody2D" unique_id=1817790091]
 position = Vector2(2, 3.5)
@@ -1262,7 +1282,7 @@ position = Vector2(240.5, 196)
 shape = SubResource("RectangleShape2D_7kkkf")
 
 [node name="Bar" type="Area2D" parent="MapAreaSetters" unique_id=651703416]
-script = ExtResource("19_1d8og")
+script = SubResource("GDScript_3x6pa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MapAreaSetters/Bar" unique_id=206229315]
 position = Vector2(599.5, 455.5)
