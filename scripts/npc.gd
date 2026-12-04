@@ -158,7 +158,8 @@ var actions_to_func = {
 	"SOCIALIZE": start_SOCIALIZE,
 	"FIGHT": start_FIGHT,
 	"LEAVE":start_LEAVE,
-	"DRINK":start_DRINK
+	"DRINK":start_DRINK,
+	"MOVEMIDDLE":start_MOVEMIDDLE,
 }
 
 
@@ -166,10 +167,11 @@ var actions_to_func = {
 
 
 var moves = {
-	"WANDER": 0.3,
+	"WANDER": 0.4,
 	"SOCIALIZE" : 0.3,
 	"FIGHT": 0.005,
 	"DRINK":0.2,
+	"MOVEMIDDLE":0.2
 	
 }
 
@@ -433,11 +435,9 @@ func _ready():
 	door = get_tree().get_first_node_in_group("door")
 	midpoint = get_tree().get_first_node_in_group("midpoint")
 
-	print("temper: ",self.mood["temper"])
 	$Holder/Name.text = npc_name
 	self.fill_personality_string()
 	self.generate_employee_bonus()
-	self.move_to(midpoint,randf_range(1,50),null,null)
 	
 
 func _chat_bubble_exited(body):
@@ -473,7 +473,6 @@ func add_drunkness(amount):
 	
 	
 func choose_next_move():
-	print(moves)
 	if self.state == Enums.states.DEAD:
 		return
 	if leaving:
@@ -482,7 +481,7 @@ func choose_next_move():
 	moves["FIGHT"] = 0.002 + pow(anger, 3) * 0.03
 	moves["DRINK"] = 0.3 * mood["alchoholic"]
 	moves["SOCIALIZE"] = 0.3 * mood["sociability"]
-	moves["WANDER"] = 0.3 * mood["restlessness"]
+	moves["WANDER"] = 0.4 * mood["restlessness"]
 	
 	
 	var weights = moves.values()
@@ -517,12 +516,15 @@ var target
 
 var fight_target
 
-
+func start_MOVEMIDDLE():
+	print("moving to middle")
+	self.state = Enums.states.WALKING
+	self.move_to(midpoint,randf_range(10,20),cancel_action(),null)
 
 
 func start_WANDER():
 	var random_direction = Vector2.RIGHT.rotated(randf_range(0, TAU))
-	var distance = randf_range(20,50)
+	var distance = randf_range(20,150)
 	wander_time = max_wander_time
 	wander_target = global_position + random_direction * distance
 
@@ -553,7 +555,6 @@ func start_SOCIALIZE():
 			closest_npc = npc
 			
 	if not closest or closest>200:
-		print('canceling interaction')
 		cancel_action()
 		choose_next_move()
 		return
@@ -711,13 +712,39 @@ func SOCIALIZE(closest_npc):
 	InteractionHandler.add_interaction(self,closest_npc)
 	
 	
+var last_wander_position = Vector2.ZERO
+var stuck_time = 0.0
+var stuck_threshold = 0.5
+	
 func WANDER(delta):
+	wander_time -= delta
+
+	if wander_time <= 0:
+		cancel_action()
+		return
+
+	if global_position.distance_to(last_wander_position) < 2:
+		stuck_time += delta
+	else:
+		stuck_time = 0.0
+		last_wander_position = global_position
+
+	if stuck_time >= stuck_threshold:
+		print("stuck threshold met")
+		cancel_action()
+		return
+
+	var dir = global_position.direction_to(wander_target)
+	global_position += dir * wander_speed * delta
+
+	if global_position.distance_to(wander_target) < 5:
+		cancel_action()
 	wander_time -= delta
 	if wander_time<=0:
 		self.cancel_action()
-	var dir = global_position.direction_to(wander_target)
+	var direc = global_position.direction_to(wander_target)
 	
-	global_position += dir * wander_speed * delta
+	global_position += direc * wander_speed * delta
 
 	if global_position.distance_to(wander_target) < 5:
 		linear_velocity = Vector2.ZERO
@@ -799,7 +826,6 @@ func FIGHT(delta):
 			fight_tween.kill
 		current_time = punch_time
 		fight_target.take_punch(punch_strength, self)
-		print(self.npc_name+" did "+str(punch_strength)+" damage to "+ fight_target.npc_name)
 		
 func take_punch(damage,npc):
 	if not self.state == Enums.states.FIGHTING:

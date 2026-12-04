@@ -378,9 +378,11 @@ sources/3 = SubResource("TileSetAtlasSource_wvwto")
 sources/0 = SubResource("TileSetAtlasSource_opdat")
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_jtfm4"]
-vertices = PackedVector2Array(786.7969, 448.95313, 789.78906, 597.78906, 409.28125, 590.2031, 413.28125, 450.22656, 266.21875, 303.27344, 65.52344, 297.29688, 76.5, 85.859375, 400.20313, 81.13281, 410.1875, 160, 793.4375, 160, 790.4219, 90.64844, 984, 84.28906, 993.9922, 181.45313, 990.1406, 449.95313, 278.21875, 447.20313)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7, 8), PackedInt32Array(9, 10, 11, 12), PackedInt32Array(9, 12, 13, 0, 8), PackedInt32Array(4, 8, 0, 3, 14)])
+vertices = PackedVector2Array(970, 254, 970, 196, 980, 107.5, 977, 366, 916, 254, 923.7422, 366, 850, 348, 850, 289, 925.21094, 423.3828, 794, 376, 797.25, 348, 516.5, 546.75, 545, 534, 654, 534, 689.5, 548.75, 684.03125, 584, 570.5, 583, 794, 260, 795.7422, 289, 516.5, 512.25, 517.5, 506.75, 545, 451, 517.5, 472.25, 689.5, 514.25, 654, 451, 688.5, 508.75, 500.5, 401.25, 500.5, 386.95313, 515.65625, 389.9297, 517.5, 409.25, 485.5, 506.75, 484.5, 512.25, 454.5, 506.75, 485.5, 472.25, 454.5, 512.25, 612, 396.95313, 637, 393.6797, 637, 409.25, 612, 410.75, 669, 409.25, 669, 389.47656, 695, 386.07813, 695, 399.25, 688.5, 474.25, 549.5, 409.25, 549.5, 392.4375, 580, 394.71094, 580, 410.75, 738.59375, 376, 777.8281, 423.3828, 738.53125, 376.3125, 750.5, 515.25, 750.5, 549.75, 721.5, 548.75, 721.5, 514.25, 684.03125, 595.6719, 570.5, 593.40625, 278, 296, 71.36719, 296, 72.640625, 160.07031, 86, 151, 148, 151, 977.03906, 423.3828, 977, 423.3828, 793, 260, 793, 248, 847, 182, 407, 248, 407, 260, 406, 260, 777.8281, 456.5, 777, 456.5, 777, 474.25, 750.5, 474.25, 750.5, 508.75, 720.5, 508.75, 720.5, 474.25, 777, 508.75, 777, 515.25, 454.5, 472.25, 468.5, 401.25, 484.5, 546.75, 454.5, 546.75, 422.5, 506.75, 422.5, 512.25, 777, 549.75, 777, 584, 422.25, 583, 422.5, 546.75, 422.25, 440, 422.5, 472.25, 377.75, 440, 377.75, 441, 279, 441, 279, 318, 278, 318, 75.09375, 113, 86, 113, 148, 140, 317, 140, 317, 151, 379, 151, 379, 113, 399, 113, 399, 165, 409.46875, 165, 409.46875, 197, 784.53125, 197, 784.53125, 169, 793, 169, 793, 182, 847, 123, 794, 123, 794, 107.5, 916, 196, 457.28125, 378.47656, 468.5, 380.6797, 517.5, 390.0625, 406, 376, 456.8672, 376, 727, 399.25, 727, 378.9375)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 0, 3, 5, 6, 7), PackedInt32Array(6, 5, 8, 9, 10), PackedInt32Array(11, 12, 13, 14, 15, 16), PackedInt32Array(10, 9, 17, 18), PackedInt32Array(19, 20, 21, 12, 11), PackedInt32Array(21, 20, 22), PackedInt32Array(23, 14, 13, 24, 25), PackedInt32Array(26, 27, 28, 29), PackedInt32Array(30, 20, 19, 31), PackedInt32Array(32, 33, 30, 31, 34), PackedInt32Array(35, 36, 37, 38), PackedInt32Array(39, 40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 9, 8, 49, 50), PackedInt32Array(51, 52, 53, 54), PackedInt32Array(15, 55, 56, 16), PackedInt32Array(57, 58, 59, 60, 61), PackedInt32Array(62, 63, 3, 2), PackedInt32Array(17, 64, 65, 66), PackedInt32Array(67, 68, 69), PackedInt32Array(49, 70, 71), PackedInt32Array(71, 72, 73), PackedInt32Array(73, 74, 54, 75, 76), PackedInt32Array(74, 77, 78, 51, 54), PackedInt32Array(75, 54, 23, 25), PackedInt32Array(39, 43, 25, 24, 37), PackedInt32Array(33, 32, 79, 80, 26, 29), PackedInt32Array(31, 81, 82, 34), PackedInt32Array(83, 32, 34, 84), PackedInt32Array(52, 85, 86, 15), PackedInt32Array(53, 52, 15, 14), PackedInt32Array(11, 16, 87, 81), PackedInt32Array(82, 81, 87), PackedInt32Array(88, 82, 87), PackedInt32Array(88, 87, 89, 84), PackedInt32Array(83, 84, 89), PackedInt32Array(90, 83, 89), PackedInt32Array(91, 92, 93, 94), PackedInt32Array(94, 95, 57), PackedInt32Array(96, 97, 60, 59), PackedInt32Array(57, 61, 98, 99, 100), PackedInt32Array(101, 102, 103, 104), PackedInt32Array(57, 104, 105, 106, 67, 69), PackedInt32Array(107, 108, 109, 110), PackedInt32Array(111, 112, 113, 2), PackedInt32Array(111, 2, 1, 114, 66), PackedInt32Array(80, 79, 90, 89, 115, 116), PackedInt32Array(4, 7, 18, 17, 66, 114), PackedInt32Array(28, 117, 29), PackedInt32Array(118, 119, 115, 89, 91), PackedInt32Array(110, 66, 65, 107), PackedInt32Array(107, 65, 67, 106), PackedInt32Array(120, 121, 50, 49), PackedInt32Array(57, 100, 101, 104), PackedInt32Array(94, 57, 69, 118, 91), PackedInt32Array(21, 22, 33, 29, 44), PackedInt32Array(24, 21, 44, 47), PackedInt32Array(24, 47, 38), PackedInt32Array(24, 38, 37), PackedInt32Array(76, 43, 42, 120, 49), PackedInt32Array(73, 76, 49, 71)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(67, 76, 409, 71, 419, 150, 783, 150, 780, 81, 993, 74, 1004, 181, 1000, 460, 797, 459, 800, 608, 399, 600, 403, 460, 269, 457, 257, 313, 55, 307)])
+source_geometry_mode = 1
+source_geometry_group_name = &"for_pathfinding"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exv2y"]
 size = Vector2(354.02335, 54)
@@ -458,7 +460,7 @@ size = Vector2(210, 374)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ryern"]
 size = Vector2(365, 112)
 
-[node name="Node2D" type="Node2D" unique_id=2104672184]
+[node name="Node2D" type="Node2D" unique_id=2104672184 groups=["for_pathfinding"]]
 
 [node name="shader" type="CanvasLayer" parent="." unique_id=1925461499]
 
@@ -1006,13 +1008,12 @@ scale = Vector2(0.5017397, 3.306702)
 texture = ExtResource("18_q1mao")
 
 [node name="pathfinding" type="Node2D" parent="." unique_id=19957048]
+visible = false
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="pathfinding" unique_id=1269077203]
-visible = false
 navigation_polygon = SubResource("NavigationPolygon_jtfm4")
 
 [node name="wallhitboxes" type="Node2D" parent="." unique_id=1855514102]
-visible = false
 
 [node name="upperdance" type="StaticBody2D" parent="wallhitboxes" unique_id=1922091068]
 
@@ -1093,7 +1094,7 @@ shape = SubResource("RectangleShape2D_xawfi")
 [node name="lowerrecessright2" type="StaticBody2D" parent="wallhitboxes" unique_id=1103532970]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="wallhitboxes/lowerrecessright2" unique_id=1120445991]
-position = Vector2(622, 620)
+position = Vector2(622.99994, 620)
 scale = Vector2(0.92005014, 1)
 shape = SubResource("RectangleShape2D_xawfi")
 
@@ -1150,7 +1151,7 @@ energy = 0.5
 texture = SubResource("GradientTexture2D_jtfm4")
 
 [node name="MidPoint" type="Node2D" parent="ImportantArea2D" unique_id=1188564478 groups=["midpoint"]]
-position = Vector2(611, 543)
+position = Vector2(600, 447)
 
 [node name="RandomPointsBar" type="Node" parent="ImportantArea2D" unique_id=610522665]
 
