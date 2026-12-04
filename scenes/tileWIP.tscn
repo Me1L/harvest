@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://vuiaow1y6dnq" path="res://tiles/tiles_extended.png" id="5_5f4dh"]
 [ext_resource type="Texture2D" uid="uid://b86odr64ijjn2" path="res://tiles/drinks_carpet.png" id="6_opdat"]
 [ext_resource type="Texture2D" uid="uid://b0gsg7nfw7bcv" path="res://assets/candle.png" id="6_ugcr3"]
+[ext_resource type="Texture2D" uid="uid://cko2lllrp1e6y" path="res://assets/restaurant_carpet.png" id="8_c3dlm"]
 [ext_resource type="Texture2D" uid="uid://bv0ndhufpwf8t" path="res://assets/chair.png" id="8_i8uox"]
 [ext_resource type="Texture2D" uid="uid://gt1nhx5xmuk" path="res://assets/chair_up.png" id="9_5g2wa"]
 [ext_resource type="Texture2D" uid="uid://bi6otnf2n8vm8" path="res://assets/sofa_left.png" id="9_d43bo"]
@@ -32,6 +33,12 @@
 [ext_resource type="Script" uid="uid://cc1ngft8b05m8" path="res://scenes/diner.gd" id="20_n4yxb"]
 [ext_resource type="Texture2D" uid="uid://b4mh5ktcr8ie8" path="res://assets/flower_in_pot.png" id="20_wiuw5"]
 [ext_resource type="Script" uid="uid://b27xgeayk8sk" path="res://scripts/area_setters/hallway.gd" id="21_qauaw"]
+[ext_resource type="Texture2D" uid="uid://b4b6t68jeiki7" path="res://assets/bar_counter_lamp.png" id="21_qcm3n"]
+[ext_resource type="Texture2D" uid="uid://cmevbsldyvco7" path="res://assets/wine_glass.png" id="22_lj8js"]
+[ext_resource type="Texture2D" uid="uid://byqlmhr65qvf4" path="res://assets/simple ass drink shelf.png" id="22_qcm3n"]
+[ext_resource type="Texture2D" uid="uid://b7ro33yywl6kp" path="res://assets/carpet_orange.png" id="27_x18d1"]
+[ext_resource type="Texture2D" uid="uid://bhuj871dqc88r" path="res://assets/painting_flower.png" id="28_3df4u"]
+[ext_resource type="Texture2D" uid="uid://cju80afbtntct" path="res://assets/painting_grass.png" id="29_c3dlm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vf68r"]
 shader = ExtResource("1_h1kc3")
@@ -89,6 +96,15 @@ size = Vector2(12, 14.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vf68r"]
 size = Vector2(98.888916, 69.99996)
+
+[sub_resource type="Gradient" id="Gradient_qcm3n"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7lhyx"]
+gradient = SubResource("Gradient_qcm3n")
+fill = 1
+fill_from = Vector2(0.49411765, 0.49411765)
+fill_to = Vector2(0.84705883, 0.4117647)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7lhyx"]
 size = Vector2(42, 23)
@@ -155,6 +171,23 @@ gradient = SubResource("Gradient_wiuw5")
 fill = 1
 fill_from = Vector2(0.5117647, 0.49411765)
 fill_to = Vector2(0.85882354, 0.7705882)
+
+[sub_resource type="Gradient" id="Gradient_lj8js"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4phea"]
+gradient = SubResource("Gradient_lj8js")
+fill = 3
+fill_from = Vector2(0, 0.011764706)
+fill_to = Vector2(1, 0.9529412)
+
+[sub_resource type="Gradient" id="Gradient_x18d1"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_td4gm"]
+gradient = SubResource("Gradient_x18d1")
+fill = 1
+fill_from = Vector2(0.5058824, 0.47058824)
+fill_to = Vector2(0.8882353, 0.1882353)
 
 [sub_resource type="Environment" id="Environment_vf68r"]
 background_mode = 3
@@ -880,9 +913,60 @@ texture = ExtResource("15_s62bf")
 
 [node name="props" type="Node2D" parent="furnitures/bar" unique_id=1424865123]
 
-[node name="flower_pot" type="Sprite2D" parent="furnitures/bar/props" unique_id=1206822602]
-position = Vector2(520, 366)
-texture = ExtResource("20_wiuw5")
+[node name="bar_lamp_1" type="Sprite2D" parent="furnitures/bar/props" unique_id=444709850]
+position = Vector2(508, 362)
+texture = ExtResource("21_qcm3n")
+
+[node name="PointLight2D" type="PointLight2D" parent="furnitures/bar/props/bar_lamp_1" unique_id=724034943]
+position = Vector2(3, 0)
+color = Color(1, 0.42745098, 0.49411765, 1)
+energy = 0.9
+texture = SubResource("GradientTexture2D_7lhyx")
+
+[node name="bar_lamp_2" type="Sprite2D" parent="furnitures/bar/props" unique_id=943493789]
+position = Vector2(566, 370)
+texture = ExtResource("21_qcm3n")
+
+[node name="PointLight2D" type="PointLight2D" parent="furnitures/bar/props/bar_lamp_2" unique_id=2090734642]
+position = Vector2(3, 0)
+color = Color(1, 0.42745098, 0.49411765, 1)
+energy = 0.9
+texture = SubResource("GradientTexture2D_7lhyx")
+
+[node name="bar_lamp_3" type="Sprite2D" parent="furnitures/bar/props" unique_id=1007258433]
+position = Vector2(624, 369)
+texture = ExtResource("21_qcm3n")
+
+[node name="PointLight2D" type="PointLight2D" parent="furnitures/bar/props/bar_lamp_3" unique_id=1104026960]
+position = Vector2(3, 0)
+color = Color(1, 0.42745098, 0.49411765, 1)
+energy = 0.9
+texture = SubResource("GradientTexture2D_7lhyx")
+
+[node name="bar_lamp_4" type="Sprite2D" parent="furnitures/bar/props" unique_id=252855576]
+position = Vector2(673, 363)
+texture = ExtResource("21_qcm3n")
+
+[node name="PointLight2D" type="PointLight2D" parent="furnitures/bar/props/bar_lamp_4" unique_id=483497066]
+position = Vector2(3, 0)
+color = Color(1, 0.42745098, 0.49411765, 1)
+energy = 0.9
+texture = SubResource("GradientTexture2D_7lhyx")
+
+[node name="wine" type="Sprite2D" parent="furnitures/bar/props" unique_id=534585527]
+position = Vector2(609, 375)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("22_lj8js")
+
+[node name="wine2" type="Sprite2D" parent="furnitures/bar/props" unique_id=775736779]
+position = Vector2(535, 371)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("22_lj8js")
+
+[node name="drink_shelf" type="Sprite2D" parent="furnitures/bar" unique_id=594302658]
+z_index = -1
+position = Vector2(597, 351)
+texture = ExtResource("22_qcm3n")
 
 [node name="dance_area" type="Node2D" parent="furnitures" unique_id=1264818391]
 
@@ -939,13 +1023,90 @@ frame_progress = 0.80770916
 energy = 0.17
 texture = SubResource("GradientTexture2D_bxc4r")
 
+[node name="cone_light)1" type="PointLight2D" parent="furnitures/dance_area" unique_id=690262625]
+position = Vector2(152.75836, 86.8529)
+rotation = -4.712016
+scale = Vector2(3.856746, 1.70766)
+color = Color(0.92156863, 0.22745098, 0, 1)
+energy = 0.79
+texture = SubResource("GradientTexture2D_4phea")
+
+[node name="cone_light)2" type="PointLight2D" parent="furnitures/dance_area" unique_id=631294874]
+unique_name_in_owner = true
+position = Vector2(298, 87.00001)
+rotation = -4.712016
+scale = Vector2(3.856746, 1.70766)
+color = Color(0.38039216, 1, 1, 1)
+texture = SubResource("GradientTexture2D_4phea")
+
+[node name="red_circle light" type="PointLight2D" parent="furnitures/dance_area" unique_id=155084344]
+position = Vector2(156, 210)
+scale = Vector2(2.1600013, 1)
+color = Color(0.92156863, 0.22745098, 0, 1)
+energy = 5.99
+texture = SubResource("GradientTexture2D_td4gm")
+
+[node name="blue_circle_light" type="PointLight2D" parent="furnitures/dance_area" unique_id=2087497655]
+position = Vector2(302, 210)
+scale = Vector2(2.1600013, 1)
+color = Color(0.38039216, 1, 1, 1)
+energy = 3.0
+texture = SubResource("GradientTexture2D_td4gm")
+
+[node name="long_plant_1" type="Sprite2D" parent="furnitures/dance_area" unique_id=1492425388]
+z_index = 2
+position = Vector2(400.00003, 98)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("15_s62bf")
+
+[node name="long_plant_2" type="Sprite2D" parent="furnitures/dance_area" unique_id=1803653234]
+z_index = 2
+position = Vector2(87.00003, 98)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("15_s62bf")
+
+[node name="recreationTOdance" type="Node2D" parent="furnitures" unique_id=396094589]
+
+[node name="sofa_1" type="Sprite2D" parent="furnitures/recreationTOdance" unique_id=289822132]
+position = Vector2(288, 344)
+texture = ExtResource("10_tidnj")
+
+[node name="sofa_2" type="Sprite2D" parent="furnitures/recreationTOdance" unique_id=1808066290]
+position = Vector2(289, 406)
+texture = ExtResource("10_tidnj")
+
+[node name="rose" type="Sprite2D" parent="furnitures/recreationTOdance" unique_id=1272050898]
+position = Vector2(281, 369)
+texture = ExtResource("11_6p57l")
+
+[node name="Sprite2D" type="Sprite2D" parent="furnitures/recreationTOdance" unique_id=1772374402]
+position = Vector2(354.00003, 365)
+rotation = 1.5707964
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("27_x18d1")
+
+[node name="hallway" type="Node2D" parent="furnitures" unique_id=826080533]
+
+[node name="painting_flower" type="Sprite2D" parent="furnitures/hallway" unique_id=1278550712]
+position = Vector2(572, 175)
+texture = ExtResource("28_3df4u")
+
+[node name="painting_grass" type="Sprite2D" parent="furnitures/hallway" unique_id=1677575570]
+position = Vector2(612, 174)
+texture = ExtResource("29_c3dlm")
+
+[node name="carpet" type="Sprite2D" parent="furnitures/hallway" unique_id=1616748800]
+position = Vector2(603.5, 243.99998)
+scale = Vector2(0.75195307, 0.66406244)
+texture = ExtResource("8_c3dlm")
+
 [node name="graphics" type="Node2D" parent="." unique_id=2027565642]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="graphics" unique_id=355365809]
 environment = SubResource("Environment_vf68r")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="graphics" unique_id=1827884571]
-color = Color(0.5031007, 0.47494006, 0.6471605, 1)
+color = Color(0.5563708, 0.5259448, 0.7000378, 1)
 
 [node name="tiles" type="Node2D" parent="." unique_id=1462644910]
 
@@ -962,50 +1123,6 @@ tile_set = SubResource("TileSet_4phea")
 format = 2
 layer_0/z_index = -1
 layer_0/tile_data = PackedInt32Array(1900575, 262144, 11, 1900576, 262144, 11, 1900577, 262144, 11, 1900578, 262144, 11, 1900579, 262144, 11, 1900580, 262144, 11, 1900581, 262144, 11, 1900582, 262144, 11, 1900583, 262144, 11, 1900584, 262144, 11, 1900585, 262144, 11, 1900586, 262144, 11, 1900587, 262144, 11, 1900588, 262144, 11, 1900589, 262144, 11, 1900590, 262144, 11, 1900591, 262144, 11, 2097179, 262144, 11, 2097180, 262144, 11, 2097181, 262144, 11, 2097182, 262144, 11, 2097183, 262144, 11, 2097184, 262144, 11, 2097185, 262144, 11, 2097186, 262144, 11, 2097187, 262144, 11, 2097188, 262144, 11, 2097189, 262144, 11, 2097190, 262144, 11, 2097191, 262144, 11, 2097192, 262144, 11, 2097193, 262144, 11, 2097194, 262144, 11, 2097195, 262144, 11, 2097196, 262144, 11, 2097197, 262144, 11, 2097198, 262144, 11, 2097199, 262144, 11, 2293807, 262144, 11, 2293806, 262144, 11, 2293805, 262144, 11, 2293804, 262144, 11, 2293803, 262144, 11, 2293802, 262144, 11, 2293801, 262144, 11, 2293800, 262144, 11, 2293799, 262144, 11, 2293798, 262144, 11, 2293797, 262144, 11, 2293796, 262144, 11, 2293795, 262144, 11, 2293794, 262144, 11, 2293793, 262144, 11, 2293792, 262144, 11, 2293791, 262144, 11, 2293790, 262144, 11, 2293789, 262144, 11, 2293788, 262144, 11, 2293787, 262144, 11, 1900571, 262144, 11, 1900572, 262144, 11, 1900573, 262144, 11, 1900574, 262144, 11, 1769498, 524288, 11, 1769499, 524288, 11, 1769500, 524288, 11, 1769501, 524288, 11, 1769502, 524288, 11, 1769503, 524288, 11, 1769504, 524288, 11, 1769505, 524288, 11, 1769506, 524288, 11, 1769507, 524288, 11, 1769508, 524288, 11, 1769509, 524288, 11, 1769510, 524288, 11, 1769511, 524288, 11, 1769512, 524288, 11, 1769513, 524288, 11, 1769514, 524288, 11, 1769515, 524288, 11, 1769516, 524288, 11, 1769517, 524288, 11, 1769518, 524288, 11, 1769519, 524288, 11, 1769520, 524288, 11, 1245201, 786435, 12, 1245202, 851971, 12, 1245203, 917507, 12, 1245204, 786435, 12, 1245205, 851971, 12, 1245206, 917507, 12, 1245207, 786435, 12, 1245208, 851971, 12, 1245209, 917507, 12, 1310737, 786435, 13, 1310738, 851971, 13, 1310739, 917507, 13, 1310740, 786435, 13, 1310741, 851971, 13, 1310742, 917507, 13, 1310743, 786435, 13, 1310744, 851971, 13, 1310745, 917507, 13, 1376273, 786435, 12, 1376274, 851971, 12, 1376275, 917507, 12, 1376276, 786435, 12, 1376277, 851971, 12, 1376278, 917507, 12, 1376279, 786435, 12, 1376280, 851971, 12, 1376281, 917507, 12, 1441809, 786435, 13, 1441810, 851971, 13, 1441811, 917507, 13, 1441812, 786435, 13, 1441813, 851971, 13, 1441814, 917507, 13, 1441815, 786435, 13, 1441816, 851971, 13, 1441817, 917507, 13, 1507345, 786435, 12, 1507346, 851971, 12, 1507347, 917507, 12, 1507348, 786435, 12, 1507349, 851971, 12, 1507350, 917507, 12, 1507351, 786435, 12, 1507352, 851971, 12, 1507353, 917507, 12, 1572881, 786435, 13, 1572882, 851971, 13, 1572883, 917507, 13, 1572884, 786435, 13, 1572885, 851971, 13, 1572886, 917507, 13, 1572887, 786435, 13, 1572888, 851971, 13, 1572889, 917507, 13, 1638417, 786435, 12, 1638418, 851971, 12, 1638419, 917507, 12, 1638420, 786435, 12, 1638421, 851971, 12, 1638422, 917507, 12, 1638423, 786435, 12, 1638424, 851971, 12, 1638425, 917507, 12, 1703953, 786435, 13, 1703954, 851971, 13, 1703955, 917507, 13, 1703956, 786435, 13, 1703957, 851971, 13, 1703958, 917507, 13, 1703959, 786435, 13, 1703960, 851971, 13, 1703961, 917507, 13, 1769489, 786435, 12, 1769490, 851971, 12, 1769491, 917507, 12, 1769492, 786435, 12, 1769493, 851971, 12, 1769494, 917507, 12, 1769495, 786435, 12, 1769496, 851971, 12, 1769497, 917507, 12, 1179652, 786435, 13, 1179653, 851971, 13, 1179654, 917507, 13, 1179655, 786435, 13, 1179656, 851971, 13, 1179657, 917507, 13, 1179658, 786435, 13, 1179659, 851971, 13, 1179660, 917507, 13, 1179661, 786435, 13, 1179662, 851971, 13, 1179663, 917507, 13, 1179664, 786435, 13, 1179665, 851971, 13, 1179666, 917507, 13, 1179667, 786435, 13, 1179668, 851971, 13, 1179669, 917507, 13, 1179670, 786435, 13, 1179671, 851971, 13, 1179672, 917507, 13, 1114116, 786435, 12, 1114117, 851971, 12, 1114118, 917507, 12, 1114119, 786435, 12, 1114120, 851971, 12, 1114121, 917507, 12, 1114122, 786435, 12, 1114123, 851971, 12, 1114124, 917507, 12, 1114125, 786435, 12, 1114126, 851971, 12, 1114127, 917507, 12, 1114128, 786435, 12, 1114129, 851971, 12, 1114130, 917507, 12, 1114131, 786435, 12, 1114132, 851971, 12, 1114133, 917507, 12, 1114134, 786435, 12, 1114135, 851971, 12, 1114136, 917507, 12, 524292, 786435, 13, 524293, 786435, 13, 524294, 851971, 13, 524295, 917507, 13, 524296, 786435, 13, 524297, 851971, 13, 524298, 917507, 13, 524299, 786435, 13, 524300, 851971, 13, 524301, 917507, 13, 524302, 786435, 13, 524303, 851971, 13, 524304, 917507, 13, 524305, 786435, 13, 524306, 851971, 13, 524307, 917507, 13, 524308, 786435, 13, 524309, 851971, 13, 524310, 917507, 13, 524311, 786435, 13, 524312, 851971, 13, 458756, 786435, 12, 458757, 851971, 12, 458758, 917507, 12, 458759, 786435, 12, 458760, 851971, 12, 458761, 917507, 12, 458762, 786435, 12, 458763, 851971, 12, 458764, 917507, 12, 458765, 786435, 12, 458766, 851971, 12, 458767, 917507, 12, 458768, 786435, 12, 458769, 851971, 12, 458770, 917507, 12, 458771, 786435, 12, 458772, 851971, 12, 458773, 917507, 12, 458774, 786435, 12, 458775, 851971, 12, 458776, 917507, 12, 1048599, 786435, 13, 1048600, 851971, 13, 1048601, 917507, 13, 1048602, 786435, 13, 1048603, 851971, 13, 1048604, 917507, 13, 1048605, 786435, 13, 1048606, 851971, 13, 1048607, 917507, 13, 1048608, 786435, 13, 1048609, 851971, 13, 1048610, 917507, 13, 1048611, 786435, 13, 1048612, 851971, 13, 1048613, 917507, 13, 1048614, 786435, 13, 1048615, 851971, 13, 1048616, 917507, 13, 1048617, 786435, 13, 1048618, 851971, 13, 1048619, 917507, 13, 1048620, 786435, 13, 1048621, 851971, 13, 1048622, 917507, 13, 983063, 786435, 12, 983064, 851971, 12, 983065, 917507, 12, 983066, 786435, 12, 983067, 851971, 12, 983068, 917507, 12, 983069, 786435, 12, 983070, 851971, 12, 983071, 917507, 12, 983072, 786435, 12, 983073, 851971, 12, 983074, 917507, 12, 983075, 786435, 12, 983076, 851971, 12, 983077, 917507, 12, 983078, 786435, 12, 983079, 851971, 12, 983080, 917507, 12, 983081, 786435, 12, 983082, 851971, 12, 983083, 917507, 12, 983084, 786435, 12, 983085, 851971, 12, 983086, 917507, 12, 917527, 786435, 13, 917528, 851971, 13, 917529, 917507, 13, 917530, 786435, 13, 917531, 851971, 13, 917532, 917507, 13, 917533, 786435, 13, 917534, 851971, 13, 917535, 917507, 13, 917536, 786435, 13, 917537, 851971, 13, 917538, 917507, 13, 917539, 786435, 13, 917540, 851971, 13, 917541, 917507, 13, 917542, 786435, 13, 917543, 851971, 13, 917544, 917507, 13, 917545, 786435, 13, 917546, 851971, 13, 917547, 917507, 13, 917548, 786435, 13, 917549, 851971, 13, 917550, 917507, 13, 851991, 786435, 12, 851992, 851971, 12, 851993, 917507, 12, 851994, 786435, 12, 851995, 851971, 12, 851996, 917507, 12, 851997, 786435, 12, 851998, 851971, 12, 851999, 917507, 12, 852000, 786435, 12, 852001, 851971, 12, 852002, 917507, 12, 852003, 786435, 12, 852004, 851971, 12, 852005, 917507, 12, 852006, 786435, 12, 852007, 851971, 12, 852008, 917507, 12, 852009, 786435, 12, 852010, 851971, 12, 852011, 917507, 12, 852012, 786435, 12, 852013, 851971, 12, 852014, 917507, 12, 786455, 786435, 13, 786456, 851971, 13, 786457, 917507, 13, 786458, 786435, 13, 786459, 851971, 13, 786460, 917507, 13, 786461, 786435, 13, 786462, 851971, 13, 786463, 917507, 13, 786464, 786435, 13, 786465, 851971, 13, 786466, 917507, 13, 786467, 786435, 13, 786468, 851971, 13, 786469, 917507, 13, 786470, 786435, 13, 786471, 851971, 13, 786472, 917507, 13, 786473, 786435, 13, 786474, 851971, 13, 786475, 917507, 13, 786476, 786435, 13, 786477, 851971, 13, 786478, 917507, 13, 589847, 786435, 12, 589848, 851971, 12, 589849, 917507, 12, 655383, 786435, 13, 655384, 851971, 13, 655385, 917507, 13, 720919, 786435, 12, 720920, 851971, 12, 720921, 917507, 12, 589828, 786435, 12, 589829, 851971, 12, 655364, 786435, 13, 655365, 851971, 13, 720900, 786435, 12, 720901, 851971, 12, 786436, 786435, 13, 786437, 851971, 13, 851972, 786435, 12, 851973, 851971, 12, 917508, 786435, 13, 917509, 851971, 13, 983044, 786435, 12, 983045, 851971, 12, 1048580, 786435, 13, 1048581, 851971, 13, 786479, 851971, 13, 786480, 917507, 13, 852015, 786435, 12, 852016, 851971, 12, 917551, 851971, 13, 917552, 917507, 13, 983087, 786435, 12, 983088, 851971, 12, 1048623, 851971, 13, 1048624, 851971, 13, 1114137, 851971, 12, 1179673, 851971, 13, 458777, 851971, 12, 524313, 917507, 13, 393220, 786435, 13, 393221, 851971, 13, 393222, 917507, 13, 393223, 786435, 13, 393224, 851971, 13, 393225, 917507, 13, 393226, 786435, 13, 393227, 851971, 13, 393228, 917507, 13, 393229, 786435, 13, 393230, 851971, 13, 393231, 917507, 13, 393232, 786435, 13, 393233, 851971, 13, 393234, 917507, 13, 393235, 786435, 13, 393236, 851971, 13, 393237, 917507, 13, 393238, 786435, 13, 393239, 851971, 13, 393240, 917507, 13, 393241, 851971, 13)
-
-[node name="redacted blocks" type="Node2D" parent="." unique_id=943773486]
-
-[node name="Sprite2D8" type="Sprite2D" parent="redacted blocks" unique_id=1014173085]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(586, 203)
-scale = Vector2(11.101742, 0.6667012)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D9" type="Sprite2D" parent="redacted blocks" unique_id=1311341421]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(589, 264)
-scale = Vector2(11.101742, 0.6667012)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D10" type="Sprite2D" parent="redacted blocks" unique_id=595751263]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(284.00003, 394)
-scale = Vector2(-0.281597, 7.633643)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D11" type="Sprite2D" parent="redacted blocks" unique_id=1382988638]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(351, 437.99997)
-scale = Vector2(3.101737, 0.6667012)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D12" type="Sprite2D" parent="redacted blocks" unique_id=999223995]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(883.00006, 118.99999)
-scale = Vector2(5.901731, 0.6667012)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D14" type="Sprite2D" parent="redacted blocks" unique_id=221013333]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(78.00001, 241)
-scale = Vector2(0.5017397, 8.106705)
-texture = ExtResource("18_q1mao")
-
-[node name="Sprite2D15" type="Sprite2D" parent="redacted blocks" unique_id=1598902574]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(402.00003, 319)
-scale = Vector2(0.5017397, 3.306702)
-texture = ExtResource("18_q1mao")
 
 [node name="pathfinding" type="Node2D" parent="." unique_id=19957048]
 visible = false
