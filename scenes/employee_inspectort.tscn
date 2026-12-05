@@ -85,6 +85,22 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 
+[node name="customers" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=50308296 instance=ExtResource("1_wlsmv")]
+visible = false
+layout_mode = 2
+upgrade_id = "customers"
+
+[node name="vibe_regen" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=117884711 instance=ExtResource("1_wlsmv")]
+visible = false
+layout_mode = 2
+upgrade_id = "vibe_regen"
+
+[node name="max_vibe" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1465333410 instance=ExtResource("1_wlsmv")]
+visible = false
+layout_mode = 2
+job = "chef"
+upgrade_id = "max_vibe"
+
 [node name="PremiumMenu" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1595595112 instance=ExtResource("1_wlsmv")]
 visible = false
 layout_mode = 2
@@ -162,6 +178,9 @@ text = "5"
 text = "7"
 
 [editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/FasterHands"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/customers"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/vibe_regen"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/max_vibe"]
 [editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PremiumMenu"]
 [editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks"]
 [editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Spices"]

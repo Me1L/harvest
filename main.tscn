@@ -404,6 +404,9 @@ position = Vector2(618.99994, 614)
 position = Vector2(621, 595)
 script = ExtResource("8_kek77")
 
+[node name="ColorRect" parent="World/ImportantArea2D/Door" index="1" unique_id=1118859696]
+mouse_filter = 2
+
 [node name="MidPoints" type="Node" parent="World/ImportantArea2D" parent_id_path=PackedInt32Array(2104672184, 1617775473) index="3" unique_id=590659673 groups=["midpoints_holder"]]
 
 [node name="DanceMidPoint" type="Node2D" parent="World/ImportantArea2D/MidPoints" unique_id=548863967]

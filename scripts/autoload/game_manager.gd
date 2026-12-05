@@ -13,7 +13,7 @@ signal cost_changed()
 var unlocked_areas = ["bar","diner"]
 
 var money = 0
-var target_money = 10000
+var target_money = 8000
 
 var tutorial = false
 
@@ -67,7 +67,7 @@ var drink_income_multiplier = 1.0:
 # Food related stuff
 var has_chef = false
 var food_anger_reduction = -0.3
-
+var vibe_regen = 0.2
 var chef_data = {
 	"employee_bonus": 1.0,
 	"name" : "npc"
@@ -109,19 +109,18 @@ func start_new_game():
 	vibe_changed.emit(vibe)
 
 	log_event("Get ready to manage the club. Pick up a drink from the bar and get ready to serve")
-
+	log_event("Earn 8000 bucks to win")
 
 func add_money(amount, reason = ""):
-
-	money += amount 
+	money += amount
 	money_changed.emit(money, reason)
 
 	if money >= target_money and not objective_complete:
 		objective_complete = true
 		objective_completed.emit()
 		log_event("You've reached your target!", "milestone")
-
-
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/end.tscn")
+		
 func change_vibe(amount, reason = ""):
 	var old_vibe = vibe
 	vibe = clampf(vibe + amount, 0.0, max_vibe)
@@ -136,7 +135,10 @@ func change_vibe(amount, reason = ""):
 			log_event(reason, "decrease_vibe")
 		else:
 			log_event(reason, "increase_vibe")
-
+			
+func _process(delta):
+	vibe = minf(vibe + vibe_regen * delta, max_vibe)
+	vibe_changed.emit(vibe)
 
 func log_event(message, category = "general"):
 	event_logged.emit(message, category)

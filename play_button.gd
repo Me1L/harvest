@@ -18,7 +18,6 @@ func _gui_input(event):
 			GameManager.start_new_game()
 			
 			
-
 func _on_hover():
 	animate_scale(Vector2(1.12, 1.12))
 
