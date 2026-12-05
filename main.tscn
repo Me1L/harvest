@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bui8sjelmvrik" path="res://door.gd" id="8_kek77"]
 [ext_resource type="PackedScene" uid="uid://c6yruwkni074r" path="res://scenes/drink.tscn" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://cd6u1o3l3hegv" path="res://scenes/bartender.tscn" id="11_efxa6"]
+[ext_resource type="PackedScene" uid="uid://boci5e6kbt5h8" path="res://scenes/chef.tscn" id="13_ycdy4"]
 
 [sub_resource type="Theme" id="Theme_h2yge"]
 default_font = ExtResource("1_h2yge")
@@ -396,12 +397,25 @@ scale = Vector2(1, 1.0056038)
 [node name="rose" parent="World/furnitures/recreationTOdance" parent_id_path=PackedInt32Array(2104672184, 396094589) index="2" unique_id=1272050898]
 position = Vector2(640, 482.99936)
 
-[node name="wallhitboxes" parent="World" index="6" unique_id=1855514102]
-visible = false
+[node name="CollisionShape2D" parent="World/wallhitboxes/lowerrecessright2" parent_id_path=PackedInt32Array(2104672184, 1103532970) index="0" unique_id=1120445991]
+position = Vector2(618.99994, 614)
 
 [node name="Door" parent="World/ImportantArea2D" parent_id_path=PackedInt32Array(2104672184, 1617775473) index="0" unique_id=454582071]
 position = Vector2(621, 595)
 script = ExtResource("8_kek77")
+
+[node name="MidPoints" type="Node" parent="World/ImportantArea2D" parent_id_path=PackedInt32Array(2104672184, 1617775473) index="3" unique_id=590659673 groups=["midpoints_holder"]]
+
+[node name="DanceMidPoint" type="Node2D" parent="World/ImportantArea2D/MidPoints" unique_id=548863967]
+position = Vector2(239, 212)
+metadata/_edit_group_ = true
+
+[node name="DinerMidPoint" type="Node2D" parent="World/ImportantArea2D/MidPoints" unique_id=249720312]
+position = Vector2(885, 264)
+metadata/_edit_group_ = true
+
+[node name="BarMidPoint" type="Node2D" parent="World/ImportantArea2D/MidPoints" unique_id=384665633]
+position = Vector2(600, 447)
 
 [node name="NpcHolder" type="Node2D" parent="." unique_id=190731321 groups=["npc_holder"]]
 
@@ -426,8 +440,11 @@ scale = Vector2(9, 7.488)
 [node name="Bartender" parent="Employees" unique_id=187030429 instance=ExtResource("11_efxa6")]
 position = Vector2(599, 362)
 
+[node name="Chef" parent="Employees" unique_id=543589427 instance=ExtResource("13_ycdy4")]
+
 [editable path="CanvasLayer/UI/employee_inspection"]
 [editable path="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/FasterHands"]
+[editable path="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PremiumMenu"]
 [editable path="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks"]
 [editable path="Player"]
 [editable path="World"]

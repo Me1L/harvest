@@ -10,7 +10,7 @@ signal failed_item(item, npc)
 signal give_emp_data(job, data)
 signal cost_changed()
 
-var unlocked_areas = ["bar"]
+var unlocked_areas = ["bar","diner"]
 
 var money = 0
 var target_money = 10000
@@ -65,7 +65,8 @@ var drink_income_multiplier = 1.0:
 		cost_changed.emit()
 
 # Food related stuff
-var has_chef = false
+var has_chef = true
+var food_anger_reduction = -0.3
 
 var chef_data = {
 	"employee_bonus": 1.0,
