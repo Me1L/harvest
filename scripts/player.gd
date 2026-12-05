@@ -8,6 +8,7 @@ signal show_employee_ins
 var current_area = "Bar"
 
 var holding_drink = null
+var holding_food = null
 const max_speed = 100.0
 const acceleration = 30
 const friction = 50
@@ -77,29 +78,44 @@ func stop_holding():
 
 
 func start_holding():
-	if holding_drink:
+	if holding_drink or holding_food:
 		if hover and hover.is_in_group("npc"):
-			print("NPC state: ", hover.state)
-			print("DRINKING state: ", Enums.states.DRINKING)
+			if holding_drink:
+				if hover.state == Enums.states.DRINKING:
+					hover.got_drink = true
+				else:
+					print("NPC isn't in DRINKING state")
 
-			if hover.state == Enums.states.DRINKING:
-				hover.got_drink = true
-			else:
-				print("NPC isn't in DRINKING state")
+			elif holding_food:
+				if hover.state == Enums.states.EATING:
+					hover.got_food = true
+				else:
+					print("NPC isn't in EATING state")
 
-		holding_drink.queue_free()
-		holding_drink = null
+		if holding_drink:
+			holding_drink.queue_free()
+			holding_drink = null
+		elif holding_food:
+			holding_food.queue_free()
+			holding_food = null
+
 		dehover()
 		return
 
 	if not hover:
 		return
 
-	if hover.is_in_group("drink"):
-		holding_drink = hover.duplicate()
-		holding_drink.get_node("CollisionShape2D").disabled = true
-		get_tree().current_scene.add_child(holding_drink)
-		holding_drink.global_position = get_global_mouse_position()
+	if hover.is_in_group("drink") or hover.is_in_group("food"):
+		var item = hover.duplicate()
+		item.get_node("CollisionShape2D").disabled = true
+		get_tree().current_scene.add_child(item)
+		item.global_position = get_global_mouse_position()
+
+		if hover.is_in_group("drink"):
+			holding_drink = item
+		else:
+			holding_food = item
+
 		dehover()
 		return
 
@@ -121,9 +137,10 @@ func _physics_process(delta: float):
 	velocity = lerp(velocity,input*max_speed,lerp_weight)
 
 	move_and_slide()
-	if holding_drink:
-		var extra_pos = (get_global_mouse_position()-global_position).normalized()
-		holding_drink.global_position = global_position+(extra_pos*10)
+	if holding_drink or holding_food:
+		var extra_pos = (get_global_mouse_position() - global_position).normalized()
+		var item = holding_drink if holding_drink else holding_food
+		item.global_position = global_position + (extra_pos * 10)
 	if Input.is_action_just_pressed("grab"):
 		holding_m1 = true
 
@@ -169,11 +186,11 @@ func _physics_process(delta: float):
 
 	if not holding:
 		for thing in things_in:
-			if holding_drink:
+			if holding_drink or holding_food:
 				if not thing.is_in_group("npc"):
 					continue
 			else:
-				if not thing.is_in_group("npc") and not thing.is_in_group("dead") and not thing.is_in_group("drink") and not thing.is_in_group("employee"):
+				if not thing.is_in_group("npc") and not thing.is_in_group("dead") and not thing.is_in_group("drink") and not thing.is_in_group("food") and not thing.is_in_group("employee"):
 					continue
 
 			var dist = thing.global_position.distance_to(get_global_mouse_position())
@@ -188,11 +205,16 @@ func _physics_process(delta: float):
 			dehover()
 
 	else:
-		if holding or holding_drink:
+		if holding or holding_drink or holding_food:
 			var extra_pos = (get_global_mouse_position()-global_position).normalized()
 
 			if holding:
 				holding.global_position = global_position+(extra_pos*12)
+			elif holding_drink:
+
+				holding_drink.global_position = global_position+(extra_pos*10)
+			elif holding_food:
+				holding_food.global_position = global_position+(extra_pos*10)
 			
 
 	if holding and holding_m1:

@@ -107,6 +107,63 @@ text = "5"
 [node name="After" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1325012450, 771813861) index="2" unique_id=1247244299]
 text = "7"
 
+[node name="Spices" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=543031032 instance=ExtResource("1_wlsmv")]
+visible = false
+layout_mode = 2
+job = "chef"
+upgrade_id = "spices"
+
+[node name="UpgradeName" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Spices/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(543031032, 779445597) index="0" unique_id=724725767]
+text = "Better Drinks"
+
+[node name="Description" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Spices/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(543031032, 779445597) index="2" unique_id=1659269760]
+text = "increases base money gained from drinks"
+
+[node name="Before" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Spices/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(543031032, 771813861) index="0" unique_id=1931871074]
+text = "5"
+
+[node name="After" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Spices/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(543031032, 771813861) index="2" unique_id=1247244299]
+text = "7"
+
+[node name="Continental" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=378018438 instance=ExtResource("1_wlsmv")]
+visible = false
+layout_mode = 2
+job = "chef"
+upgrade_id = "continental"
+
+[node name="UpgradeName" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Continental/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(378018438, 779445597) index="0" unique_id=724725767]
+text = "Better Drinks"
+
+[node name="Description" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Continental/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(378018438, 779445597) index="2" unique_id=1659269760]
+text = "increases base money gained from drinks"
+
+[node name="Before" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Continental/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(378018438, 771813861) index="0" unique_id=1931871074]
+text = "5"
+
+[node name="After" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Continental/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(378018438, 771813861) index="2" unique_id=1247244299]
+text = "7"
+
+[node name="QualityFood" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1438208562 instance=ExtResource("1_wlsmv")]
+visible = false
+layout_mode = 2
+job = "chef"
+upgrade_id = "quality_food"
+
+[node name="UpgradeName" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/QualityFood/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(1438208562, 779445597) index="0" unique_id=724725767]
+text = "Better Drinks"
+
+[node name="Description" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/QualityFood/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(1438208562, 779445597) index="2" unique_id=1659269760]
+text = "increases base money gained from drinks"
+
+[node name="Before" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/QualityFood/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1438208562, 771813861) index="0" unique_id=1931871074]
+text = "5"
+
+[node name="After" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/QualityFood/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1438208562, 771813861) index="2" unique_id=1247244299]
+text = "7"
+
 [editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/FasterHands"]
 [editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PremiumMenu"]
 [editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Spices"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Continental"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/QualityFood"]

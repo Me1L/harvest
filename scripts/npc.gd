@@ -170,10 +170,10 @@ var actions_to_func = {
 var moves = {
 	"WANDER": 0.4,
 	"SOCIALIZE" : 0.3,
-	"FIGHT": 0.005,
-	"DRINK":0.2,
+	"FIGHT": 0.009,
+	"DRINK":0.3,
 	"MOVEMIDDLE":0.2,
-	"EAT": 0.2,
+	"EAT": 0.1,
 	
 }
 
@@ -567,7 +567,7 @@ func EAT(delta):
 		got_food = false
 		GameManager.add_money(GameManager.get_cost("food"), self.npc_name + " had some food")
 		add_log("Had some good food!", self.get_anger_calc(GameManager.food_anger_reduction))
-		add_anger(-0.03)
+		add_anger(GameManager.food_anger_reduction)
 		self.cancel_action()
 		return
 

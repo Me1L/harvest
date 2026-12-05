@@ -65,7 +65,7 @@ var drink_income_multiplier = 1.0:
 		cost_changed.emit()
 
 # Food related stuff
-var has_chef = true
+var has_chef = false
 var food_anger_reduction = -0.3
 
 var chef_data = {
@@ -77,9 +77,15 @@ var chef_data = {
 		give_emp_data.emit("chef", chef_data)
 		cost_changed.emit()
 
-var food_cost = 20
+var food_cost = 20:
+	set(value):
+		food_cost = value
+		cost_changed.emit()
 var food_serve_time = 6
-
+var food_income_multiplier = 1.0:
+	set(value):
+		food_income_multiplier = value
+		cost_changed.emit()
 
 # DJ related stuff
 var has_dj = false
@@ -90,12 +96,12 @@ func get_cost(thing):
 	if thing == "drink":
 		return snappedf((drink_cost * Global.get_vibe_money_mult() * bartender_data["employee_bonus"])*drink_income_multiplier,0.01)
 	elif thing == "food":
-		return snappedf((food_cost * Global.get_vibe_money_mult() * chef_data["employee_bonus"]),0.01)
+		return snappedf(food_cost * Global.get_vibe_money_mult() * chef_data["employee_bonus"] * food_income_multiplier, 0.01)
 	return 0
 
 
 func start_new_game():
-	money = 0
+	money = 10000
 	vibe = 100
 	objective_complete = false
 

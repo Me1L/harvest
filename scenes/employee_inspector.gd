@@ -26,7 +26,8 @@ func show_employee(employee):
 	print("employee data is this ", employee_data)
 	job_label.text = job
 	employee_name.text = employee_data.get("name", "npc")
-	employee_bonus.text = "Employee bonus: ??? "
+	employee_bonus.text = "Employee Bonus: "+str(employee_data["employee_bonus"])
+
 
 	var upgrades = $MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer
 
