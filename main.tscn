@@ -428,6 +428,7 @@ position = Vector2(599, 362)
 
 [editable path="CanvasLayer/UI/employee_inspection"]
 [editable path="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/FasterHands"]
+[editable path="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PremiumMenu"]
 [editable path="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks"]
 [editable path="Player"]
 [editable path="World"]
