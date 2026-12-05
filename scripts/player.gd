@@ -8,7 +8,7 @@ signal show_employee_ins
 var current_area = "Bar"
 var footstep_timer = 0.0
 const footstep_interval = 0.45
-
+var click_instruction
 var holding_drink = null
 var holding_food = null
 const max_speed = 100.0
@@ -32,7 +32,7 @@ var dir = "down"
 
 func _ready():
 	grab_area = $GrabArea
-
+	click_instruction = get_tree().get_first_node_in_group("click_instruction")
 
 func hover_new(target):
 	if hover:
@@ -40,7 +40,9 @@ func hover_new(target):
 		if hover.has_method("hide_name"):
 			hover.hide_name()
 
+	
 	hover = target
+	click_instruction.show()
 	if hover.has_method("show_name"):
 		hover.show_name()
 	hover.modulate = select_color
@@ -48,6 +50,7 @@ func hover_new(target):
 
 func dehover():
 	if hover:
+		click_instruction.hide()
 		hover.modulate = Color(1,1,1,1)
 		if hover.has_method("hide_name"):
 			hover.hide_name()

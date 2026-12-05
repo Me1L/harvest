@@ -15,18 +15,24 @@ extends PanelContainer
 var inspected_npc
 
 func hire(job):
+
 	if not is_instance_valid(inspected_npc):
 		return
-	print('instance is valid')
+	
+	
 
 	var cost = 0
 
 	match job:
 		"bartender":
 			cost = GameManager.cost_hire_bartender
+			GameManager.show_first_time_hint("bartender","Find the bartender near the bar table. Right click on them for more information!")
+			
 
 		"chef":
 			cost = GameManager.cost_hire_chef
+			GameManager.show_first_time_hint("chef","Find the chef near the diner table with the food!. Right click on them for more information!")
+			
 
 		"dj":
 			cost = GameManager.cost_hire_dj
@@ -81,6 +87,7 @@ func update_money(value, reason):
 func show_ins_npc(npc):
 	if not npc is NPC:
 		return
+		GameManager.show_first_time_hint("inspect","Npcs with better personaltiies give more employee bonuses!")
 	inspected_npc = npc
 	hire_bartender.hide()
 	hire_cook.hide()

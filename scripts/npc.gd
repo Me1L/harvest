@@ -176,8 +176,8 @@ var moves = {
 	"FIGHT": 0.01,
 	"DRINK":0.3,
 	"MOVEMIDDLE":0.2,
-	"EAT": 0.1,
-	"DANCE":3.2
+	"EAT": 0.2,
+	"DANCE":0.1
 	
 }
 
@@ -217,10 +217,11 @@ var HELD = false:
 		if self.state == Enums.states.DEAD:
 			return
 		if HELD == true:
+			cancel_action()
 			self.cancel_interaction_self()
 			if fight_target:
 				
-				cancel_action()
+				
 				fight_target.cancel_action()
 				fight_target.state = Enums.states.IDLE
 			
@@ -540,10 +541,16 @@ func choose_next_move():
 		
 
 func cancel_action():
-	if self.state != Enums.states.DEAD:
-		self.state = Enums.states.IDLE
-	
-	
+	if state == Enums.states.DEAD:
+		return
+
+	if state == Enums.states.DANCING:
+		if dance_tween:
+			dance_tween.kill()
+		animated_sprite.scale = dance_origin_scale
+		animated_sprite.rotation = dance_origin_rotation
+
+	state = Enums.states.IDLE
 	
 #Variables for the state thingies
 
@@ -599,7 +606,8 @@ func start_EATING():
 	self.state = Enums.states.EATING
 	self.waiting_food = true
 	self.waiting_food_time = 16
-
+	GameManager.show_first_time_hint("first_food","A customer ordered food. Pick up food on one of the diners table and deliver it!")
+	
 	GameManager.log_event(self.npc_name + " ordered food in the " + self.current_area + " (" + str(self.waiting_food_time) + "s left!)", "quest")
 	GameManager.ordered_item.emit("food", self)
 
@@ -680,42 +688,65 @@ func start_LEAVE():
 func start_DANCE():
 	move_to(dance_midpoint, 15, start_DANCE2, [])
 	
-var dancing_max_time = 10
-var dancing_time = dancing_max_time
-
-var dance_origin_y = 0.0
-var dance_elapsed = 0.0
-var dance_speed = 10.0
-var dance_height = 4.0
-
+var dance_tween: Tween
+var dance_origin_scale = Vector2.ONE
 var dance_origin_rotation = 0.0
+
+var dancing_max_time = 10.0
+var dancing_time = dancing_max_time
 
 
 func start_DANCE2():
 	state = Enums.states.DANCING
 	dancing_time = dancing_max_time
-	dance_elapsed = randf_range(0.0, TAU)
 
-	dance_origin_y = animated_sprite.position.y
+	dance_origin_scale = animated_sprite.scale
 	dance_origin_rotation = animated_sprite.rotation
 
-	
+	if dance_tween:
+		dance_tween.kill()
+
+	dance_tween = create_tween().set_loops()
+
+	dance_tween.tween_property(
+		animated_sprite,
+		"scale",
+		dance_origin_scale * Vector2(1.12, 0.9),
+		0.25
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	dance_tween.parallel().tween_property(
+		animated_sprite,
+		"rotation",
+		0.12,
+		0.25
+	)
+
+	dance_tween.tween_property(
+		animated_sprite,
+		"scale",
+		dance_origin_scale * Vector2(0.9, 1.12),
+		0.25
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	dance_tween.parallel().tween_property(
+		animated_sprite,
+		"rotation",
+		-0.12,
+		0.25
+	)
+
+	#sway nd bob and stuf
 func DANCE(delta):
 	dancing_time -= delta
-	dance_elapsed += delta * 7.0
-
-	animated_sprite.position.y = dance_origin_y + abs(sin(dance_elapsed)) * -5.0
-
-	animated_sprite.rotation = dance_origin_rotation + sin(dance_elapsed) * 0.12
-
-	animated_sprite.position.x = sin(dance_elapsed * 0.5) * 2.0
 
 	if dancing_time <= 0:
-		animated_sprite.position.y = dance_origin_y
-		animated_sprite.position.x = 0
+		if dance_tween:
+			dance_tween.kill()
+
+		animated_sprite.scale = dance_origin_scale
 		animated_sprite.rotation = dance_origin_rotation
 		cancel_action()
-	 
 	
 	
 func WALK(delta):
@@ -777,6 +808,7 @@ func start_DRINK():
 	self.state = Enums.states.DRINKING
 	self.waiting_drink = true
 	self.waiting_drink_time = 16
+	GameManager.show_first_time_hint("first_drink","A customer ordered a drink. Pick up a drink on the bar table and deliver it!")
 	
 	GameManager.log_event(self.npc_name+" ordered a drink in the "+ self.current_area +"("+str(self.waiting_drink_time)+"s left!)","quest")
 	GameManager.ordered_item.emit("drink",self)

@@ -7,6 +7,8 @@ signal event_logged(message, category)
 signal objective_completed
 signal ordered_item(item, npc)
 signal failed_item(item, npc)
+signal hint_requested(message)
+
 signal give_emp_data(job, data)
 signal cost_changed()
 
@@ -99,8 +101,17 @@ func get_cost(thing):
 	return 0
 
 
+var shown_hints = {}
+
+func show_first_time_hint(id: String, message: String):
+	if shown_hints.has(id):
+		return
+
+	shown_hints[id] = true
+	hint_requested.emit(message)
+
 func start_new_game():
-	money = 30
+	money = 0
 	vibe = 100
 	objective_complete = false
 

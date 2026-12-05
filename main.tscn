@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://1yt4hcwk2hhc" path="res://scenes/tileWIP.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://c2cmse7aceuxm" path="res://scenes/employee_inspectort.tscn" id="7_dg77c"]
 [ext_resource type="Script" uid="uid://bui8sjelmvrik" path="res://door.gd" id="8_kek77"]
+[ext_resource type="Script" uid="uid://bg5imjr83ouj2" path="res://first_time.gd" id="8_yaehf"]
 [ext_resource type="PackedScene" uid="uid://c6yruwkni074r" path="res://scenes/drink.tscn" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://cd6u1o3l3hegv" path="res://scenes/bartender.tscn" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://ccop0g4mso5jb" path="res://scenes/food.tscn" id="11_w48qg"]
@@ -355,6 +356,30 @@ theme_override_colors/font_color = Color(0.8980392, 0.7882353, 0.65882355, 1)
 
 [node name="EmployeeBonus" parent="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/Header/NameHolder" parent_id_path=PackedInt32Array(2086847057, 946233947) index="2" unique_id=2138672101]
 theme_override_colors/font_color = Color(0.8980392, 0.7882353, 0.65882355, 1)
+
+[node name="ClickInstructions" type="Label" parent="CanvasLayer/UI" unique_id=1838179321 groups=["click_instruction"]]
+visible = false
+layout_mode = 0
+offset_left = 485.73083
+offset_top = 665.9276
+offset_right = 732.73083
+offset_bottom = 702.9276
+theme_override_font_sizes/font_size = 24
+text = "LMB: to pick up and throw. 
+RMB: to inspect"
+
+[node name="FirstTime" type="Label" parent="CanvasLayer/UI" unique_id=411831748]
+visible = false
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 0
+offset_left = 188.84517
+offset_top = 81.36031
+offset_right = 988.84515
+offset_bottom = 115.36031
+theme_override_font_sizes/font_size = 24
+text = "Get a drink and serve it to NPC name"
+horizontal_alignment = 1
+script = ExtResource("8_yaehf")
 
 [node name="Player" parent="." unique_id=842915033 instance=ExtResource("1_ig7tw")]
 unique_name_in_owner = true
