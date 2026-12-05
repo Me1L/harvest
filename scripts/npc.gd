@@ -297,18 +297,17 @@ var end_color = "[/color]"
 
 
 func generate_employee_bonus():
-	var bonus = randi_range(5, 20)
-
+	var bonus = randf_range(0.85, 1.15)
+	
 	for t in personality_traits:
 		bonus += t["modifier"]
-
-	employee_bonus = clampi(bonus, 0, 25)
-
-
+		
+	employee_bonus = snappedf(clampf(bonus, 0.5, 3.0), 0.01)
 
 
 
-func add_personality(trait_name: String, description: String, color: String, bonus_modifier: int):
+
+func add_personality(trait_name, description, color, bonus_modifier):
 	personality_traits.append({
 		"name": trait_name,
 		"description": description,
@@ -322,6 +321,7 @@ func add_personality(trait_name: String, description: String, color: String, bon
 
 
 
+
 func fill_personality_string():
 	personality_string = ""
 	personality_traits.clear()
@@ -329,9 +329,9 @@ func fill_personality_string():
 	if mood["temper"] < 0.5:
 		add_personality(
 			"Saint",
-			"Has a hard time getting angry",
+			"Has a hard time getting angry.",
 			good_color,
-			2
+			0.10
 		)
 
 	if mood["temper"] > 1.3:
@@ -339,7 +339,7 @@ func fill_personality_string():
 			"Short Tempered",
 			"Gets angry easily and is more likely to cause trouble.",
 			physical_color,
-			-5
+			-0.12
 		)
 
 	if mood["alchoholic"] > 1.4:
@@ -347,7 +347,7 @@ func fill_personality_string():
 			"Alcoholic",
 			"Frequently orders drinks.",
 			economical_color,
-			-8
+			0.04
 		)
 
 	if punch_strength >= 12:
@@ -355,7 +355,7 @@ func fill_personality_string():
 			"Hard Hitter",
 			"Deals considerable damage during fights.",
 			physical_color,
-			-3
+			-0.08
 		)
 
 	if mood["sociability"] > 1.3:
@@ -363,7 +363,7 @@ func fill_personality_string():
 			"Social Butterfly",
 			"Enjoys socializing with other customers.",
 			good_color,
-			3
+			0.12
 		)
 
 	if mood["restlessness"] > 1.3:
@@ -371,7 +371,7 @@ func fill_personality_string():
 			"Restless",
 			"Has trouble staying in one place for long.",
 			physical_color,
-			-2
+			-0.10
 		)
 
 	if mood["sociability"] < 0.5:
@@ -379,7 +379,7 @@ func fill_personality_string():
 			"Can't Socialize",
 			"Struggles to socialize with other customers.",
 			physical_color,
-			-3
+			-0.10
 		)
 
 	if mood["restlessness"] < 0.5:
@@ -387,18 +387,15 @@ func fill_personality_string():
 			"Homebody",
 			"Prefers staying in one place.",
 			good_color,
-			2
+			0.08
 		)
-
-
-
 
 	if mood["sociability"] < 0.5 and mood["restlessness"] < 0.5:
 		add_personality(
 			"Loner",
 			"Prefers keeping to themselves.",
 			physical_color,
-			-1
+			-0.05
 		)
 
 	if mood["sociability"] > 1.5 and mood["alchoholic"] > 1.4:
@@ -406,7 +403,7 @@ func fill_personality_string():
 			"Party Animal",
 			"Loves drinking and meeting other customers.",
 			economical_color,
-			1
+			0.10
 		)
 
 	if mood["sociability"] > 1.5 and mood["temper"] < 0.8:
@@ -414,9 +411,8 @@ func fill_personality_string():
 			"Philosopher",
 			"Enjoys discussing life and big ideas.",
 			good_color,
-			4
+			0.15
 		)
-
 
 	if personality_traits.is_empty():
 		personality_string = "No notable personality traits."
@@ -757,7 +753,7 @@ func DRINK(delta):
 	
 	if got_drink:
 		got_drink = false
-		GameManager.add_money(GameManager.drink_cost,self.npc_name+" had a drink")
+		GameManager.add_money(GameManager.get_cost("drink"),self.npc_name+" had a drink")
 		add_log("Had a good drink!",self.get_anger_calc(-0.03))
 		add_anger(-0.03)
 		self.cancel_action()

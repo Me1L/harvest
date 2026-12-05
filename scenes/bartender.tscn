@@ -4,12 +4,12 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ry2dv"]
 
-[node name="Bartender" type="Node2D" unique_id=187030429]
+[node name="Bartender" type="Node2D" unique_id=187030429 groups=["employee"]]
 script = ExtResource("1_6awep")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2137695879]
 
-[node name="Area2D" type="Area2D" parent="." unique_id=103801112]
+[node name="Area2D" type="Area2D" parent="." unique_id=103801112 groups=["employee"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1824338542]
 shape = SubResource("RectangleShape2D_ry2dv")

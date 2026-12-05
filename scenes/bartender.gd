@@ -4,9 +4,9 @@ class_name Bartender
 signal ordered_item
 signal failed_item
 var queue = []
-
+@onready var animated_sprite = $AnimatedSprite2D
 @onready var timer = $serve_timer
-
+var job = "bartender"
 func check_e(item,npc):
 	if not GameManager.has_bartender:
 		return false
@@ -44,7 +44,7 @@ func failed(item, npc):
 	if queue.is_empty():
 		timer.stop()
 	elif was_first:
-		timer.start()
+		timer.start(GameManager.drink_serve_time)
 
 
 func _on_serve_timer_timeout():
@@ -63,10 +63,25 @@ func _on_serve_timer_timeout():
 	if not queue.is_empty():
 		timer.start()
 
+func get_data(job):
+	if not job == "bartender":
+		return
+	$AnimatedSprite2D.sprite_frames = GameManager.bartender_data["sprite_frames"]
+	
+func _on_give_emp_data(job: String, data: Dictionary):
+	if job != "bartender":
+		return
 
+	get_data_e(data)
+	
+func get_data_e(employee_data):
+	animated_sprite.sprite_frames = employee_data["sprite_frames"]
+	animated_sprite.play("down_idle")
 
 
 func _ready():
+	GameManager.give_emp_data.connect(_on_give_emp_data)
 	GameManager.ordered_item.connect(ordered)
 	GameManager.failed_item.connect(failed)
+	GameManager.give_emp_data.connect(get_data)
 	timer.timeout.connect(_on_serve_timer_timeout)

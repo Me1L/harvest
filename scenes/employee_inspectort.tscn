@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://c2cmse7aceuxm"]
+
+[ext_resource type="Script" uid="uid://cda0rx8ppjy1w" path="res://scenes/employee_inspector.gd" id="1_i0kbv"]
+[ext_resource type="PackedScene" uid="uid://5t5y6o7yptqf" path="res://scenes/upgrades.tscn" id="1_wlsmv"]
+
+[sub_resource type="GDScript" id="GDScript_foewe"]
+script/source = "extends Button
+
+
+
+"
+
+[node name="employee_inspection" type="PanelContainer" unique_id=2086847057]
+custom_minimum_size = Vector2(500, 500)
+custom_maximum_size = Vector2(500, 500)
+offset_right = 524.0
+offset_bottom = 500.0
+script = ExtResource("1_i0kbv")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1571975817]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1971577730]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=677974787]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="NameHolder" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Header" unique_id=946233947]
+layout_mode = 2
+
+[node name="NpcName" type="Label" parent="MarginContainer/VBoxContainer/Header/NameHolder" unique_id=1468527885]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.41568628, 0.32941177, 1)
+theme_override_font_sizes/font_size = 52
+text = "Npc Name"
+
+[node name="Job" type="Label" parent="MarginContainer/VBoxContainer/Header/NameHolder" unique_id=267049290]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9718166, 0.18821487, 0.18494189, 1)
+theme_override_font_sizes/font_size = 24
+text = "Bartender"
+
+[node name="EmployeeBonus" type="Label" parent="MarginContainer/VBoxContainer/Header/NameHolder" unique_id=2138672101]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9718166, 0.18821487, 0.18494189, 1)
+theme_override_font_sizes/font_size = 24
+text = "Employee Bonus:"
+
+[node name="Close" type="Button" parent="MarginContainer/VBoxContainer/Header" unique_id=86767628]
+custom_minimum_size = Vector2(100, 40)
+custom_maximum_size = Vector2(90, 90)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.41568628, 0.32941177, 1)
+theme_override_font_sizes/font_size = 48
+text = "X"
+script = SubResource("GDScript_foewe")
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=111298046]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Upgrades" type="Label" parent="MarginContainer/VBoxContainer" unique_id=38425561]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "UPGRADES"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=523713653]
+custom_minimum_size = Vector2(500, 200)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1217933878]
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 2
+
+[node name="FasterHands" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1340290818 instance=ExtResource("1_wlsmv")]
+visible = false
+layout_mode = 2
+
+[node name="PremiumMenu" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1595595112 instance=ExtResource("1_wlsmv")]
+visible = false
+layout_mode = 2
+upgrade_id = "premium_menu"
+
+[node name="BetterDrinks" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1325012450 instance=ExtResource("1_wlsmv")]
+visible = false
+layout_mode = 2
+upgrade_id = "better_drinks"
+
+[node name="UpgradeName" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(1325012450, 779445597) index="0" unique_id=724725767]
+text = "Better Drinks"
+
+[node name="Description" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(1325012450, 779445597) index="2" unique_id=1659269760]
+text = "increases base money gained from drinks"
+
+[node name="Before" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1325012450, 771813861) index="0" unique_id=1931871074]
+text = "5"
+
+[node name="After" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1325012450, 771813861) index="2" unique_id=1247244299]
+text = "7"
+
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/FasterHands"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PremiumMenu"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks"]

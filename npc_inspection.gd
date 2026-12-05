@@ -12,12 +12,65 @@ extends PanelContainer
 @onready var hire_cook = vcontainer.get_node("HireAsCook")
 @onready var hire_dj = vcontainer.get_node("HireAsDJ")
 
+var inspected_npc
+
 func hire(job):
+	if not is_instance_valid(inspected_npc):
+		return
+	print('instance is valid')
+
 	var cost = 0
+
+	match job:
+		"bartender":
+			cost = GameManager.cost_hire_bartender
+
+		"chef":
+			cost = GameManager.cost_hire_chef
+
+		"dj":
+			cost = GameManager.cost_hire_dj
+		_:
+			return
+
+	if GameManager.money < cost:
+		return
+	var employee_data = {
+		"name": inspected_npc.npc_name,
+		"employee_bonus": inspected_npc.employee_bonus,
+		"sprite_frames": inspected_npc.animated_sprite.sprite_frames
+	}
+
+	GameManager.money -= cost
+	GameManager.money_changed.emit(GameManager.money, "")
+	if job == "bartender":
+		GameManager.bartender_data = employee_data
+	match job:
+		"bartender":
+			GameManager.has_bartender = true
+			GameManager.bartender_data = employee_data
+
+		"chef":
+			GameManager.has_chef = true
+			GameManager.chef_data = employee_data
+
+		"dj":
+			GameManager.has_dj = true
+			GameManager.dj_data = employee_data
+
+	inspected_npc.queue_free()
+	inspected_npc = null
+
+	NpcInspection.hide()
 
 func _ready() -> void:
 	close.pressed.connect(NpcInspection.hide)
 	GameManager.money_changed.connect(update_money)
+	
+	hire_bartender.pressed.connect(func(): hire("bartender"))
+	hire_cook.pressed.connect(func(): hire("chef"))
+	hire_dj.pressed.connect(func(): hire("dj"))
+
 	
 	
 	
@@ -30,15 +83,18 @@ func update_money(value, reason):
 func show_ins_npc(npc):
 	if not npc is NPC:
 		return
+	inspected_npc = npc
 	hire_bartender.hide()
 	hire_cook.hide()
 	hire_dj.hide()
+	
 	for child in $MarginContainer/Header/ScrollContainer/HistoryContainer.get_children():
 		child.queue_free()
 		
 		
 	employee_bonus_label.text = "Employee Bonus: ???"
-	print('show?')
+	employee_bonus_label.text = "Employee Bonus: "+str(npc.employee_bonus)
+	
 	DeadLabel.hide()
 	NpcInspection.show()
 	name_label.text = npc.npc_name
@@ -67,7 +123,6 @@ func show_ins_npc(npc):
 	hire_dj.text = "Hire DJ: " + str(GameManager.cost_hire_dj)
 		
 	if "bar" in GameManager.unlocked_areas:
-		print('bar isi')
 		hire_bartender.show()
 
 	if "diner" in GameManager.unlocked_areas:

@@ -24,6 +24,7 @@ Global="*res://scripts/global.gd"
 InteractionHandler="*res://scripts/InteractionHandler.gd"
 Enums="*res://scripts/Enums.gd"
 GameManager="*uid://dl0eu11054cuo"
+EmployeeUpgradeManager="*uid://crjcl4weekkk"
 
 [display]
 

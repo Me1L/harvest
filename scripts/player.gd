@@ -3,6 +3,7 @@ class_name PLAYER
 
 signal holding_changed
 signal show_ins
+signal show_employee_ins
 
 var current_area = "Bar"
 
@@ -78,8 +79,13 @@ func stop_holding():
 func start_holding():
 	if holding_drink:
 		if hover and hover.is_in_group("npc"):
+			print("NPC state: ", hover.state)
+			print("DRINKING state: ", Enums.states.DRINKING)
+
 			if hover.state == Enums.states.DRINKING:
 				hover.got_drink = true
+			else:
+				print("NPC isn't in DRINKING state")
 
 		holding_drink.queue_free()
 		holding_drink = null
@@ -129,7 +135,27 @@ func _physics_process(delta: float):
 			return
 
 		if hover:
-			show_ins.emit(hover)
+			print("Right-clicked: ", hover.name)
+			print("Groups: ", hover.get_groups())
+
+			if hover.is_in_group("employee"):
+				var employee = hover.get_parent()
+				var employee_data = {}
+
+				match employee.job:
+					"bartender":
+						employee_data = GameManager.bartender_data
+					"chef":
+						employee_data = GameManager.chef_data
+					"dj":
+						employee_data = GameManager.dj_data
+
+				if employee_data.get("name") == "npc":
+					return
+
+				show_employee_ins.emit(hover)
+			else:
+				show_ins.emit(hover)
 
 	if Input.is_action_just_released("grab"):
 		holding_m1 = false
@@ -138,7 +164,7 @@ func _physics_process(delta: float):
 			stop_holding()
 		else:
 			start_holding()
-	var things_in = grab_area.get_overlapping_bodies()
+	var things_in = grab_area.get_overlapping_bodies() + grab_area.get_overlapping_areas()
 	var current_closest = INF
 
 	if not holding:
@@ -147,13 +173,15 @@ func _physics_process(delta: float):
 				if not thing.is_in_group("npc"):
 					continue
 			else:
-				if not thing.is_in_group("npc") and not thing.is_in_group("dead") and not thing.is_in_group("drink"):
+				if not thing.is_in_group("npc") and not thing.is_in_group("dead") and not thing.is_in_group("drink") and not thing.is_in_group("employee"):
 					continue
 
 			var dist = thing.global_position.distance_to(get_global_mouse_position())
 			if dist < 15 and dist < current_closest:
 				current_closest = dist
 				if hover != thing:
+					print("hovering ",thing.get_groups())
+					
 					hover_new(thing)
 
 		if current_closest == INF:

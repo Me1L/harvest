@@ -1,17 +1,16 @@
+
 extends Node
 
-signal money_changed(value)
+signal money_changed(value, reason)
 signal vibe_changed(value)
 signal event_logged(message, category)
 signal objective_completed
-signal ordered_item(item,npc)
-signal failed_item(item,npc)
-
-
+signal ordered_item(item, npc)
+signal failed_item(item, npc)
+signal give_emp_data(job, data)
 signal cost_changed()
 
 var unlocked_areas = ["bar"]
-
 
 var money = 0
 var target_money = 10000
@@ -26,65 +25,97 @@ var cost_hire_bartender = 30
 var cost_hire_chef = 240
 var cost_hire_dj = 800
 
+# anything changes, i do cost changed,
 
+var objective_complete = false
 
-var objective_complete =  false
-
-var event_log 
+var event_log
 
 var npc_count = 0:
 	set(value):
 		npc_count = value
 		if value == 0:
 			log_event("You threw away your last customer! Wait about a minute for another one.")
+
 var max_npc_count = 5
 
-#drinks related stuff
+
+# Drinks related stuff
 var has_bartender = false
 
-var drink_cost = 5
+var bartender_data = {
+	"employee_bonus": 1.0,
+	"name" : "npc"
+}:
+	set(value):
+		bartender_data = value
+		give_emp_data.emit("bartender", bartender_data)
+		cost_changed.emit()
+
+var drink_cost = 5:
+	set(value):
+		drink_cost = value
+		cost_changed.emit()
 var drink_serve_time = 3
 
+var drink_income_multiplier = 1.0:
+	set(value):
+		drink_income_multiplier = value
+		print("Multiplier changed: ", drink_income_multiplier)
+		cost_changed.emit()
 
-#food related stuff
+# Food related stuff
 var has_chef = false
+
+var chef_data = {
+	"employee_bonus": 1.0,
+	"name" : "npc"
+}:
+	set(value):
+		chef_data = value
+		give_emp_data.emit("chef", chef_data)
+		cost_changed.emit()
 
 var food_cost = 20
 var food_serve_time = 6
 
+
+# DJ related stuff
+var has_dj = false
+var dj_data = {}
+
+
 func get_cost(thing):
 	if thing == "drink":
-		return drink_cost * Global.get_vibe_money_mult()
+		return snappedf((drink_cost * Global.get_vibe_money_mult() * bartender_data["employee_bonus"])*drink_income_multiplier,0.01)
 	elif thing == "food":
-		return food_cost * Global.get_vibe_money_mult()
+		return snappedf((food_cost * Global.get_vibe_money_mult() * chef_data["employee_bonus"]),0.01)
+	return 0
+
 
 func start_new_game():
 	money = 0
 	vibe = 100
 	objective_complete = false
 
-	money_changed.emit(money,"")
+	money_changed.emit(money, "")
 	vibe_changed.emit(vibe)
 
 	log_event("Get ready to manage the club. Pick up a drink from the bar and get ready to serve")
 
 
 func add_money(amount, reason = ""):
-	if amount <= 0:
-		return
 
-	money += amount*Global.get_vibe_money_mult()
-	money_changed.emit(money,reason)
+	money += amount 
+	money_changed.emit(money, reason)
 
-		
-		
 	if money >= target_money and not objective_complete:
 		objective_complete = true
 		objective_completed.emit()
 		log_event("You've reached your target!", "milestone")
 
 
-func change_vibe(amount: float, reason: String = ""):
+func change_vibe(amount, reason = ""):
 	var old_vibe = vibe
 	vibe = clampf(vibe + amount, 0.0, max_vibe)
 
@@ -94,12 +125,11 @@ func change_vibe(amount: float, reason: String = ""):
 	vibe_changed.emit(vibe)
 
 	if reason != "":
-		if amount<0:
+		if amount < 0:
 			log_event(reason, "decrease_vibe")
 		else:
 			log_event(reason, "increase_vibe")
-			
 
 
-func log_event(message: String, category: String = "general"):
+func log_event(message, category = "general"):
 	event_logged.emit(message, category)

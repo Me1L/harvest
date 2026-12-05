@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://5t5y6o7yptqf"]
+
+[ext_resource type="Script" uid="uid://ph2rhsrttt64" path="res://scenes/upgrades.gd" id="1_a0ma6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ry2dv"]
+bg_color = Color(0.59841216, 0.6172565, 0.46161515, 0.3764706)
+
+[node name="Upgrade" type="PanelContainer" unique_id=1340290818]
+custom_minimum_size = Vector2(500, 100)
+custom_maximum_size = Vector2(500, 200)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ry2dv")
+script = ExtResource("1_a0ma6")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=27520371]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1377419754]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=779445597]
+layout_mode = 2
+
+[node name="UpgradeName" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=724725767]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.41568628, 0.32941177, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "Faster Hands"
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=429165427]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.41568628, 0.32941177, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = ":"
+
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=1659269760]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.7882353, 0.65882355, 1)
+theme_override_font_sizes/font_size = 14
+text = "reduces time to serve drinks"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=771813861]
+layout_mode = 2
+
+[node name="Before" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1931871074]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "15s"
+
+[node name="Arrow" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=432489218]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84520304, 0.28436273, 0.2970128, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "---------------->"
+
+[node name="After" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1247244299]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "14s"
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=903911400]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3338141, 0.50268835, 0.14861777, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "$235"

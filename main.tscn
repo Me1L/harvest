@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cuqbm6meyhwf0" path="res://npc_inspection.gd" id="5_272bh"]
 [ext_resource type="Script" uid="uid://dh41mvnpmnk6" path="res://cost_holder.gd" id="6_4c57u"]
 [ext_resource type="PackedScene" uid="uid://1yt4hcwk2hhc" path="res://scenes/tileWIP.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://c2cmse7aceuxm" path="res://scenes/employee_inspectort.tscn" id="7_dg77c"]
 [ext_resource type="Script" uid="uid://bui8sjelmvrik" path="res://door.gd" id="8_kek77"]
 [ext_resource type="PackedScene" uid="uid://c6yruwkni074r" path="res://scenes/drink.tscn" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://cd6u1o3l3hegv" path="res://scenes/bartender.tscn" id="11_efxa6"]
@@ -335,6 +336,23 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Hire As DJ : $235"
 
+[node name="employee_inspection" parent="CanvasLayer/UI" unique_id=2086847057 instance=ExtResource("7_dg77c")]
+visible = false
+layout_mode = 0
+offset_left = 358.78195
+offset_top = 114.683846
+offset_right = 882.782
+offset_bottom = 614.68384
+
+[node name="NpcName" parent="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/Header/NameHolder" parent_id_path=PackedInt32Array(2086847057, 946233947) index="0" unique_id=1468527885]
+theme_override_font_sizes/font_size = 64
+
+[node name="Job" parent="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/Header/NameHolder" parent_id_path=PackedInt32Array(2086847057, 946233947) index="1" unique_id=267049290]
+theme_override_colors/font_color = Color(0.8980392, 0.7882353, 0.65882355, 1)
+
+[node name="EmployeeBonus" parent="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/Header/NameHolder" parent_id_path=PackedInt32Array(2086847057, 946233947) index="2" unique_id=2138672101]
+theme_override_colors/font_color = Color(0.8980392, 0.7882353, 0.65882355, 1)
+
 [node name="Player" parent="." unique_id=842915033 instance=ExtResource("1_ig7tw")]
 unique_name_in_owner = true
 position = Vector2(605, 554)
@@ -366,13 +384,23 @@ position_smoothing_enabled = true
 [node name="ColorRect" parent="World/shader" parent_id_path=PackedInt32Array(2104672184, 1925461499) index="0" unique_id=1717335729]
 mouse_filter = 2
 
+[node name="StaticBody2D" parent="World/furnitures/restaurant/maintable_2/table2" parent_id_path=PackedInt32Array(2104672184, 1056648544) index="0" unique_id=1586579619]
+visible = true
+
+[node name="CollisionPolygon2D" parent="World/furnitures/restaurant/maintable_2/table2/StaticBody2D" index="0" unique_id=1415247230]
+visible = false
+
 [node name="bar_counter" parent="World/furnitures/bar" parent_id_path=PackedInt32Array(2104672184, 2005941719) index="1" unique_id=1506114365]
 scale = Vector2(1, 1.0056038)
+
+[node name="rose" parent="World/furnitures/recreationTOdance" parent_id_path=PackedInt32Array(2104672184, 396094589) index="2" unique_id=1272050898]
+position = Vector2(640, 482.99936)
 
 [node name="wallhitboxes" parent="World" index="6" unique_id=1855514102]
 visible = false
 
 [node name="Door" parent="World/ImportantArea2D" parent_id_path=PackedInt32Array(2104672184, 1617775473) index="0" unique_id=454582071]
+position = Vector2(621, 595)
 script = ExtResource("8_kek77")
 
 [node name="NpcHolder" type="Node2D" parent="." unique_id=190731321 groups=["npc_holder"]]
@@ -393,11 +421,14 @@ text = "Take Drink
 position = Vector2(584, 373)
 scale = Vector2(9, 7.488)
 
-[node name="Employees" type="Node2D" parent="." unique_id=1761255037]
+[node name="Employees" type="Node2D" parent="." unique_id=1761255037 groups=["employee"]]
 
 [node name="Bartender" parent="Employees" unique_id=187030429 instance=ExtResource("11_efxa6")]
-position = Vector2(591, 362)
+position = Vector2(599, 362)
 
+[editable path="CanvasLayer/UI/employee_inspection"]
+[editable path="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/FasterHands"]
+[editable path="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks"]
 [editable path="Player"]
 [editable path="World"]
 [editable path="World/furnitures/restaurant/maintable_1/table1"]
