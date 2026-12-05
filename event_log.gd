@@ -4,7 +4,6 @@ const MAX_ENTRIES = 12
 
 
 func add_event(message, category = "general"):
-	print("adding entry")
 	var entry = Label.new()
 	entry.text = message
 	entry.autowrap_mode = TextServer.AUTOWRAP_WORD

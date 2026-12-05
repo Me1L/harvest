@@ -184,19 +184,20 @@ func add_interaction(npc,npc2):
 
 
 func cancel_interaction(id):
+	
 	var related_action = interactions[id]
 	interactions.erase(id)
 	var main = related_action["main"]
 	var second = related_action["second"]
 	
-	if main:
+	if main and second:
 		if main.state != Enums.states.DEAD:
 			main.state = Enums.states.IDLE
+
 			main.add_log("Tried to socialize with %s, got interrupted" % related_action["second"].npc_name , snappedf(main.get_anger_calc(0.12),0.01))
 			main.add_anger(0.12)
 			main.interaction = null
 			
-	if second:
 		if second.state != Enums.states.DEAD:
 			second.state = Enums.states.IDLE
 	

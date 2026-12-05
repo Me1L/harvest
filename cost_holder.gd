@@ -5,7 +5,6 @@ extends VBoxContainer
 @onready var food_cost = $FoodCost
 
 func update_cost(_value = null):
-	print("Updating price: ", GameManager.get_cost("drink"))
 	
 	drink_cost.text = "🍷Drink Cost: " + str(GameManager.get_cost("drink"))
 	food_cost.text = "🍽️Food Cost: " + str(GameManager.get_cost("food"))

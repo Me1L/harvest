@@ -23,7 +23,6 @@ func show_employee(employee):
 			employee_data = GameManager.chef_data
 		"dj":
 			employee_data = GameManager.dj_data
-	print("employee data is this ", employee_data)
 	job_label.text = job
 	employee_name.text = employee_data.get("name", "npc")
 	employee_bonus.text = "Employee Bonus: "+str(employee_data["employee_bonus"])

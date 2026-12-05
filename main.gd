@@ -12,7 +12,6 @@ func show_employee_ins(employee):
 
 
 func _ready():
-
 	GameManager.start_new_game()
 
 	$Player.show_ins.connect($CanvasLayer/UI/NpcInspection/MainInspection.show_ins_npc)

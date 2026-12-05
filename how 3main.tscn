@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://c2wjtuk1fbjx4"]
+
+[ext_resource type="Script" uid="uid://cqdk4n52wi17w" path="res://main.gd" id="1_7mycd"]
+[ext_resource type="FontFile" uid="uid://cy3xox2l1g4di" path="res://fonts/ByteBounce.ttf" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://ca6etuoglnbvn" path="res://scenes/player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bb5xmr7a5yp4h" path="res://UI.gd" id="2_1bvp3"]
+[ext_resource type="Script" uid="uid://dgbrmkb8udy07" path="res://event_log.gd" id="3_lquwl"]
+[ext_resource type="Script" uid="uid://cuqbm6meyhwf0" path="res://npc_inspection.gd" id="5_272bh"]
+[ext_resource type="Script" uid="uid://dh41mvnpmnk6" path="res://cost_holder.gd" id="6_4c57u"]
+[ext_resource type="PackedScene" uid="uid://1yt4hcwk2hhc" path="res://scenes/tileWIP.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://c2cmse7aceuxm" path="res://scenes/employee_inspectort.tscn" id="7_dg77c"]
+[ext_resource type="Script" uid="uid://bui8sjelmvrik" path="res://door.gd" id="8_kek77"]
+[ext_resource type="PackedScene" uid="uid://c6yruwkni074r" path="res://scenes/drink.tscn" id="9_kek77"]
+[ext_resource type="PackedScene" uid="uid://cd6u1o3l3hegv" path="res://scenes/bartender.tscn" id="11_efxa6"]
+[ext_resource type="PackedScene" uid="uid://ccop0g4mso5jb" path="res://scenes/food.tscn" id="11_w48qg"]
+[ext_resource type="PackedScene" uid="uid://boci5e6kbt5h8" path="res://scenes/chef.tscn" id="13_ycdy4"]
+
+[sub_resource type="Theme" id="Theme_h2yge"]
+default_font = ExtResource("1_h2yge")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(1, 0.49803922, 0.3137255, 0.10980392)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+bg_color = Color(1, 0.49803922, 0.3137255, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
+bg_color = Color(0, 0, 0, 0.18431373)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="Main" type="Node2D" unique_id=1000919601]
+script = ExtResource("1_7mycd")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=411075315]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=1084646674]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.0019071952
+theme = SubResource("Theme_h2yge")
+script = ExtResource("2_1bvp3")
+
+[node name="TopBar" type="Panel" parent="CanvasLayer/UI" unique_id=1306233331]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI/TopBar" unique_id=1141787298]
+custom_maximum_size = Vector2(-1, 200)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.9427826
+offset_top = -33.998207
+offset_right = 0.942749
+offset_bottom = 166.0018
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/TopBar/MarginContainer" unique_id=1685053510]
+custom_minimum_size = Vector2(850, 100)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="BucksContainer" type="VBoxContainer" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer" unique_id=2083191589]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="Bucks" type="RichTextLabel" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer/BucksContainer" unique_id=2040685403]
+custom_minimum_size = Vector2(300, 40)
+layout_mode = 2
+theme_override_colors/default_color = Color(0.8980392, 0.7882353, 0.65882355, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 84
+bbcode_enabled = true
+text = "[wave amp=30 freq=3.0 connected=1]$100[/wave]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Reasons" type="VBoxContainer" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer/BucksContainer" unique_id=1070192553]
+custom_minimum_size = Vector2(0, 125)
+layout_mode = 2
+
+[node name="spacer" type="Control" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer" unique_id=968767912]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="VibeContainer" type="VBoxContainer" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer" unique_id=19327733]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="VibeHeader" type="HBoxContainer" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer/VibeContainer" unique_id=1536209593]
+layout_mode = 2
+alignment = 2
+
+[node name="VibeTitle" type="Label" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer/VibeContainer/VibeHeader" unique_id=1790352267]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.7882353, 0.65882355, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 48
+text = "VIBE: "
+
+[node name="Spacer" type="Control" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer/VibeContainer/VibeHeader" unique_id=440514951]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="VibeValue" type="Label" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer/VibeContainer/VibeHeader" unique_id=1274260625]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.41568628, 0.32941177, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 60
+text = "100%"
+vertical_alignment = 1
+
+[node name="VibeBar" type="ProgressBar" parent="CanvasLayer/UI/TopBar/MarginContainer/HBoxContainer/VibeContainer" unique_id=464911900]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_constants/outline_size = 18
+theme_override_styles/background = SubResource("StyleBoxFlat_1bvp3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_h2yge")
+value = 100.0
+rounded = true
+show_percentage = false
+
+[node name="EventChat" type="PanelContainer" parent="CanvasLayer/UI" unique_id=238932171]
+layout_mode = 0
+offset_left = 951.8362
+offset_top = 86.81549
+offset_right = 1235.8362
+offset_bottom = 270.8155
+scale = Vector2(1.1232003, 1.0560014)
+theme_override_styles/panel = SubResource("StyleBoxFlat_272bh")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/UI/EventChat" unique_id=560780662]
+layout_mode = 2
+
+[node name="EventLog" type="VBoxContainer" parent="CanvasLayer/UI/EventChat/ScrollContainer" unique_id=163418500]
+custom_minimum_size = Vector2(280, 180)
+layout_mode = 2
+script = ExtResource("3_lquwl")
+
+[node name="CostHolder" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=291292285 groups=["cost_holder"]]
+layout_mode = 0
+offset_left = 2.9122581
+offset_top = 46.005615
+offset_right = 295.41763
+offset_bottom = 226.07806
+mouse_filter = 2
+script = ExtResource("6_4c57u")
+
+[node name="DrinkCost" type="Label" parent="CanvasLayer/UI/CostHolder" unique_id=303697668]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "🍷Drink Cost: "
+
+[node name="FoodCost" type="Label" parent="CanvasLayer/UI/CostHolder" unique_id=173067138]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "🍽️Food Cost: "
+
+[node name="NpcInspection" type="Control" parent="CanvasLayer/UI" unique_id=268371183]
+visible = false
+anchors_preset = 0
+offset_right = 4

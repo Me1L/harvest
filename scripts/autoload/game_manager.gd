@@ -61,7 +61,6 @@ var drink_serve_time = 3
 var drink_income_multiplier = 1.0:
 	set(value):
 		drink_income_multiplier = value
-		print("Multiplier changed: ", drink_income_multiplier)
 		cost_changed.emit()
 
 # Food related stuff
@@ -101,7 +100,7 @@ func get_cost(thing):
 
 
 func start_new_game():
-	money = 10000
+	money = 30
 	vibe = 100
 	objective_complete = false
 
@@ -137,6 +136,8 @@ func change_vibe(amount, reason = ""):
 			log_event(reason, "increase_vibe")
 			
 func _process(delta):
+	if self.vibe >= self.max_vibe:
+		return
 	vibe = minf(vibe + vibe_regen * delta, max_vibe)
 	vibe_changed.emit(vibe)
 
