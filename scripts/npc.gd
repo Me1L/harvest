@@ -177,7 +177,7 @@ var moves = {
 	"DRINK":0.3,
 	"MOVEMIDDLE":0.2,
 	"EAT": 0.1,
-	"DANCE":0.2
+	"DANCE":3.2
 	
 }
 
@@ -678,8 +678,7 @@ func start_LEAVE():
 	
 
 func start_DANCE():
-	self.move_to(dance_midpoint,randf_range(1,100),start_DANCE2,null)
-	
+	move_to(dance_midpoint, 15, start_DANCE2, [])
 	
 var dancing_max_time = 10
 var dancing_time = dancing_max_time
@@ -689,24 +688,33 @@ var dance_elapsed = 0.0
 var dance_speed = 10.0
 var dance_height = 4.0
 
+var dance_origin_rotation = 0.0
+
 
 func start_DANCE2():
-	self.cancel_action()
 	state = Enums.states.DANCING
 	dancing_time = dancing_max_time
-	dance_elapsed = 0.0
+	dance_elapsed = randf_range(0.0, TAU)
+
 	dance_origin_y = animated_sprite.position.y
+	dance_origin_rotation = animated_sprite.rotation
+
 	
 func DANCE(delta):
 	dancing_time -= delta
-	dance_elapsed += delta
+	dance_elapsed += delta * 7.0
 
-	animated_sprite.position.y = dance_origin_y + sin(dance_elapsed * dance_speed) * dance_height
+	animated_sprite.position.y = dance_origin_y + abs(sin(dance_elapsed)) * -5.0
+
+	animated_sprite.rotation = dance_origin_rotation + sin(dance_elapsed) * 0.12
+
+	animated_sprite.position.x = sin(dance_elapsed * 0.5) * 2.0
 
 	if dancing_time <= 0:
 		animated_sprite.position.y = dance_origin_y
+		animated_sprite.position.x = 0
+		animated_sprite.rotation = dance_origin_rotation
 		cancel_action()
-	
 	 
 	
 	
@@ -737,10 +745,7 @@ func WALK(delta):
 		moving_data.clear()
 		self.linear_velocity = Vector2.ZERO
 		if callback:
-			if args:
-				callback.callv(args)
-			else:
-				callback.callv()
+			callback.callv(args if args != null else [])
 		return
 
 	var next_position = nav_agent.get_next_path_position()
