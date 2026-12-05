@@ -1,418 +1,188 @@
 [gd_scene format=3 uid="uid://ca6etuoglnbvn"]
 
-[ext_resource type="Script" uid="uid://coyeetokli6x4" path="res://scripts/player.gd" id="1_4flbx"]
-[ext_resource type="Texture2D" uid="uid://bifvy2phvxdc3" path="res://animations/bouncer_up_idle.png" id="2_g2els"]
-[ext_resource type="Texture2D" uid="uid://dbtj1emaw6dde" path="res://animations/bouncer_down_idle.png" id="2_ur7pv"]
-[ext_resource type="FontFile" uid="uid://58vl4ihjaubc" path="res://fonts/ARCADECLASSIC.TTF" id="2_y4r1p"]
-[ext_resource type="Texture2D" uid="uid://c0qba8wnxv2ly" path="res://animations/bouncer_left_idle.png" id="3_y4r1p"]
-[ext_resource type="Texture2D" uid="uid://bhs7lsy0wsfgf" path="res://animations/bouncer_right_idle.png" id="4_d2wvv"]
-[ext_resource type="Texture2D" uid="uid://bwiqdqcccef3t" path="res://animations/bouncer_down_walk.png" id="6_3v2ag"]
-[ext_resource type="Texture2D" uid="uid://cy6nde6g4864j" path="res://animations/bouncer_left_walk.png" id="7_jej6c"]
-[ext_resource type="Texture2D" uid="uid://b6xelarv178o8" path="res://animations/bouncer_right_walk.png" id="8_f1ej7"]
-[ext_resource type="Texture2D" uid="uid://d4e12xb5gwr6y" path="res://animations/bouncer_up_walk.png" id="9_oprun"]
+[ext_resource type="Script" uid="uid://cda0rx8ppjy1w" path="res://scenes/employee_inspector.gd" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://5t5y6o7yptqf" path="res://scenes/upgrades.tscn" id="2_qhqgy"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_sh265"]
-radius = 5.0990195
+[sub_resource type="GDScript" id="GDScript_foewe"]
+script/source = "extends Button
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_4flbx"]
-radius = 100.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
-atlas = ExtResource("2_ur7pv")
-region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
-atlas = ExtResource("2_ur7pv")
-region = Rect2(32, 0, 32, 32)
+"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
-atlas = ExtResource("2_ur7pv")
-region = Rect2(64, 0, 32, 32)
+[node name="employee_inspection" type="PanelContainer" unique_id=2086847057]
+custom_minimum_size = Vector2(500, 500)
+custom_maximum_size = Vector2(500, 500)
+offset_right = 524.0
+offset_bottom = 500.0
+script = ExtResource("1_g2els")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4r5pv"]
-atlas = ExtResource("2_ur7pv")
-region = Rect2(96, 0, 32, 32)
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1571975817]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_60mlk"]
-atlas = ExtResource("2_ur7pv")
-region = Rect2(128, 0, 32, 32)
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1971577730]
+layout_mode = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_i4ail"]
-atlas = ExtResource("3_y4r1p")
-region = Rect2(0, 0, 32, 32)
+[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=677974787]
+layout_mode = 2
+size_flags_horizontal = 0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_a38lo"]
-atlas = ExtResource("3_y4r1p")
-region = Rect2(32, 0, 32, 32)
+[node name="NameHolder" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Header" unique_id=946233947]
+layout_mode = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4ni07"]
-atlas = ExtResource("3_y4r1p")
-region = Rect2(64, 0, 32, 32)
+[node name="NpcName" type="Label" parent="MarginContainer/VBoxContainer/Header/NameHolder" unique_id=1468527885]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.41568628, 0.32941177, 1)
+theme_override_font_sizes/font_size = 52
+text = "Npc Name"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l71n6"]
-atlas = ExtResource("3_y4r1p")
-region = Rect2(96, 0, 32, 32)
+[node name="Job" type="Label" parent="MarginContainer/VBoxContainer/Header/NameHolder" unique_id=267049290]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9718166, 0.18821487, 0.18494189, 1)
+theme_override_font_sizes/font_size = 24
+text = "Bartender"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ke2ow"]
-atlas = ExtResource("3_y4r1p")
-region = Rect2(128, 0, 32, 32)
+[node name="EmployeeBonus" type="Label" parent="MarginContainer/VBoxContainer/Header/NameHolder" unique_id=2138672101]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9718166, 0.18821487, 0.18494189, 1)
+theme_override_font_sizes/font_size = 24
+text = "Employee Bonus:"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ujl30"]
-atlas = ExtResource("4_d2wvv")
-region = Rect2(0, 0, 32, 32)
+[node name="Close" type="Button" parent="MarginContainer/VBoxContainer/Header" unique_id=86767628]
+custom_minimum_size = Vector2(100, 40)
+custom_maximum_size = Vector2(90, 90)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.41568628, 0.32941177, 1)
+theme_override_font_sizes/font_size = 48
+text = "X"
+script = SubResource("GDScript_foewe")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_31cv2"]
-atlas = ExtResource("4_d2wvv")
-region = Rect2(32, 0, 32, 32)
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=111298046]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pf23h"]
-atlas = ExtResource("4_d2wvv")
-region = Rect2(64, 0, 32, 32)
+[node name="Upgrades" type="Label" parent="MarginContainer/VBoxContainer" unique_id=38425561]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "UPGRADES"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dt7fs"]
-atlas = ExtResource("4_d2wvv")
-region = Rect2(96, 0, 32, 32)
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=523713653]
+custom_minimum_size = Vector2(500, 200)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wqfne"]
-atlas = ExtResource("4_d2wvv")
-region = Rect2(128, 0, 32, 32)
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1217933878]
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
-atlas = ExtResource("2_g2els")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
-atlas = ExtResource("2_g2els")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
-atlas = ExtResource("2_g2els")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
-atlas = ExtResource("2_g2els")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
-atlas = ExtResource("2_g2els")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wnwbv"]
-atlas = ExtResource("6_3v2ag")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gl8cc"]
-atlas = ExtResource("6_3v2ag")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_487ah"]
-atlas = ExtResource("6_3v2ag")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_md1ol"]
-atlas = ExtResource("6_3v2ag")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bj30b"]
-atlas = ExtResource("6_3v2ag")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jc3p3"]
-atlas = ExtResource("7_jej6c")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hax0n"]
-atlas = ExtResource("7_jej6c")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_t4otl"]
-atlas = ExtResource("7_jej6c")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j2b1d"]
-atlas = ExtResource("7_jej6c")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cs1tg"]
-atlas = ExtResource("7_jej6c")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2dvfe"]
-atlas = ExtResource("8_f1ej7")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_giy8y"]
-atlas = ExtResource("8_f1ej7")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fdfoy"]
-atlas = ExtResource("8_f1ej7")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hhpqf"]
-atlas = ExtResource("8_f1ej7")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g5jhy"]
-atlas = ExtResource("8_f1ej7")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_holxr"]
-atlas = ExtResource("9_oprun")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mx1m4"]
-atlas = ExtResource("9_oprun")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4gjji"]
-atlas = ExtResource("9_oprun")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u2ulf"]
-atlas = ExtResource("9_oprun")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6e8lb"]
-atlas = ExtResource("9_oprun")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_qhqgy"]
-animations = [{
-"frames": [],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a8ls1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qfm1y")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fulsm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4r5pv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_60mlk")
-}],
-"loop": 1,
-"name": &"idle_down",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_i4ail")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a38lo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4ni07")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_l71n6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ke2ow")
-}],
-"loop": 1,
-"name": &"idle_left",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ujl30")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_31cv2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pf23h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dt7fs")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wqfne")
-}],
-"loop": 1,
-"name": &"idle_right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g2els")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qhqgy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dqkch")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qlg0r")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tuyoq")
-}],
-"loop": 1,
-"name": &"idle_up",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wnwbv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gl8cc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_487ah")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_md1ol")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bj30b")
-}],
-"loop": 1,
-"name": &"walk_down",
-"speed": 7.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jc3p3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hax0n")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_t4otl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j2b1d")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cs1tg")
-}],
-"loop": 1,
-"name": &"walk_left",
-"speed": 7.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2dvfe")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_giy8y")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fdfoy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hhpqf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g5jhy")
-}],
-"loop": 1,
-"name": &"walk_right",
-"speed": 7.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_holxr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mx1m4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4gjji")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u2ulf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6e8lb")
-}],
-"loop": 1,
-"name": &"walk_up",
-"speed": 7.0
-}]
-
-[sub_resource type="Gradient" id="Gradient_ur7pv"]
-offsets = PackedFloat32Array(0.922078, 1)
-colors = PackedColorArray(0.458824, 0.0980392, 0.388235, 0.203922, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_y4r1p"]
-gradient = SubResource("Gradient_ur7pv")
-fill = 1
-fill_from = Vector2(0.509174, 0.5)
-fill_to = Vector2(0.697248, 0.311927)
-
-[sub_resource type="Gradient" id="Gradient_y4r1p"]
-offsets = PackedFloat32Array(0.012987, 0.980519)
-colors = PackedColorArray(0.95158, 0.95158, 0.95158, 1, 0.309804, 0.309804, 0.309804, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_d2wvv"]
-gradient = SubResource("Gradient_y4r1p")
-fill = 1
-fill_from = Vector2(0.513761, 0.504587)
-fill_to = Vector2(0.0688073, 0.188073)
-
-[node name="Player" type="CharacterBody2D" unique_id=842915033 groups=["player"]]
-light_mask = 3
-z_index = 10
-motion_mode = 1
-script = ExtResource("1_4flbx")
-
-[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1708400206]
-scale = Vector2(0.95413744, 2.2955565)
-shape = SubResource("CircleShape2D_sh265")
-
-[node name="GrabArea" type="Area2D" parent="." unique_id=555973206]
-scale = Vector2(0.7156523, 0.67999995)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GrabArea" unique_id=576268874]
-shape = SubResource("CircleShape2D_4flbx")
-
-[node name="ForceProgress" type="ProgressBar" parent="." unique_id=1255333738]
+[node name="FasterHands" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1340290818 instance=ExtResource("2_qhqgy")]
 visible = false
-z_index = 10
-offset_left = 46.0
-offset_top = -15.0
-offset_right = 50.0
-offset_bottom = 23.0
-theme_override_colors/font_color = Color(0.990355, 0, 0.108413, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("2_y4r1p")
-theme_override_font_sizes/font_size = 25
-max_value = 2.0
+layout_mode = 2
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1760918371]
-light_mask = 3
-texture_filter = 1
-sprite_frames = SubResource("SpriteFrames_qhqgy")
-animation = &"walk_up"
-frame_progress = 0.876711
+[node name="customers" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=50308296 instance=ExtResource("2_qhqgy")]
+visible = false
+layout_mode = 2
+upgrade_id = "customers"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=26417269]
-modulate = Color(0.76716, 0.328129, 0.404636, 1)
-self_modulate = Color(0.694296, 0.462623, 0.691839, 1)
-z_index = -1
-position = Vector2(0, 34)
-texture = SubResource("GradientTexture2D_y4r1p")
+[node name="vibe_regen" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=117884711 instance=ExtResource("2_qhqgy")]
+visible = false
+layout_mode = 2
+upgrade_id = "vibe_regen"
 
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1214229062]
-light_mask = 2
-visibility_layer = 2
-position = Vector2(-3.55271e-15, -12)
-scale = Vector2(1, 1.71875)
-range_item_cull_mask = 2
-texture = SubResource("GradientTexture2D_d2wvv")
+[node name="max_vibe" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1465333410 instance=ExtResource("2_qhqgy")]
+visible = false
+layout_mode = 2
+job = "chef"
+upgrade_id = "max_vibe"
+
+[node name="PremiumMenu" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1595595112 instance=ExtResource("2_qhqgy")]
+visible = false
+layout_mode = 2
+upgrade_id = "premium_menu"
+
+[node name="BetterDrinks" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1325012450 instance=ExtResource("2_qhqgy")]
+visible = false
+layout_mode = 2
+upgrade_id = "better_drinks"
+
+[node name="UpgradeName" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(1325012450, 779445597) index="0" unique_id=724725767]
+text = "Better Drinks"
+
+[node name="Description" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(1325012450, 779445597) index="2" unique_id=1659269760]
+text = "increases base money gained from drinks"
+
+[node name="Before" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1325012450, 771813861) index="0" unique_id=1931871074]
+text = "5"
+
+[node name="After" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1325012450, 771813861) index="2" unique_id=1247244299]
+text = "7"
+
+[node name="Spices" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=543031032 instance=ExtResource("2_qhqgy")]
+visible = false
+layout_mode = 2
+job = "chef"
+upgrade_id = "spices"
+
+[node name="UpgradeName" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Spices/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(543031032, 779445597) index="0" unique_id=724725767]
+text = "Better Drinks"
+
+[node name="Description" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Spices/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(543031032, 779445597) index="2" unique_id=1659269760]
+text = "increases base money gained from drinks"
+
+[node name="Before" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Spices/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(543031032, 771813861) index="0" unique_id=1931871074]
+text = "5"
+
+[node name="After" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Spices/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(543031032, 771813861) index="2" unique_id=1247244299]
+text = "7"
+
+[node name="Continental" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=378018438 instance=ExtResource("2_qhqgy")]
+visible = false
+layout_mode = 2
+job = "chef"
+upgrade_id = "continental"
+
+[node name="UpgradeName" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Continental/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(378018438, 779445597) index="0" unique_id=724725767]
+text = "Better Drinks"
+
+[node name="Description" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Continental/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(378018438, 779445597) index="2" unique_id=1659269760]
+text = "increases base money gained from drinks"
+
+[node name="Before" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Continental/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(378018438, 771813861) index="0" unique_id=1931871074]
+text = "5"
+
+[node name="After" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Continental/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(378018438, 771813861) index="2" unique_id=1247244299]
+text = "7"
+
+[node name="QualityFood" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1438208562 instance=ExtResource("2_qhqgy")]
+visible = false
+layout_mode = 2
+job = "chef"
+upgrade_id = "quality_food"
+
+[node name="UpgradeName" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/QualityFood/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(1438208562, 779445597) index="0" unique_id=724725767]
+text = "Better Drinks"
+
+[node name="Description" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/QualityFood/MarginContainer/VBoxContainer/Header" parent_id_path=PackedInt32Array(1438208562, 779445597) index="2" unique_id=1659269760]
+text = "increases base money gained from drinks"
+
+[node name="Before" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/QualityFood/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1438208562, 771813861) index="0" unique_id=1931871074]
+text = "5"
+
+[node name="After" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/QualityFood/MarginContainer/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1438208562, 771813861) index="2" unique_id=1247244299]
+text = "7"
+
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/FasterHands"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/customers"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/vibe_regen"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/max_vibe"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PremiumMenu"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BetterDrinks"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Spices"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Continental"]
+[editable path="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/QualityFood"]

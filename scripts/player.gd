@@ -6,6 +6,8 @@ signal show_ins
 signal show_employee_ins
 
 var current_area = "Bar"
+var footstep_timer = 0.0
+const footstep_interval = 0.45
 
 var holding_drink = null
 var holding_food = null
@@ -69,6 +71,9 @@ func stop_holding():
 		holding.sleeping = false
 
 		holding.linear_velocity = direction * used_force
+		if force > 0.2:
+			$Throw.pitch_scale = randf_range(0.95,1.05)
+			$Throw.play()
 
 		holding = null
 
@@ -230,5 +235,14 @@ func _physics_process(delta: float):
 			dir = "down" if input.y > 0 else "up"
 
 		$AnimatedSprite2D.play("walk_" + dir)
+
+		footstep_timer -= delta
+
+		if footstep_timer <= 0:
+			$WalkSound.pitch_scale = randf_range(0.95, 1.05)
+			$WalkSound.play()
+			footstep_timer = footstep_interval
+
 	else:
 		$AnimatedSprite2D.play("idle_" + dir)
+		footstep_timer = 0

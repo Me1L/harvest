@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c4jlht0rdwpv"]
-
+[ext_resource type="AudioStream" uid="uid://c7q8uldtjkvpy" path="res://sounds/fsm-team-escp-downtown-walk.mp3" id="15_vivmo"]
+[ext_resource type="AudioStream" uid="uid://cjm6vbb3bub3y" path="res://sounds/mixkit-very-crowded-pub-or-party-loop-360(1).wav" id="16_2cqfq"]
 [ext_resource type="Script" uid="uid://cqdk4n52wi17w" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="FontFile" uid="uid://cy3xox2l1g4di" path="res://fonts/ByteBounce.ttf" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://ca6etuoglnbvn" path="res://scenes/player.tscn" id="1_ig7tw"]
@@ -381,7 +382,8 @@ zoom = Vector2(3, 3)
 position_smoothing_enabled = true
 
 [node name="World" parent="." unique_id=2104672184 instance=ExtResource("7_272bh")]
-
+[node name="wallhitboxes" parent="World" index="6" unique_id=1855514102]
+visible = false
 [node name="ColorRect" parent="World/shader" parent_id_path=PackedInt32Array(2104672184, 1925461499) index="0" unique_id=1717335729]
 mouse_filter = 2
 
@@ -465,6 +467,16 @@ position = Vector2(599, 362)
 
 [node name="Chef" parent="Employees" unique_id=543589427 instance=ExtResource("13_ycdy4")]
 position = Vector2(842, 292)
+[node name="bg music" type="AudioStreamPlayer2D" parent="." unique_id=1149649404]
+stream = ExtResource("15_vivmo")
+autoplay = true
+bus = &"Music"
+
+[node name="crowd talk" type="AudioStreamPlayer2D" parent="." unique_id=970347319]
+stream = ExtResource("16_2cqfq")
+volume_db = -10.0
+autoplay = true
+
 
 [editable path="CanvasLayer/UI/employee_inspection"]
 [editable path="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/FasterHands"]
