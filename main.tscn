@@ -17,6 +17,9 @@
 [ext_resource type="PackedScene" uid="uid://boci5e6kbt5h8" path="res://scenes/chef.tscn" id="13_ycdy4"]
 [ext_resource type="AudioStream" uid="uid://c7q8uldtjkvpy" path="res://sounds/fsm-team-escp-downtown-walk.mp3" id="15_vivmo"]
 [ext_resource type="AudioStream" uid="uid://cjm6vbb3bub3y" path="res://sounds/mixkit-very-crowded-pub-or-party-loop-360(1).wav" id="16_2cqfq"]
+[ext_resource type="Script" uid="uid://p0xdhrb1kykd" path="res://bg_music.gd" id="16_074og"]
+[ext_resource type="AudioStream" uid="uid://cfycivpwh4bt7" path="res://sounds/mixkit-smartphone-typing-1393.wav" id="18_cegan"]
+[ext_resource type="Script" uid="uid://de7w6fi3sph6h" path="res://starting_sound.gd" id="19_cegan"]
 
 [sub_resource type="Theme" id="Theme_h2yge"]
 default_font = ExtResource("1_h2yge")
@@ -439,10 +442,10 @@ position = Vector2(600, 447)
 position = Vector2(-32, -32)
 
 [node name="Label" type="Label" parent="Node2D" unique_id=1168977273]
-offset_left = 592.0
-offset_top = 386.0
-offset_right = 634.0
-offset_bottom = 413.0
+offset_left = 596.0
+offset_top = 383.0
+offset_right = 638.0
+offset_bottom = 410.0
 theme_override_font_sizes/font_size = 8
 text = "Take Drink
 "
@@ -452,23 +455,23 @@ position = Vector2(829, 297)
 
 [node name="Label" type="Label" parent="Node2D2" unique_id=1533276514]
 z_index = 9
-offset_left = -18.0
-offset_top = -10.0
-offset_right = 24.0
-offset_bottom = 17.0
+offset_left = -14.0
+offset_top = -11.0
+offset_right = 28.0
+offset_bottom = 16.0
 theme_override_font_sizes/font_size = 8
 text = "Take Food
 "
 
 [node name="food" parent="." unique_id=2127986233 instance=ExtResource("11_w48qg")]
-position = Vector2(830, 303)
+position = Vector2(832, 302)
 
 [node name="Sprite2D" parent="food" index="0" unique_id=1305899032]
 z_index = 9
 scale = Vector2(0.2, 0.2)
 
 [node name="Drink" parent="." unique_id=96836947 groups=["drink"] instance=ExtResource("9_kek77")]
-position = Vector2(581, 373.00003)
+position = Vector2(585, 372.00003)
 scale = Vector2(14, 11.648)
 
 [node name="Employees" type="Node2D" parent="." unique_id=1761255037 groups=["employee"]]
@@ -481,12 +484,25 @@ position = Vector2(842, 292)
 
 [node name="bg music" type="AudioStreamPlayer2D" parent="." unique_id=1149649404]
 stream = ExtResource("15_vivmo")
-autoplay = true
+bus = &"Music"
+script = ExtResource("16_074og")
+
+[node name="Timer" type="Timer" parent="bg music" unique_id=1419561603]
+wait_time = 4.0
 
 [node name="crowd talk" type="AudioStreamPlayer2D" parent="." unique_id=970347319]
 stream = ExtResource("16_2cqfq")
 volume_db = -10.0
 autoplay = true
+
+[node name="starting sound" type="AudioStreamPlayer2D" parent="." unique_id=1418611289]
+stream = ExtResource("18_cegan")
+script = ExtResource("19_cegan")
+
+[node name="Timer" type="Timer" parent="starting sound" unique_id=401623507]
+
+[connection signal="timeout" from="bg music/Timer" to="bg music" method="_on_timer_timeout"]
+[connection signal="timeout" from="starting sound/Timer" to="starting sound" method="_on_timer_timeout"]
 
 [editable path="CanvasLayer/UI/employee_inspection"]
 [editable path="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/FasterHands"]
