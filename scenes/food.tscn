@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ccop0g4mso5jb"]
+
+[ext_resource type="Texture2D" uid="uid://dbm2ry1sv6nns" path="res://assets/images/food.png" id="1_xven1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ry2dv"]
+size = Vector2(1, 1)
+
+[node name="food" type="StaticBody2D" unique_id=2127986233 groups=["food"]]
+scale = Vector2(5, 5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1305899032]
+scale = Vector2(0.094, 0.094)
+texture = ExtResource("1_xven1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=944522587]
+shape = SubResource("RectangleShape2D_ry2dv")

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://5nvglxoppsgd" path="res://scenes/chef.gd" id="1_1slas"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ry2dv"]
-size = Vector2(32, 32)
 
 [node name="Chef" type="Node2D" unique_id=543589427 groups=["employee"]]
 script = ExtResource("1_1slas")

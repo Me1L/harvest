@@ -27,7 +27,7 @@ func add_reason(value,reason,update_value):
 			child.queue_free()
 			
 	var new_label = Label.new()
-	new_label.text = reason + "(+"+str(update_value)+")"
+	new_label.text = reason + "(+"+str(snappedf(update_value,0.01))+")"
 	new_label.add_theme_font_size_override("font_size",16)
 	new_label.add_theme_color_override("font_color",Color(0.383, 0.564, 0.263, 1.0))
 	new_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

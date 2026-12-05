@@ -93,7 +93,6 @@ func show_ins_npc(npc):
 		
 		
 	employee_bonus_label.text = "Employee Bonus: ???"
-	employee_bonus_label.text = "Employee Bonus: "+str(npc.employee_bonus)
 	
 	DeadLabel.hide()
 	NpcInspection.show()
