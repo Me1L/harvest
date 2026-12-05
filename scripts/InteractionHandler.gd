@@ -158,7 +158,7 @@ func add_interaction(npc,npc2):
 	if npc.interaction != interaction_id or npc2.interaction != interaction_id:
 		return
 	
-	if not(npc.interaction and npc.interaction):
+	if npc.interaction == null or npc2.interaction == null:
 		return
 	if not npc.interaction == npc2.interaction:
 		return
@@ -175,6 +175,8 @@ func add_interaction(npc,npc2):
 	npc.state = Enums.states.IDLE
 	npc2.state = Enums.states.IDLE
 	
+	interactions.erase(interaction_id)
+	
 	
 	
 	
@@ -184,8 +186,11 @@ func add_interaction(npc,npc2):
 
 
 func cancel_interaction(id):
-	
+	if not interactions.has(id):
+		return
+
 	var related_action = interactions[id]
+		
 	interactions.erase(id)
 	var main = related_action["main"]
 	var second = related_action["second"]

@@ -43,8 +43,6 @@ func hire(job):
 
 	GameManager.money -= cost
 	GameManager.money_changed.emit(GameManager.money, "")
-	if job == "bartender":
-		GameManager.bartender_data = employee_data
 	match job:
 		"bartender":
 			GameManager.has_bartender = true

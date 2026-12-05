@@ -1,6 +1,7 @@
 extends RigidBody2D
 class_name NPC
 var door
+var dance_midpoint
 var midpoint
 
 var current_area = "Bar"
@@ -147,7 +148,8 @@ var mood = {
 	"alchoholic": randf_range(0.0, 2.0),
 	"sensitivity": randf_range(0.5, 1.5),
 	"sociability": randf_range(0.5, 1.5),
-	"restlessness": randf_range(0.5, 1.5)
+	"restlessness": randf_range(0.5, 1.5),
+	"foodie": randf_range(0.0, 2.0),
 }
 
 var personality_traits = []
@@ -161,6 +163,7 @@ var actions_to_func = {
 	"DRINK":start_DRINK,
 	"MOVEMIDDLE":start_MOVEMIDDLE,
 	"EAT": start_EATING,
+	"DANCE":start_DANCE
 }
 
 
@@ -170,10 +173,11 @@ var actions_to_func = {
 var moves = {
 	"WANDER": 0.4,
 	"SOCIALIZE" : 0.3,
-	"FIGHT": 0.009,
+	"FIGHT": 0.01,
 	"DRINK":0.3,
 	"MOVEMIDDLE":0.2,
 	"EAT": 0.1,
+	"DANCE":0.2
 	
 }
 
@@ -414,7 +418,47 @@ func fill_personality_string():
 			"Enjoys discussing life and big ideas.",
 			good_color,
 			0.15
-		)
+			)
+		
+	if mood["foodie"] > 1.4:
+		add_personality(
+		"Foodie",
+		"Loves food and frequently orders something to eat.",
+		economical_color,
+		0.08
+	)
+
+	if mood["foodie"] < 0.5:
+		add_personality(
+		"Light Eater",
+		"Rarely feels like ordering food.",
+		good_color,
+		0.05
+	)
+
+	if mood["foodie"] > 1.5 and mood["alchoholic"] > 1.4:
+		add_personality(
+		"Party Feast",
+		"Loves enjoying drinks and food.",
+		economical_color,
+		0.12
+	)
+
+	if mood["foodie"] > 1.5 and mood["sociability"] > 1.3:
+		add_personality(
+		"Food Enthusiast",
+		"Enjoys sharing meals and discussing food with others.",
+		good_color,
+		0.10
+	)
+
+	if mood["foodie"] < 0.5 and mood["alchoholic"] > 1.4:
+		add_personality(
+		"Just Here for Drinks",
+		"Prefers drinks over food.",
+		economical_color,
+		0.06
+	)
 
 	if personality_traits.is_empty():
 		personality_string = "No notable personality traits."
@@ -432,7 +476,9 @@ func _ready():
 	
 	door = get_tree().get_first_node_in_group("door")
 	midpoint = get_tree().get_first_node_in_group("midpoint")
-
+	dance_midpoint = (get_tree().get_first_node_in_group("midpoints_holder")).get_node("DanceMidPoint")
+	
+	
 	$Holder/Name.text = npc_name
 	self.fill_personality_string()
 	self.generate_employee_bonus()
@@ -476,7 +522,7 @@ func choose_next_move():
 	if leaving:
 		actions_to_func["LEAVE"].call()
 		return
-	moves["FIGHT"] = 0.002 + pow(anger, 3) * 0.03
+	moves["FIGHT"] = 0.01 + pow(anger, 3) * 0.06
 	moves["DRINK"] = 0.2 * mood["alchoholic"]
 	moves["SOCIALIZE"] = 0.3 * mood["sociability"]
 	moves["WANDER"] = 0.4 * mood["restlessness"]
@@ -631,6 +677,38 @@ func start_LEAVE():
 	move_to(door,0,null,null)
 	
 
+func start_DANCE():
+	self.move_to(dance_midpoint,randf_range(1,100),start_DANCE2,null)
+	
+	
+var dancing_max_time = 10
+var dancing_time = dancing_max_time
+
+var dance_origin_y = 0.0
+var dance_elapsed = 0.0
+var dance_speed = 10.0
+var dance_height = 4.0
+
+
+func start_DANCE2():
+	self.cancel_action()
+	state = Enums.states.DANCING
+	dancing_time = dancing_max_time
+	dance_elapsed = 0.0
+	dance_origin_y = animated_sprite.position.y
+	
+func DANCE(delta):
+	dancing_time -= delta
+	dance_elapsed += delta
+
+	animated_sprite.position.y = dance_origin_y + sin(dance_elapsed * dance_speed) * dance_height
+
+	if dancing_time <= 0:
+		animated_sprite.position.y = dance_origin_y
+		cancel_action()
+	
+	 
+	
 	
 func WALK(delta):
 	var target = moving_data.get("target")
@@ -659,7 +737,10 @@ func WALK(delta):
 		moving_data.clear()
 		self.linear_velocity = Vector2.ZERO
 		if callback:
-			callback.callv(args)
+			if args:
+				callback.callv(args)
+			else:
+				callback.callv()
 		return
 
 	var next_position = nav_agent.get_next_path_position()

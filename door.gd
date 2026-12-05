@@ -24,7 +24,10 @@ func something_hit(hit):
 	if not hit.is_in_group("npc") and not hit.is_in_group("dead"):
 		return
 	if hit.THROWN or hit.leaving:
-		print(hit.npc_name+ " Left the club")
+		if hit.THROWN:
+			GameManager.change_vibe(-12,hit.npc_name+" got thrown out of the club")
+		else:
+			GameManager.log_event(hit.npc_name+" left the club")
 		hit.queue_free()
 		GameManager.npc_count-=1
 		
