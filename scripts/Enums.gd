@@ -7,6 +7,7 @@ enum states {
 	WALKING,
 	DEAD,
 	LEAVING,
-	DRINKING
+	DRINKING,
+	EATING
 }		
 		

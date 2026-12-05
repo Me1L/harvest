@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cy6nde6g4864j" path="res://animations/bouncer_left_walk.png" id="7_jej6c"]
 [ext_resource type="Texture2D" uid="uid://b6xelarv178o8" path="res://animations/bouncer_right_walk.png" id="8_f1ej7"]
 [ext_resource type="Texture2D" uid="uid://d4e12xb5gwr6y" path="res://animations/bouncer_up_walk.png" id="9_oprun"]
+[ext_resource type="AudioStream" uid="uid://en0pqyuwqtsg" path="res://sounds/footsteps.wav" id="11_d2wvv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sh265"]
 radius = 5.0990195
@@ -416,3 +417,8 @@ position = Vector2(-3.55271e-15, -12)
 scale = Vector2(1, 1.71875)
 range_item_cull_mask = 2
 texture = SubResource("GradientTexture2D_d2wvv")
+
+[node name="WalkSound" type="AudioStreamPlayer2D" parent="." unique_id=771396160]
+stream = ExtResource("11_d2wvv")
+volume_db = -10.0
+bus = &"Interactions"

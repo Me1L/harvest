@@ -160,6 +160,7 @@ var actions_to_func = {
 	"LEAVE":start_LEAVE,
 	"DRINK":start_DRINK,
 	"MOVEMIDDLE":start_MOVEMIDDLE,
+	"EAT": start_EATING,
 }
 
 
@@ -171,7 +172,8 @@ var moves = {
 	"SOCIALIZE" : 0.3,
 	"FIGHT": 0.005,
 	"DRINK":0.2,
-	"MOVEMIDDLE":0.2
+	"MOVEMIDDLE":0.2,
+	"EAT": 0.2,
 	
 }
 
@@ -511,11 +513,27 @@ var wander_speed = 32
 var target
 
 var fight_target
-
+#select a random area and move to the midpoint ofthat.
+#makin ts so npcs are more spread out
 func start_MOVEMIDDLE():
-	print("moving to middle")
+	var midpoint_holder = get_tree().get_first_node_in_group("midpoints_holder")
+
+	if not midpoint_holder:
+		push_warning("No node found in group: midpoints_holder")
+		return
+
+	var points = midpoint_holder.get_children()
+
+	if points.is_empty():
+		push_warning("midpoints_holder has no children")
+		return
+
+	var random_midpoint = points.pick_random()
+
+	print("Moving to random midpoint: ", random_midpoint.name)
+
 	self.state = Enums.states.WALKING
-	self.move_to(midpoint,randf_range(10,20),cancel_action(),null)
+	self.move_to(random_midpoint, randf_range(10, 20), cancel_action, [])
 
 
 func start_WANDER():
@@ -526,6 +544,44 @@ func start_WANDER():
 
 	self.state = Enums.states.WANDERING
 	
+var waiting_food = false
+var waiting_food_time = 16
+var got_food = false
+
+
+func start_EATING():
+	self.state = Enums.states.EATING
+	self.waiting_food = true
+	self.waiting_food_time = 16
+
+	GameManager.log_event(self.npc_name + " ordered food in the " + self.current_area + " (" + str(self.waiting_food_time) + "s left!)", "quest")
+	GameManager.ordered_item.emit("food", self)
+
+	say("🍽️")
+
+
+func EAT(delta):
+	self.waiting_food_time -= delta
+
+	if got_food:
+		got_food = false
+		GameManager.add_money(GameManager.get_cost("food"), self.npc_name + " had some food")
+		add_log("Had some good food!", self.get_anger_calc(GameManager.food_anger_reduction))
+		add_anger(-0.03)
+		self.cancel_action()
+		return
+
+	if self.waiting_food_time <= 0:
+		GameManager.failed_item.emit("food", self)
+		self.add_log("Ordered food, but did not get it.", self.get_anger_calc(0.05))
+		self.add_anger(0.05)
+
+		if GameManager.has_chef:
+			GameManager.log_event(self.npc_name + " didn't get the food they ordered! Consider upgrading your chef", "failed")
+		else:
+			GameManager.log_event(self.npc_name + " didn't get the food they ordered. Maybe hire a chef!", "failed")
+
+		self.cancel_action()
 	
 	
 func start_SOCIALIZE():
@@ -874,6 +930,9 @@ func _physics_process(delta: float) -> void:
 		
 		Enums.states.DRINKING:
 			DRINK(delta)
+			
+		Enums.states.EATING:
+			EAT(delta)
 		
 	
 	

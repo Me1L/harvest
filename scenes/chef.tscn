@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://boci5e6kbt5h8"]
+
+[ext_resource type="Script" uid="uid://5nvglxoppsgd" path="res://scenes/chef.gd" id="1_1slas"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ry2dv"]
+size = Vector2(32, 32)
+
+[node name="Chef" type="Node2D" unique_id=543589427 groups=["employee"]]
+script = ExtResource("1_1slas")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1724901179]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1357321436 groups=["employee"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1043377347]
+shape = SubResource("RectangleShape2D_ry2dv")
+
+[node name="serve_timer" type="Timer" parent="." unique_id=173361718]
+wait_time = 6.0

@@ -36,8 +36,8 @@ animation = &"down_walk"
 
 [node name="ChatBubble" parent="." unique_id=794464715 instance=ExtResource("2_abqhh")]
 visible = false
-offset_top = -21.0
-offset_bottom = 43.0
+offset_top = -36.0
+offset_bottom = 28.0
 scale = Vector2(0.16999984, 0.16999984)
 
 [node name="Chatbubble_Area" type="Area2D" parent="." unique_id=117801370]

@@ -32,10 +32,10 @@ func ordered(item,npc):
 	self.queue.append(npc)
 	
 func failed(item, npc):
-	if not check_e(item, npc):
+	if item != "food":
 		return
 
-	if npc not in queue:
+	if not is_instance_valid(npc) or npc not in queue:
 		return
 
 	var was_first = queue.front() == npc
@@ -44,8 +44,7 @@ func failed(item, npc):
 	if queue.is_empty():
 		timer.stop()
 	elif was_first:
-		timer.start(GameManager.drink_serve_time)
-
+		timer.start(GameManager.food_serve_time)
 
 func _on_serve_timer_timeout():
 	while not queue.is_empty():
