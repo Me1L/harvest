@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://cd6u1o3l3hegv" path="res://scenes/bartender.tscn" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://ccop0g4mso5jb" path="res://scenes/food.tscn" id="11_w48qg"]
 [ext_resource type="PackedScene" uid="uid://boci5e6kbt5h8" path="res://scenes/chef.tscn" id="13_ycdy4"]
+[ext_resource type="AudioStream" uid="uid://c7q8uldtjkvpy" path="res://sounds/fsm-team-escp-downtown-walk.mp3" id="15_vivmo"]
+[ext_resource type="AudioStream" uid="uid://cjm6vbb3bub3y" path="res://sounds/mixkit-very-crowded-pub-or-party-loop-360(1).wav" id="16_2cqfq"]
 
 [sub_resource type="Theme" id="Theme_h2yge"]
 default_font = ExtResource("1_h2yge")
@@ -447,11 +449,18 @@ scale = Vector2(14, 11.648)
 [node name="Bartender" parent="Employees" unique_id=187030429 instance=ExtResource("11_efxa6")]
 position = Vector2(599, 362)
 
-
-
 [node name="Chef" parent="Employees" unique_id=543589427 instance=ExtResource("13_ycdy4")]
 position = Vector2(842, 292)
 
+[node name="bg music" type="AudioStreamPlayer2D" parent="." unique_id=1149649404]
+stream = ExtResource("15_vivmo")
+autoplay = true
+bus = &"Music"
+
+[node name="crowd talk" type="AudioStreamPlayer2D" parent="." unique_id=970347319]
+stream = ExtResource("16_2cqfq")
+volume_db = -10.0
+autoplay = true
 
 [editable path="CanvasLayer/UI/employee_inspection"]
 [editable path="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/FasterHands"]

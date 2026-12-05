@@ -71,6 +71,9 @@ func stop_holding():
 		holding.sleeping = false
 
 		holding.linear_velocity = direction * used_force
+		if force > 0.2:
+			$Throw.pitch_scale = randf_range(0.95,1.05)
+			$Throw.play()
 
 		holding = null
 
