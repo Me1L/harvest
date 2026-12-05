@@ -16,6 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://boci5e6kbt5h8" path="res://scenes/chef.tscn" id="13_ycdy4"]
 [ext_resource type="AudioStream" uid="uid://c7q8uldtjkvpy" path="res://sounds/fsm-team-escp-downtown-walk.mp3" id="15_vivmo"]
 [ext_resource type="AudioStream" uid="uid://cjm6vbb3bub3y" path="res://sounds/mixkit-very-crowded-pub-or-party-loop-360(1).wav" id="16_2cqfq"]
+[ext_resource type="Script" uid="uid://p0xdhrb1kykd" path="res://bg_music.gd" id="16_074og"]
+[ext_resource type="AudioStream" uid="uid://cfycivpwh4bt7" path="res://sounds/mixkit-smartphone-typing-1393.wav" id="18_cegan"]
+[ext_resource type="Script" uid="uid://de7w6fi3sph6h" path="res://starting_sound.gd" id="19_cegan"]
 
 [sub_resource type="Theme" id="Theme_h2yge"]
 default_font = ExtResource("1_h2yge")
@@ -456,12 +459,25 @@ position = Vector2(842, 292)
 
 [node name="bg music" type="AudioStreamPlayer2D" parent="." unique_id=1149649404]
 stream = ExtResource("15_vivmo")
-autoplay = true
+bus = &"Music"
+script = ExtResource("16_074og")
+
+[node name="Timer" type="Timer" parent="bg music" unique_id=1419561603]
+wait_time = 4.0
 
 [node name="crowd talk" type="AudioStreamPlayer2D" parent="." unique_id=970347319]
 stream = ExtResource("16_2cqfq")
 volume_db = -10.0
 autoplay = true
+
+[node name="starting sound" type="AudioStreamPlayer2D" parent="." unique_id=1418611289]
+stream = ExtResource("18_cegan")
+script = ExtResource("19_cegan")
+
+[node name="Timer" type="Timer" parent="starting sound" unique_id=401623507]
+
+[connection signal="timeout" from="bg music/Timer" to="bg music" method="_on_timer_timeout"]
+[connection signal="timeout" from="starting sound/Timer" to="starting sound" method="_on_timer_timeout"]
 
 [editable path="CanvasLayer/UI/employee_inspection"]
 [editable path="CanvasLayer/UI/employee_inspection/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/FasterHands"]
