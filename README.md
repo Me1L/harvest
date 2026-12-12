@@ -3,7 +3,7 @@ its a game (tycoon/simulator) about managing a club and earning money. go from 0
 
 Pick up npcs with lmb, inspect them with rmb, hire npcs with better personalities for a higher employee bonus
 
-Pick up and throw troublemakers out the door. '
+Pick up and throw troublemakers out the door. 
 
 Maintain your vibe it determines how much money you earn and how fast npcs get angry.
 
